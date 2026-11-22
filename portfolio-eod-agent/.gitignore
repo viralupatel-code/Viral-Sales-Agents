@@ -1,0 +1,9 @@
+# Personal data - never commit
+holdings.csv
+*.xlsx
+# Runtime output and caches
+data/
+reports/
+__pycache__/
+.pytest_cache/
+.venv/
