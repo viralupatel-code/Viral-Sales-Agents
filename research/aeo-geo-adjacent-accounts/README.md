@@ -63,20 +63,34 @@ Tier counts: **A 23, B 39, C 16, Farm 6, SDR-owned 1.** Tier A and B split 34 fo
 | Check | Status |
 |---|---|
 | **Domains.** The domain is the dedupe key. 44 confirmed (Apollo lookup or a web result); 30 from memory; 11 blank or unconfirmed | Run a free Apollo lookup on the 41 unconfirmed rows |
-| **Dedupe against the master lists.** TAM (9,812), Instantly snapshot (3,738), Universe (8,728), Excluded and the Prospects Tracker | **Not done yet.** The sheets are too large to pull into this session. The Google Sheet version carries live match columns |
+| **Dedupe against the master lists.** TAM (9,812 domains), Excluded (312), Instantly snapshot (3,738), Universe (8,728) and the Prospects Tracker | **Partly done (1 Dec).** TAM and Excluded are checked: 24 of the 85 are in the SDRs' TAM list and 4 more are in Excluded, 28 in all (22 of the 62 Tier A and B). Instantly and Universe need a one-time Allow access click in the Google Sheet. The Prospects Tracker has no domain column, so check it by name |
 | **Existing relationships.** Gushwork, SixSense, RightSonic, Onfire, Writesonic, Akeneo (Farm) and Meltwater (SDR-owned) | Flagged in the list. The Wire accounts need confirming in the Prospects Tracker |
 | **Acquired companies.** Common Room (Zoom, Jul 2026), Warmly (HubSpot, Jun 2026), Trigify (HubSpot, per Apollo) | Held at tier C: vendor choices tend to freeze after an acquisition |
 | **Build-vs-buy.** Clay, ZoomInfo, People Data Labs, Coresignal, Diffbot, MixRank and Captain Data scrape at scale themselves | Flagged. Lead with the sources they cannot hold, not volume |
 | **Vendor in use.** SnitchFeed is the signal tool the sales team is trialling | Tier C; treat as a vendor first |
 
-## 5. What this list can realistically add
+## 5. Overlap with the SDR lists (checked 1 Dec)
 
-Illustration only **[ASSUMED]**: 23 tier A accounts at a 20% win rate and $5K MRR is about $23K MRR; 39 tier B accounts at 10% and $3K is about $12K. About $35K MRR over a quarter at best. That helps against the December plan ($20-25K new MRR a month) but does not replace the SDR motion. Expect a lower number if platform deals run the 3-7 week cycles seen with BrightEdge.
+Twenty-two of the 62 Tier A and B accounts already sit in an SDR's list, so the net-new set is 40 (17 Tier A, 23 Tier B), before the Instantly and Universe checks.
 
-## 6. Next steps
+| Where | Companies | Decision for you |
+|---|---|---|
+| Tier A in an SDR's TAM list | AirOps (Nishith), Birdeye (Nishith), SOCi (Nishith), Conductor (Nishith), Cognism (John), Cision (John) | These are anchor-size platforms. Leave with the SDR, or move to Gautam and Harneet and tell the SDR |
+| Tier B in an SDR's TAM list | Optiversal, ChatFeatured, Search Atlas, Clearscope, Jasper, G2, 6sense, Demandbase, Brandwatch, Botify, Channable, Salsify, Bazaarvoice (13) | Same decision, lower priority |
+| Replied to an SDR campaign (Excluded list) | Unveilr AI (Adarsh), Onclusive (Nishith), BrightLocal (Akshay) | Warm: an AE can take these with the SDR's note |
+| Existing account and in an SDR's list | Gushwork (Wire account; Nishith's TAM list) | Confirm who owns it before anyone writes |
+| In Excluded, no working contact | Mention | Re-research contacts |
 
-1. **Confirm the split** (segments to Gautam and Harneet as above, or by region) and the EU exception rule.
-2. **Dedupe in the Google Sheet** (live match columns against the master lists), then remove or re-route any overlap.
+Four more names also overlap: Obsero, Common Room and Yotpo (tier C) and Meltwater (SDR-owned). The `dedupe_status_1dec` column in the CSV has every row.
+
+## 6. What this list can realistically add
+
+Illustration only **[ASSUMED]**: 17 net-new tier A accounts at a 20% win rate and $5K MRR is about $17K MRR; 23 net-new tier B accounts at 10% and $3K is about $7K. About $24K MRR over a quarter at best, more if the six overlapping anchors move to the AEs. That helps against the December plan ($20-25K new MRR a month) but does not replace the SDR motion. Expect less if platform deals run the 3-7 week cycles seen with BrightEdge.
+
+## 7. Next steps
+
+1. **Confirm the split** (segments to Gautam and Harneet as above, or by region), the EU exception rule, and what happens to the overlaps in section 5.
+2. **Finish the dedupe in the Google Sheet:** click Allow access on the Ref Instantly and Ref Universe tabs, then re-route any new overlap.
 3. **Contacts.** Find the technical buyer at each tier A and B account (62 companies). This uses Apollo enrichment credits; I have not spent any. Please approve a budget first.
 4. **Second pass to about 200 companies** with Apollo filters (US, 11-500 staff, founded 2018 or later, funded) on lead-generation, sales-intelligence and AI-visibility keywords. One credit per search request.
 5. **Add three fields** to HubSpot for these accounts: current provider, evidence level, and segment, so the provider map from the evaluation work builds as the AEs talk to them.
