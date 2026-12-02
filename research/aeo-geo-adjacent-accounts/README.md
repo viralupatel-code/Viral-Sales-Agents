@@ -1,6 +1,6 @@
 # AEO/GEO adjacent accounts: focus list for Gautam and Harneet
 
-Prepared 1 Dec 2026. The list is in [`focus-list.csv`](focus-list.csv): 85 companies in six adjacent segments, tiered, with a proposed owner, the Anakin product to lead with, the buyer, and flags to check before anyone emails.
+Prepared 1 Dec 2026. **How the team runs this list (revenue operations plan, 2 Dec): [`revops-plan.md`](revops-plan.md).** The list is in [`focus-list.csv`](focus-list.csv): 85 companies in six adjacent segments, tiered, with a proposed owner, the Anakin product to lead with, the buyer, and flags to check before anyone emails.
 
 Items marked **[ASSUMED]** are my working assumptions. Please correct them before this goes to the team.
 
@@ -63,7 +63,7 @@ Tier counts: **A 23, B 39, C 16, Farm 6, SDR-owned 1.** Tier A and B split 34 fo
 | Check | Status |
 |---|---|
 | **Domains.** The domain is the dedupe key. 44 confirmed (Apollo lookup or a web result); 30 from memory; 11 blank or unconfirmed | Run a free Apollo lookup on the 41 unconfirmed rows |
-| **Dedupe against the master lists.** TAM (9,812 domains), Excluded (312), Instantly snapshot (3,738), Universe (8,728) and the Prospects Tracker | **Partly done (1 Dec).** TAM and Excluded are checked: 24 of the 85 are in the SDRs' TAM list and 4 more are in Excluded, 28 in all (22 of the 62 Tier A and B). Instantly and Universe need a one-time Allow access click in the Google Sheet. The Prospects Tracker has no domain column, so check it by name |
+| **Dedupe against the master lists.** TAM (9,812 domains), Excluded (358 across the Excluded: Clients and Excluded: Others tabs), Instantly snapshot (3,738), Universe (8,728) and the Prospects Tracker | **Partly done (1-2 Dec).** TAM and Excluded are checked: 24 of the 85 are in the SDRs' TAM list and 4 more are in Excluded, 28 in all (22 of the 62 Tier A and B). Instantly and Universe need a one-time Allow access click in the Google Sheet. The Prospects Tracker has no domain column, so check it by name |
 | **Existing relationships.** Gushwork, SixSense, RightSonic, Onfire, Writesonic, Akeneo (Farm) and Meltwater (SDR-owned) | Flagged in the list. The Wire accounts need confirming in the Prospects Tracker |
 | **Acquired companies.** Common Room (Zoom, Jul 2026), Warmly (HubSpot, Jun 2026), Trigify (HubSpot, per Apollo) | Held at tier C: vendor choices tend to freeze after an acquisition |
 | **Build-vs-buy.** Clay, ZoomInfo, People Data Labs, Coresignal, Diffbot, MixRank and Captain Data scrape at scale themselves | Flagged. Lead with the sources they cannot hold, not volume |
@@ -79,6 +79,7 @@ Twenty-two of the 62 Tier A and B accounts already sit in an SDR's list, so the 
 | Tier B in an SDR's TAM list | Optiversal, ChatFeatured, Search Atlas, Clearscope, Jasper, G2, 6sense, Demandbase, Brandwatch, Botify, Channable, Salsify, Bazaarvoice (13) | Same decision, lower priority |
 | Replied to an SDR campaign (Excluded list) | Unveilr AI (Adarsh), Onclusive (Nishith), BrightLocal (Akshay) | Warm: an AE can take these with the SDR's note |
 | Existing account and in an SDR's list | Gushwork (Wire account; Nishith's TAM list) | Confirm who owns it before anyone writes |
+| Active clients (Excluded: Clients tab) | Writesonic (Nishith), Akeneo (John) | Expansion through the current owner |
 | In Excluded, no working contact | Mention | Re-research contacts |
 
 Four more names also overlap: Obsero, Common Room and Yotpo (tier C) and Meltwater (SDR-owned). The `dedupe_status_1dec` column in the CSV has every row.
