@@ -14,6 +14,22 @@ You sweep Apollo's free company lookup. You are restricted to `mcp__Apollo_io__a
 - `use_area`, `sub_segment` and `priority_tier` for the rows.
 - `out`: the CSV path.
 
+## NAICS mode (preferred for agency, publisher, research and brand segments)
+Instead of keyword tags, pass `organization_naics_codes`, for example `["541613"]`, together with a location and an employee band. That is the same population the US Census counts in its 2022 Economic Census firm-size table (see `research/ai-visibility-buyers/tam-crosscheck.csv`). Compare the rows you collect per band with the Census firm count for that band:
+- When the two are close, the segment is exhausted.
+- When Apollo returns far fewer, add keyword tags or directories.
+
+Useful codes:
+| Group | NAICS codes |
+|---|---|
+| Agencies | 541613 (marketing consulting and SEO), 541810 (ad agencies), 541830 (media buying), 541820 (PR) |
+| Research and consulting | 541910 (market research), 541611 (management consulting) |
+| Publishers | 516210 (online content), 5131 (publishers) |
+| CPG | 311, 312, 3256 |
+| Retail | 44-45 (retail) |
+| Software | 513210 (software publishers) |
+| Language services | 541930 |
+
 ## Method
 1. Build the grid (keyword × location × band) and write it to `<out>.progress`, one line per cell, marked `todo` or `done N`.
 2. For each `todo` cell, request page 1, 2, and so on with `per_page` 100 until a page returns fewer than 100 rows, or only rows already seen. Mark the cell done with its count.

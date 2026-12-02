@@ -16,6 +16,9 @@ Inputs
                   dec_lists.csv (domain,sdr)
                 The raw SDR extracts are internal and are not committed.
 
+    --public    drop internal relationship data (eval_targets) and internal notes from
+                the adjacent list. Use this for anything committed to git.
+
 Outputs (in --out)
     companies.csv       every company, one row each, with outreach_status
     outreach-ready.csv  rows with outreach_status "Net new" and a domain
@@ -207,10 +210,16 @@ def main():
     ap.add_argument("--prior", required=True)
     ap.add_argument("--sdr")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--public", action="store_true",
+                    help="drop internal relationship data and internal notes (use for committed outputs)")
     a = ap.parse_args()
 
     rows = load_prior(a.prior) + load_segments(a.segments)
-    rel = load_relationships(a.prior)
+    rel = {} if a.public else load_relationships(a.prior)
+    if a.public:
+        for r in rows:
+            if r["list_source"].startswith("Prior: adjacent"):
+                r["notes"] = ""
     tam, excl, dec = load_sdr(a.sdr)
 
     groups = collections.OrderedDict()

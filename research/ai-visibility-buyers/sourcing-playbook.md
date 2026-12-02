@@ -32,11 +32,14 @@ The agents live in [`.claude/agents/`](../../.claude/agents/). In Claude Code, o
 1. **One agent per use area** compiled companies from public sources into the same 16-column schema. The specs and the shared brief are reproduced in section 5.
 2. **Earlier research merged in:** the AI-visibility landscape (498 vendors, 30 Nov) and the adjacent-account focus list (85, 1 Dec).
 3. **Merge and dedupe:** [`scripts/build_master.py`](scripts/build_master.py) dedupes by normalised domain (by name where there is no domain). It keeps the row with the best tier and confidence, records the other use areas, and fills blanks from duplicates.
-4. **Checked against the SDR lists:** the AEO Universe sheet's TAM tab (9,812 domains), the Dec tabs and the Excluded tabs (67 clients, 298 others). The raw sheet extracts are internal and are not committed. Rerun `list-deduper` to refresh them.
+4. **Checked against the SDR lists (locally):** the AEO Universe sheet's TAM tab, the December tabs and the Excluded tabs. The sheet extracts and the checked output are internal and are not committed. Rerun `list-deduper` to refresh them.
 5. **Cross-check:** for each segment, the compiled count is compared with an independent universe count (see `tam-crosscheck.csv`).
 
 ```bash
-python3 research/ai-visibility-buyers/scripts/build_master.py --segments research/ai-visibility-buyers/segments --prior <folder with the earlier lists> --sdr <folder with the sheet extracts> --out research/ai-visibility-buyers
+# committed version (no internal data)
+python3 research/ai-visibility-buyers/scripts/build_master.py --segments research/ai-visibility-buyers/segments --prior <folder with the earlier lists> --out research/ai-visibility-buyers --public
+# local version checked against the SDR lists (do not commit)
+python3 research/ai-visibility-buyers/scripts/build_master.py --segments research/ai-visibility-buyers/segments --prior <folder with the earlier lists> --sdr <folder with the sheet extracts> --out <local folder>
 ```
 
 ## 3. The outreach sequence (email → LinkedIn → X)
@@ -65,8 +68,28 @@ python3 research/ai-visibility-buyers/scripts/build_master.py --segments researc
 | Agencies | Client reporting across 11 engines, from $100 a month, with no contract |
 | Enterprise and consumer brands | Their own share of AI answers against named competitors, then route them to a GEO platform partner or to the API if they have a data team |
 
-**Volume vs. reply rate.** The November SDR data showed broad lists replying at 0.04-0.8% and core AEO/GEO at 1.5-3.2% (see [`../aeo-geo-adjacent-accounts`](../aeo-geo-adjacent-accounts/README.md) on its branch). This list maximises coverage, as asked. **Sequence tier 1 first**, and send tier 3 only in automated, low-touch campaigns.
+**Volume vs. reply rate.** Earlier SDR campaigns replied far less on broad lists than on core AEO/GEO (see [`../aeo-geo-adjacent-accounts`](../aeo-geo-adjacent-accounts/README.md) on its branch). This list maximises coverage, as asked. **Sequence tier 1 first**, and send tier 3 only in automated, low-touch campaigns.
 
-## 4. Sources by segment
+## 4. Sources by segment (what worked, what to run next)
 
-_(Filled in from the agents' reports; see below.)_
+The gap sizes and expected yields per segment are in the [README](README.md#how-to-close-the-gap). This section lists the concrete sources.
+
+| Use area | Sources that worked (Dec 2026) | Run next |
+|---|---|---|
+| GEO/AEO and SEO agencies | Apollo free lookup tags "generative engine optimization", "AI search optimization", "AEO", "answer engine optimization", "seo agency". The "GEO agency" tag returns nothing in the US, and the UK "AEO" tag is noisy: it matches customs "Authorised Economic Operator" | NAICS 541613 sweep by band; Clutch SEO (10+); Semrush Agency Partners `agencies.semrush.com/list/ai-optimization/united-states/` (capped at 250 per country, so also run it per state); UK, US, Global and European Search Awards shortlists |
+| Ad intelligence (ChatGPT ads) | G2 Digital Advertising Intelligence (98 vendors); Apollo tags "ad intelligence", "ppc software", "ppc automation"; the holding-company brand lists | NAICS 541810 and 541830 sweep; 4A's members; Google Premier Partner and Microsoft Elite directories; **ChatGPT advertisers via `ai-answer-prospect-miner` with `ads: true`** |
+| AI shopping: commerce | Apollo tags "price monitoring", "digital shelf", "product feed management", "ecommerce search"; the NRF Top 100 | G2 PIM (202) and retail-media categories; Digital Commerce 360 Top 1000 lists; Shopify Plus partners; Amazon Ads partner directory |
+| AI shopping: brands | CGT Top 100 Consumer Goods 2026; **Brandlight AI Visibility Indexes** (beauty about 100, consumer electronics 67, CPG 93: brands ranked by AI engines); Brandlight and Evertune customer stories; Apollo category tags | NAICS 311, 312 and 3256 × 100+ staff; Circana Growth Leaders (700 with $100M+); the CGF member PDF (96 pages at cms.influencemap.net); Inc. 5000 consumer; Marketplace Pulse; new tags: cosmetics, haircare, fragrance, footwear, activewear, cookware, coffee, spirits, outdoor |
+| Enterprise brands | **Customer logo walls and case studies of AI-visibility and enterprise SEO vendors:** BrightEdge 49, Conductor 46, Profound 35, AthenaHQ 35, Botify 35, AirOps 26, Peec 12, Goodie 9 | The rest of Profound's 1,000+ and Peec's 4,000+ customers (case-study pages, G2 reviews, press); Semrush Enterprise; Yext; seoClarity; then Apollo × 1,001+ staff by industry |
+| Publishers, affiliates, review sites | **The Tow Center AI Deals and Disputes Tracker** (tow.cjr.org/ai-deals-lawsuits, browser mode; 260 deals and lawsuits); Comscore Top 50; Press Gazette Top 50 US news websites; Media & the Machine's "Top 50 AI startups for publishers"; Apollo tag "product reviews" | Expand the Tow tracker's "See N more" entries (about 100 names) and refresh monthly; ProRata/Gist partners; TollBit customers; Press Gazette UK and world Top 50; affiliate award shortlists (Awin, impact.com, PerformanceIN, iGB); NAICS 516210 and 5131 sweep |
+| PR, comms and reputation | AMEC full and associate member lists; known PR-tech vendors; PRovoke rankings | PRovoke Global Top 300 in full; PRWeek and O'Dwyer's rankings; PRCA members; NAICS 541820 sweep; G2 Media Monitoring (173) |
+| Competitive intelligence and research | Insights Association Top 50 and Top 25 (2024 report); G2 CI grid; GWI and Pollfish lists of brand-tracking tools; Apollo "competitive intelligence" and "brand tracking" tags. The "market research" tag is noisy | NAICS 541910 and 541611 sweep; ESOMAR directory (1,600); Quirk's SourceBook; GreenBook; the MRS buyers' guide; Neudata, Eagle Alpha and Datarade; SCIP sponsors |
+| AI benchmarking and evaluation | Apollo tag sets (LLM eval and observability, RLHF and data labeling, disinformation and fact-checking, AI governance, RL environments); Developers Digest's observability directory; LMArena Search Arena; the Tow Center's AI search study; GEO papers on arXiv | IFCN signatories (about 170); EFCSN; EDMO hubs; EAIDB (about 250 responsible-AI startups); AI Engineer World's Fair and MLOps World sponsors; YC tags |
+| Embedded / white-label platforms | Named vendors by category; the earlier landscape's incumbents (SEO suites, martech, local) | G2 categories in browser mode: SEO Tools 875, Social Media Management 633, Local Listing 104, Website Builder 674, Agency Reporting, SERP APIs |
+| Regional | **The KODAA member list** (145 Korean digital agencies); the Nimdzi 100 (2026) and its Just Shy and Watchlist lists; the localization-tech landscape | JAAA members (142); the full Nimdzi dataset (350); Apollo with location "South Korea" or "Japan"; Chinese GEO providers via Qichacha (human) and the 2026 ranking articles |
+| Core AEO/GEO platforms | Four market maps: ZIO, Temso, AmICited, Growth of Influence (see `research/ai-visibility-market` on its branch) | A monthly refresh of the same maps; G2's AEO category; YC batches; `ai-answer-prospect-miner` on "best AI visibility tool" |
+
+**Sources that need care**
+- **LinkedIn:** public pages only, through `linkedin-directory-sweeper`. Logged-in work is done in Sales Navigator by a human.
+- **Census API:** api.census.gov now needs a key. The route that works is data.census.gov's table endpoint, read through the Anakin scraper: `data.census.gov/api/access/data/table?id=ECNSIZE2022.EC2200SIZEEMPFIRM` returns every NAICS code by firm-size class in one call.
+- **Paywalled sources:** Gartner's AI evaluation market guide, CB Insights maps, the Circana and NIQ brand counts, and Digital Commerce 360's full database. Use public proxies.

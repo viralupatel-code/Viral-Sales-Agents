@@ -1,0 +1,559 @@
+{
+ "input_rows": 5534,
+ "companies": 5197,
+ "outreach_ready": 5112,
+ "by_use_area": [
+  [
+   "GEO/AEO and SEO agencies",
+   1005
+  ],
+  [
+   "AI shopping and product visibility (brands)",
+   629
+  ],
+  [
+   "Citation and source analysis (publishers, affiliates, review sites)",
+   538
+  ],
+  [
+   "AI answer benchmarking and evaluation",
+   430
+  ],
+  [
+   "Reputation, PR and citation (agencies and PR tech)",
+   399
+  ],
+  [
+   "AI shopping and product visibility (commerce platforms and retailers)",
+   367
+  ],
+  [
+   "Embedded / white-label platforms",
+   362
+  ],
+  [
+   "Competitive intelligence and market research",
+   342
+  ],
+  [
+   "Core AEO/GEO platforms",
+   315
+  ],
+  [
+   "Regional and multilingual AI visibility",
+   288
+  ],
+  [
+   "Brand monitoring and reputation (enterprise brands)",
+   253
+  ],
+  [
+   "Ad intelligence (ChatGPT ads)",
+   225
+  ],
+  [
+   "Adjacent web-data buyers (lead gen, intent, GTM)",
+   44
+  ]
+ ],
+ "by_use_area_tier": {
+  "AI answer benchmarking and evaluation|1": 53,
+  "AI answer benchmarking and evaluation|2": 137,
+  "AI answer benchmarking and evaluation|3": 240,
+  "AI shopping and product visibility (brands)|1": 18,
+  "AI shopping and product visibility (brands)|2": 196,
+  "AI shopping and product visibility (brands)|3": 415,
+  "AI shopping and product visibility (commerce platforms and retailers)|1": 101,
+  "AI shopping and product visibility (commerce platforms and retailers)|2": 148,
+  "AI shopping and product visibility (commerce platforms and retailers)|3": 118,
+  "Ad intelligence (ChatGPT ads)|1": 90,
+  "Ad intelligence (ChatGPT ads)|2": 81,
+  "Ad intelligence (ChatGPT ads)|3": 54,
+  "Adjacent web-data buyers (lead gen, intent, GTM)|1": 19,
+  "Adjacent web-data buyers (lead gen, intent, GTM)|2": 15,
+  "Adjacent web-data buyers (lead gen, intent, GTM)|3": 10,
+  "Brand monitoring and reputation (enterprise brands)|1": 133,
+  "Brand monitoring and reputation (enterprise brands)|2": 120,
+  "Citation and source analysis (publishers, affiliates, review sites)|1": 109,
+  "Citation and source analysis (publishers, affiliates, review sites)|2": 204,
+  "Citation and source analysis (publishers, affiliates, review sites)|3": 225,
+  "Competitive intelligence and market research|1": 31,
+  "Competitive intelligence and market research|2": 110,
+  "Competitive intelligence and market research|3": 201,
+  "Core AEO/GEO platforms|1": 311,
+  "Core AEO/GEO platforms|3": 4,
+  "Embedded / white-label platforms|1": 118,
+  "Embedded / white-label platforms|2": 128,
+  "Embedded / white-label platforms|3": 116,
+  "GEO/AEO and SEO agencies|1": 718,
+  "GEO/AEO and SEO agencies|2": 287,
+  "Regional and multilingual AI visibility|1": 19,
+  "Regional and multilingual AI visibility|2": 63,
+  "Regional and multilingual AI visibility|3": 206,
+  "Reputation, PR and citation (agencies and PR tech)|1": 88,
+  "Reputation, PR and citation (agencies and PR tech)|2": 309,
+  "Reputation, PR and citation (agencies and PR tech)|3": 2
+ },
+ "by_status": [
+  [
+   "Not yet checked against SDR lists",
+   5112
+  ],
+  [
+   "Hold: AE rule (India HQ)",
+   57
+  ],
+  [
+   "Needs domain",
+   22
+  ],
+  [
+   "Existing relationship: route to account owner",
+   3
+  ],
+  [
+   "Hold: sanctions check",
+   3
+  ]
+ ],
+ "by_country": [
+  [
+   "United States",
+   2773
+  ],
+  [
+   "United Kingdom",
+   595
+  ],
+  [
+   "Unknown",
+   422
+  ],
+  [
+   "Germany",
+   183
+  ],
+  [
+   "South Korea",
+   158
+  ],
+  [
+   "France",
+   141
+  ],
+  [
+   "Canada",
+   116
+  ],
+  [
+   "Australia",
+   66
+  ],
+  [
+   "Netherlands",
+   63
+  ],
+  [
+   "Spain",
+   57
+  ],
+  [
+   "Japan",
+   55
+  ],
+  [
+   "Sweden",
+   45
+  ],
+  [
+   "India",
+   45
+  ],
+  [
+   "China",
+   39
+  ],
+  [
+   "Israel",
+   35
+  ]
+ ],
+ "by_list_source": [
+  [
+   "New research Dec 2026 (seo_agencies)",
+   931
+  ],
+  [
+   "New research Dec 2026 (brands_consumer)",
+   607
+  ],
+  [
+   "New research Dec 2026 (publishers)",
+   509
+  ],
+  [
+   "New research Dec 2026 (ai_eval)",
+   415
+  ],
+  [
+   "Prior: AI-visibility landscape (30 Nov 2026)",
+   414
+  ],
+  [
+   "New research Dec 2026 (pr_comms)",
+   372
+  ],
+  [
+   "New research Dec 2026 (research_ci)",
+   332
+  ],
+  [
+   "New research Dec 2026 (commerce)",
+   329
+  ],
+  [
+   "New research Dec 2026 (regional)",
+   286
+  ],
+  [
+   "New research Dec 2026 (platforms)",
+   248
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise)",
+   210
+  ],
+  [
+   "New research Dec 2026 (ads)",
+   199
+  ],
+  [
+   "Prior: adjacent focus list (1 Dec 2026)",
+   44
+  ],
+  [
+   "New research Dec 2026 (brands_consumer); New research Dec 2026 (brands_enterprise)",
+   28
+  ],
+  [
+   "Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   22
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (research_ci)",
+   16
+  ],
+  [
+   "New research Dec 2026 (seo_agencies); Prior: AI-visibility landscape (30 Nov 2026)",
+   16
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (publishers)",
+   14
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (seo_agencies)",
+   11
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (pr_comms)",
+   9
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (commerce)",
+   9
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (platforms)",
+   9
+  ],
+  [
+   "New research Dec 2026 (ads); Prior: AI-visibility landscape (30 Nov 2026)",
+   8
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); New research Dec 2026 (publishers)",
+   8
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); New research Dec 2026 (platforms)",
+   7
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (regional)",
+   6
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (commerce)",
+   6
+  ],
+  [
+   "New research Dec 2026 (commerce); Prior: AI-visibility landscape (30 Nov 2026)",
+   6
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); New research Dec 2026 (commerce)",
+   6
+  ],
+  [
+   "New research Dec 2026 (platforms); Prior: AI-visibility landscape (30 Nov 2026)",
+   6
+  ],
+  [
+   "New research Dec 2026 (platforms); New research Dec 2026 (pr_comms)",
+   6
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (brands_enterprise)",
+   5
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (publishers)",
+   5
+  ],
+  [
+   "New research Dec 2026 (platforms); New research Dec 2026 (publishers)",
+   5
+  ],
+  [
+   "New research Dec 2026 (publishers); New research Dec 2026 (research_ci)",
+   5
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (seo_agencies); Prior: AI-visibility landscape (30 Nov 2026)",
+   5
+  ],
+  [
+   "New research Dec 2026 (pr_comms); New research Dec 2026 (research_ci)",
+   5
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (research_ci)",
+   4
+  ],
+  [
+   "New research Dec 2026 (pr_comms); New research Dec 2026 (seo_agencies)",
+   4
+  ],
+  [
+   "New research Dec 2026 (ai_eval); Prior: AI-visibility landscape (30 Nov 2026)",
+   3
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (research_ci)",
+   3
+  ],
+  [
+   "New research Dec 2026 (brands_consumer); New research Dec 2026 (commerce)",
+   3
+  ],
+  [
+   "New research Dec 2026 (commerce); Prior: adjacent focus list (1 Dec 2026)",
+   3
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (commerce); Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   3
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (platforms); New research Dec 2026 (publishers)",
+   3
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (platforms)",
+   3
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); Prior: AI-visibility landscape (30 Nov 2026)",
+   3
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); New research Dec 2026 (research_ci)",
+   3
+  ],
+  [
+   "New research Dec 2026 (platforms); Prior: adjacent focus list (1 Dec 2026)",
+   3
+  ],
+  [
+   "New research Dec 2026 (platforms); New research Dec 2026 (seo_agencies)",
+   3
+  ],
+  [
+   "New research Dec 2026 (pr_comms); New research Dec 2026 (regional)",
+   3
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (platforms)",
+   2
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (publishers); Prior: adjacent focus list (1 Dec 2026)",
+   2
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); New research Dec 2026 (platforms); Prior: AI-visibility landscape (30 Nov 2026)",
+   2
+  ],
+  [
+   "New research Dec 2026 (publishers); Prior: AI-visibility landscape (30 Nov 2026)",
+   2
+  ],
+  [
+   "New research Dec 2026 (platforms); New research Dec 2026 (pr_comms); New research Dec 2026 (research_ci)",
+   2
+  ],
+  [
+   "New research Dec 2026 (ai_eval); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (brands_consumer); New research Dec 2026 (commerce)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (commerce); New research Dec 2026 (publishers)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (commerce); New research Dec 2026 (research_ci)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (commerce); Prior: AI-visibility landscape (30 Nov 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (pr_comms)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (research_ci); Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (seo_agencies); Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (publishers); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (brands_enterprise); New research Dec 2026 (commerce)",
+   1
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ads); New research Dec 2026 (brands_enterprise)",
+   1
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); New research Dec 2026 (platforms); New research Dec 2026 (pr_comms)",
+   1
+  ],
+  [
+   "New research Dec 2026 (brands_enterprise); Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (publishers); Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (publishers); New research Dec 2026 (research_ci)",
+   1
+  ],
+  [
+   "New research Dec 2026 (research_ci); Prior: AI-visibility landscape (30 Nov 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (platforms); Prior: AI-visibility landscape (30 Nov 2026); Prior: adjacent focus list (1 Dec 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (platforms); Prior: AI-visibility landscape (30 Nov 2026)",
+   1
+  ],
+  [
+   "New research Dec 2026 (commerce); New research Dec 2026 (platforms); New research Dec 2026 (pr_comms)",
+   1
+  ],
+  [
+   "New research Dec 2026 (platforms); New research Dec 2026 (research_ci)",
+   1
+  ],
+  [
+   "New research Dec 2026 (research_ci); New research Dec 2026 (seo_agencies)",
+   1
+  ],
+  [
+   "New research Dec 2026 (ai_eval); New research Dec 2026 (pr_comms); New research Dec 2026 (research_ci)",
+   1
+  ],
+  [
+   "New research Dec 2026 (pr_comms); New research Dec 2026 (publishers)",
+   1
+  ]
+ ],
+ "ready_by_use_area": [
+  [
+   "GEO/AEO and SEO agencies",
+   995
+  ],
+  [
+   "AI shopping and product visibility (brands)",
+   626
+  ],
+  [
+   "Citation and source analysis (publishers, affiliates, review sites)",
+   529
+  ],
+  [
+   "AI answer benchmarking and evaluation",
+   426
+  ],
+  [
+   "Reputation, PR and citation (agencies and PR tech)",
+   391
+  ],
+  [
+   "Embedded / white-label platforms",
+   354
+  ],
+  [
+   "AI shopping and product visibility (commerce platforms and retailers)",
+   351
+  ],
+  [
+   "Competitive intelligence and market research",
+   337
+  ],
+  [
+   "Core AEO/GEO platforms",
+   310
+  ],
+  [
+   "Regional and multilingual AI visibility",
+   279
+  ],
+  [
+   "Brand monitoring and reputation (enterprise brands)",
+   252
+  ],
+  [
+   "Ad intelligence (ChatGPT ads)",
+   224
+  ],
+  [
+   "Adjacent web-data buyers (lead gen, intent, GTM)",
+   38
+  ]
+ ],
+ "with_linkedin": 0,
+ "with_x": 0
+}
