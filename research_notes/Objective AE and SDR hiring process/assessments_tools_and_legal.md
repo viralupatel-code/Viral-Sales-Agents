@@ -184,6 +184,14 @@ Use cognitive and personality scores as one weighted, job-analysis-linked input 
 - **Interim use (§1607.5(J)).** A procedure may stay in interim use if there is "substantial evidence of validity" and a study is in progress where technically feasible. Under §1607.5(A)–(B), criterion, content and construct validity are all acceptable strategies. [LAW] — same
 - **Four-fifths rule (§1607.4(D)).** A selection rate below 4/5 of the highest group's rate is "generally" evidence of adverse impact. Smaller differences can still count if statistically and practically significant. Small-number results should be pooled over time. If the employer has not kept impact records, agencies may *infer* adverse impact. Under the "bottom line" provision (§1607.4(C)), components are evaluated when the overall process shows adverse impact. [LAW] — [29 CFR 1607.4](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/subject-group-ECFR3e3f2a1d4ba6b49/section-1607.4)
 - **UGESP still on the books.** The eCFR, current to 30 November 2026, shows no changes to §§1607.4–1607.5 since 3 January 2017. [LAW] — [eCFR 1607.4](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/subject-group-ECFR3e3f2a1d4ba6b49/section-1607.4)
+- **But UGESP is being rescinded:**
+  - On 16 October 2026 the EEOC sent OIRA a final rule (RIN 3046-AB43) rescinding the "interpretive" portions of its UGESP (29 CFR 1607), including adverse-impact and validation guidance. The agenda projects final action in November 2026 and an effective date in January 2027.
+  - A separate, earlier-stage proposal (RIN 3046-AB45) would rescind UGESP record-keeping.
+  - OPM removed UGESP references from federal civil-service rules effective 31 July 2026. DOL's rescission of the EO 11246 regulations removes OFCCP's UGESP copy (41 CFR 60-3) effective 26 October 2026.
+  - Title VII's job-relatedness and business-necessity burden (42 U.S.C. §2000e-2(k)) and the SIOP Principles are unaffected.
+
+  [PRACT] — [Ogletree, 21 Oct 2026](https://ogletree.com/insights-resources/blog-posts/eeoc-sends-oira-final-rule-rescinding-uniform-guidelines-on-employee-selection-procedures/)
+  - A Federal Register API search on 2 December 2026 showed the OPM (31 July 2026) and DOL (21 August 2026) rules but no published EEOC UGESP final rule. [LAW] — [Federal Register API query](https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22Uniform+Guidelines+on+Employee+Selection+Procedures%22&order=newest&per_page=10); [OPM IFR](https://www.federalregister.gov/documents/2026/07/31/2026-15586/removal-of-references-to-the-uniform-guidelines-on-employee-selection-procedures-in-federal)
 - **Vendors that frame scores as one input:**
   - PI provides an Administrator's Guide and Job Assessment tool "to help ensure that the scores are interpreted and used in a defensible way". [VENDOR] — [PI](https://www.predictiveindex.com/learn/support/reliability-and-validity-of-the-pi-cognitive-assessment/)
   - PI support content describes the cognitive scaled score as "a single data point alongside others" and says subscores are not reliable enough for hiring decisions. [VENDOR] (snippet) — [PI scoring](https://www.predictiveindex.com/learn/support/cognitive-assessment-scoring/)
@@ -277,6 +285,7 @@ AI is used across five tool types: resume screening/ranking, asynchronous video 
 - **Illinois (withdrawn draft rules, May 2026).** The draft listed covered AI uses including "computer-based assessments", resume screening, targeted job ads, and analysis of facial expressions or voice in interviews. "Use" would cover any AI that "influences or facilitates" a covered decision, and vendors exercising control could count as the "employer". [PRACT] — [Seyfarth](https://www.seyfarth.com/news-insights/illinois-department-of-human-rights-temporarily-withdraws-proposed-rules-on-use-of-artificial-intelligence-in-employment.html)
 - **EU emotion-recognition ban.** Since 2 February 2025 the EU AI Act prohibits "the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where… intended… for medical or safety reasons" (Art. 5(1)(f)). [LAW] — [AI Act Art. 5](https://artificialintelligenceact.eu/article/5/)
 - **Glider AI audit.** Glider AI's Interviewer reportedly had a 1 September 2026 bias audit on test data (impact ratios 0.95–1.00); no public audits were found for its proctoring or skills scoring. [PRACT] (snippet) — [HireAIScore](https://www.hireaiscore.com/vendors/glider-ai)
+- **Emotion detection and biometric proctoring are still sold.** Xobin's product pages (December 2026) advertise "Video Based Assessments: AI-powered video interviews with emotion detection and communication analysis". Its proctoring uses "facial recognition, eye tracking, audio analysis". Inferring emotions in the workplace is banned in the EU (Art. 5(1)(f), above), so buyers must switch such features off for EU candidates. [VENDOR] — [Xobin typing-test page (product listing)](https://xobin.com/skill-test-portfolio/typing-online-test/)
 
 ### Inferences
 - **Risk ranking for a small sales team** (inferred from the findings above), from highest to lowest:
@@ -303,7 +312,7 @@ AI is used across five tool types: resume screening/ranking, asynchronous video 
 ## 4. Legal guardrails in the US (Title VII/UGESP/4-5ths, ADA, NYC LL144, Illinois, Colorado, California, salary-history and pay-transparency laws, FCRA)
 
 ### Takeaway
-As of December 2026, federal enforcement of disparate impact has pulled back (EO 14281; DOJ OLC opinion of 9 June 2026). However, Title VII's statutory disparate-impact provision, the UGESP text and private litigation remain, and state and local rules keep growing:
+As of December 2026, federal enforcement of disparate impact has pulled back (EO 14281; DOJ OLC opinion of 9 June 2026). The EEOC's final rule rescinding UGESP's interpretive portions has been at OIRA since 16 October 2026 (target effective date January 2027) and was not yet published in the Federal Register as of 2 December 2026. However, Title VII's statutory disparate-impact provision and private litigation remain, 14 state AGs say disparate impact is still enforceable, and state and local rules keep growing:
 - **NYC LL144:** in force; enforcement criticised and expected to tighten.
 - **Illinois HB 3773:** in force since 1 January 2026; implementing rules postponed in June 2026.
 - **Illinois AI Video Interview Act:** since 2020.
@@ -318,6 +327,20 @@ Salary-history bans and pay-range posting laws continue to spread, and FCRA gove
 - The four-fifths rule, record-keeping by race/sex/ethnicity, the "bottom line" provision, validity standards, ranking vs. pass/fail, and cut-off scores are set out in 29 CFR 1607.4–1607.5. These are unchanged since 2017 as of 30 November 2026. [LAW] — [eCFR 1607.4](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/subject-group-ECFR3e3f2a1d4ba6b49/section-1607.4); [eCFR 1607.5](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/subject-group-ECFRdb347e844acdea6/section-1607.5)
 - On 9 June 2026, DOJ's Office of Legal Counsel opined that the EEOC's disparate-impact guidelines are unconstitutional, implementing EO 14281. The EEOC Chair welcomed the opinion. [LAW] — [DOJ](https://www.justice.gov/opa/pr/justice-department-concludes-eeoc-disparate-impact-guidelines-violate-constitution)
 - Disparate impact remains codified in Title VII (42 U.S.C. §2000e-2(k)), an executive order cannot amend a statute, and private plaintiffs can still sue. The EEOC's new enforcement plan reportedly prioritises disparate treatment. [PRACT] (snippet) — [Reed Smith](https://www.reedsmith.com/our-insights/blogs/employment-law-watch/102n2un/doj-shifts-stance-on-disparate-impact-what-employers-need-to-know/); [Workforce Bulletin](https://www.workforcebulletin.com/the-death-of-disparate-impact-what-recent-doj-guidance-signals-to-employers)
+- **UGESP rescission.**
+  - The EEOC sent OIRA a final rule (RIN 3046-AB43) on 16 October 2026 rescinding UGESP's interpretive portions, targeting a January 2027 effective date. A record-keeping rescission (RIN 3046-AB45) has not yet been proposed. OPM (31 July 2026) and DOL/OFCCP (effective 26 October 2026) have already dropped their UGESP references.
+  - The EEOC's general record-retention rule (29 CFR 1602.14) is unaffected.
+  - Fourteen state attorneys general issued joint guidance that disparate impact remains enforceable. New Jersey adopted rules codifying disparate impact, including for automated tools, and Illinois amended its Human Rights Act to codify disparate impact in employment from 1 June 2027.
+  - The EEOC is also moving to rescind its 2012 criminal-records guidance.
+
+  [PRACT] — [Ogletree, 21 Oct 2026](https://ogletree.com/insights-resources/blog-posts/eeoc-sends-oira-final-rule-rescinding-uniform-guidelines-on-employee-selection-procedures/)
+- **Other EEOC actions in 2026:**
+  - The EEOC's 2026 National Enforcement Plan steps back from disparate-impact enforcement and prioritises DEI-related intentional discrimination and "protecting American workers" (national origin).
+  - It is expected to rescind its 1980 national-origin guidelines (RIN 3046-AB40), citing their presumption against English-only rules.
+  - It rescinded its 1979 affirmative-action guidance on 30 June 2026.
+  - It voted on 21 July 2026 to propose eliminating EEO-1 reporting.
+
+  [PRACT] — [Troutman Pepper Locke](https://www.troutman.com/insights/eeocs-2026-national-enforcement-plan-and-related-actions-what-changed-and-what-employers-should-do-now/)
 
 **ADA**
 - The MMPI, used as a promotion screen, was held to be a medical examination because it was "designed, at least in part, to reveal mental illness" (*Karraker v. Rent-A-Center*, 7th Cir. 2005). [LAW via commentary] (snippet) — [JAAPL](https://jaapl.org/content/34/2/255)
@@ -656,6 +679,7 @@ A defensible, objective process for a growth-stage B2B SaaS sales team rests on:
 ### Cited Findings
 - **Validity hierarchy.** Structured interviews are the strongest predictor (.42), with job knowledge .40, work samples .33 and cognitive ability .31. Contextualised personality outperforms generic personality. [PEER via INDEP] — [SIOP TIP](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance-new-research-says-its-time-to-think-again/)
 - **Documentation and cut scores.** Employers must keep adverse-impact records by sex and race/ethnicity, and missing records allow agencies to infer adverse impact. Cut-offs should reflect "acceptable proficiency", and ranking needs stronger evidence than pass/fail. [LAW] — [29 CFR 1607.4](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/subject-group-ECFR3e3f2a1d4ba6b49/section-1607.4); [29 CFR 1607.5](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/subject-group-ECFRdb347e844acdea6/section-1607.5)
+- **After the UGESP rescission.** The EEOC's UGESP is expected to lose its interpretive portions from about January 2027 (final rule at OIRA). Practitioners note that Title VII's job-relatedness burden remains, courts may still find UGESP principles persuasive, the SIOP Principles are unaffected, and 29 CFR 1602.14 record retention continues. Changing retention practices could also raise spoliation risk. [PRACT] — [Ogletree](https://ogletree.com/insights-resources/blog-posts/eeoc-sends-oira-final-rule-rescinding-uniform-guidelines-on-employee-selection-procedures/)
 - **Record retention:**
   - California ADS records: 4 years. [PRACT] — [Jackson Lewis](https://www.jacksonlewis.com/publication/californias-new-ai-regulations-take-effect-oct-1-heres-your-compliance-checklist)
   - Colorado ADMT records: 3 years. [LAW] — [CO SB26-189](https://leg.colorado.gov/bills/sb26-189)
@@ -722,3 +746,170 @@ These are synthesised recommendations based on the findings above.
 - No validity data for any vendor on Indian sales samples was found.
 - No legal source was found on whether an AI-buyer role-play scored by humans counts as an AEDT, ADS or ADMT. The inference is that it does not when the AI does no scoring, but this needs counsel's confirmation.
 - State fair-chance laws and UK DBS/right-to-work rules were out of scope or not researched.
+
+---
+
+## 9. Typing speed (WPM) as a proxy for English proficiency: (a) available typing and English-proficiency tests; (b) legal and fairness guardrails (added at the user's request, 2 Dec 2026)
+
+### Takeaway
+**Typing speed is not a valid measure of English proficiency.**
+- Commercial typing tests measure keyboarding speed and accuracy, in TestGorilla's case on randomly generated word lists. Vendors position them for data-entry, admin and support roles, not sales.
+- Language testers treat keyboarding as a separate skill that can distort scores. Pearson's Versant Professional English Test reports "typing speed and accuracy" separately from its speaking, listening, reading and writing scores. Barkaoui (2014) found TOEFL iBT writing scores depended mainly on L2 proficiency, with keyboarding a significant but weak influence.
+
+**What to use instead.** Use a CEFR-aligned test of the English skills the role actually uses: spoken interaction and business writing for SDRs and AEs. Options include Versant, Cambridge Linguaskill (Business), the EF SET 4-skill, Emmersion TrueNorth and Mettl SpeechX. Pair it with a job-content call role-play and an email task scored with a rubric.
+
+**Legal position:**
+- **US national origin.** An English-fluency requirement is lawful only at the level the job actually needs. The EEOC lists fluency requirements and accent-based decisions among the selection procedures it scrutinises for national-origin discrimination. A planned EEOC rescission of the 1980 national-origin guidelines was not confirmed as final.
+- **US validity rules.** Title VII's job-relatedness burden is statutory, even though UGESP's interpretive portions are being rescinded (final rule at OIRA, January 2027 target). Under UGESP's content-validity standards, a WPM test used to infer "English" is a construct inference, not a work sample.
+- **ADA.** Timed tests must measure the intended skill rather than an impaired manual or sensory skill. More time or another format may be required, and speed may be a selection criterion only if it is an essential function.
+- **ADEA.** Practices with disparate impact on older applicants need a "reasonable factor other than age" defence, and courts and agencies consider whether the employer assessed age impact.
+- **UK.** Indirect discrimination (age, disability, race/nationality) and the duty to adjust test formats (*GLS v Brookes*) apply. Visa English (B2 since 8 January 2026 for new Skilled Worker applications) needs a Home Office-approved SELT.
+- **India.** I found no statute restricting English requirements in private hiring. The RPwD framework and Indian government exam norms (at least 20 minutes per hour compensatory time) are the reference points for accommodation.
+
+### Cited Findings
+
+**(a) Typing tests**
+- **TestGorilla "Typing Speed (Lowercase Only)"**
+  - **Format:** 2 minutes, entry-level, English; "a randomly generated sequence of lowercase words" measuring WPM and accuracy.
+  - **Variants:** capitalisation and punctuation, plus 10-key numeric.
+  - **Target roles:** "office administrators and support professionals, customer service professionals… legal and medical transcribers".
+  - **Development:** built by subject-matter experts, "peer-reviewed by another expert, then calibrated using hundreds of test takers". No criterion validity is shown.
+
+  [VENDOR] — [TestGorilla typing test](https://www.testgorilla.com/test-library/typing-speed-tests/typing-speed-lowercase-only-test/)
+  - **Cost:** 1 credit per candidate within the Free ($0, 10 credits/month), Core (from $215/month) or Plus (from $520/month) plans. INR billing is available. [VENDOR] — [TestGorilla Pricing](https://www.testgorilla.com/pricing/)
+- **Mercer | Mettl Typing Skills Test.** A "timed practical assessment" of "keyboarding skills (typing speed and accuracy)" using a typing simulator. Mettl classes it as an "Aptitude" test and lists relevant roles as "Data Entry, Assistant and Secretarial Work, Customer Support Representative". Its FAQ says "a typing speed of 40 WPM is generally considered acceptable". Available on request; Mettl's India office is in Gurugram. [VENDOR] — [Mettl Typing Skills Test](https://mettl.com/test/typing-skills-test/)
+- **Xobin Typing Test**
+  - **Measures:** WPM, accuracy, "keyboard familiarity" and error detection/correction.
+  - **Format:** 30–45 minutes, English plus 6 other languages.
+  - **Usage stats:** 21,860 candidates assessed, 68% pass rate.
+  - **Target roles:** data-entry operator, administrative assistant, customer-support executive, virtual assistant, content moderator.
+  - **Hosting:** data centres include India.
+
+  [VENDOR] — [Xobin Typing Test](https://xobin.com/skill-test-portfolio/typing-online-test/)
+- **Criteria Typing Test.** Produces WPM, number of errors and "Adjusted WPM (WPM − Errors)". Criteria lists typing and ten-key tests for data-entry roles. [VENDOR] (snippet) — [Criteria help doc](https://criteriacorp.helpdocs.io/article/63sprg69ta-typing-tests); [Criteria data-entry page](https://criteriacorp.com/solutions/pre-employment-testing-for-data-entry-positions)
+- **Benchmarks.** These are vendor norms, not validated cut-offs: about 40 WPM "acceptable" (Mettl) and 40–60 WPM "good" (TestGorilla blog). [VENDOR] — [Mettl](https://mettl.com/test/typing-skills-test/); (snippet) [TestGorilla blog](https://www.testgorilla.com/blog/good-typing-speed/)
+- **Large-sample typing data.** Dhakal, Feit, Kristensson & Oulasvirta (CHI 2018) analysed 136 million keystrokes from 168,000 volunteers on an online typing test. Average speed was about 52 WPM, the fastest about 120 WPM, and fast typists used "rollover" keystrokes. The sample was mostly younger, and over 70% had taken a touch-typing class, so it is not representative. [PEER] (snippet) — [Aalto University](https://aalto.fi/en/news/the-traits-of-fast-typists-discovered-by-analysing-136-million-keystrokes); [paper PDF](https://www.pokristensson.com/pubs/DhakalEtAlCHI2018.pdf)
+- **Keyboarding as a nuisance variable in language tests:**
+  - Barkaoui (2014, *Language Testing* 31:241–259) examined L2 proficiency and keyboarding skills on TOEFL iBT writing tasks. Performance depended mainly on English proficiency. Keyboarding had a significant but weak effect, and keyboarding and L2 writing ability were positively related. [PEER] (snippet) — [British Library record](https://eld.bl.uk/catalog/100055879514_0x000001); [Barkaoui, British Council PDF](https://www.britishcouncil.org/sites/default/files/barkaoui.pdf)
+  - Van Waes et al. (2021) built a standardised copy-typing task and recommend measuring and controlling for typing fluency separately when studying writing. [PEER] (snippet) — [Reading & Writing / Springer](https://doi.org/10.1007%2Fs11145-019-09953-8)
+
+**(a) English-proficiency tests**
+- **Pearson Versant Professional English Test (VPET)**
+  - **Skills:** Speaking, Listening, Reading and Writing; about 60 minutes; 58 items.
+  - **Tasks include:** sentence completion, passage reconstruction, e-mail writing, dictation, "Repeat", speaking situations and story retellings.
+  - **Scores:** reported on Pearson's Global Scale of English (10–90). The score report also lists "Typing speed and accuracy" as a separate item.
+  - **Price in India:** the India Pearson store sells a *practice* version for Rs 1,100. Official tests are arranged through the hiring organisation.
+
+  [VENDOR] — [Pearson Versant India store](https://inr-versantstore.pearson.com/versant-professional-english-test/p/VERSPT-PET2)
+  - **Other pricing and use.** One authorised Singapore centre charges SGD 75 for an official test. Versant is widely used in BPO hiring in India. [PRACT] (snippet) — [TalkDrill BPO guide](https://www.talkdrill.com/blog/exams/bpo-english-tests/)
+  - **Validity.** Bernstein, Van Moere & Cheng (2010, *Language Testing*) report that automated Versant-family speaking-test scores correlated r = .77–.92 with oral proficiency interviews across four languages. The authors were Pearson/Ordinate researchers, so this is peer-reviewed but vendor-affiliated. [PEER] (snippet) — [paper record](https://www.bohrium.com/paper-details/validating-automated-speaking-tests/811773128370814976-12377)
+- **Cambridge Linguaskill (incl. Linguaskill Business)**
+  - **Format:** an online, on-demand, "AI and computer-adaptive" test reporting English "from B1 to C2 level on the CEFR". It is modular (speaking, writing, reading, listening) and issues a certificate and score report. The Business variant tests workplace English.
+
+  [VENDOR] — [Cambridge English](https://www.cambridgeenglish.org/exams-and-tests/linguaskill/)
+  - **Price in India.** No official list price. Centres set prices: about ₹4,236–₹7,000 listed, and ₹6,000–₹9,000 cited as typical. [PRACT] (snippet) — [Linguaskill Academy](https://linguaskillacademy.com/en/linguaskill-price/); [Cambridge Connect shop](https://shop.cambridgeconnect.org/)
+- **EF SET (EF Education First)**
+  - **Price:** free.
+  - **Versions:** a 2-skill test (reading and listening, adaptive) and a 4-skill test that adds AI-scored speaking and writing. Both report CEFR A1–C2.
+  - **Development:** built with language-testing advisers, including Lyle Bachman as initial design consultant and UNC Greensboro psychometricians, using a formal CEFR standard-setting study.
+  - **Security:** the public version is not proctored and identity is not checked. Companies can run proctored sessions.
+  - **Retakes:** limited to 1 per 90 days.
+  - **Documentation:** an "EF SET Academic Report" is published.
+
+  [VENDOR] — [EF SET FAQ](https://www.efset.org/faq/)
+- **Emmersion TrueNorth**
+  - **Format:** an adaptive AI-scored speaking test of under 15 minutes, scored 0–10 and mapped to CEFR, ACTFL and TOEFL.
+  - **Customer cut-offs:** Emmersion says many customers set 6.7 (about B2) as the minimum.
+  - **Price:** individual certification about $49; organisational pricing by quote.
+  - **Criticism:** commentators say its elicited-imitation ("listen and repeat") method predicts rather than directly measures conversational ability.
+
+  [VENDOR/PRACT] (snippet) — [Emmersion support](https://support.emmersion.ai/support/solutions/articles/60000883103-get-started-using-the-truenorth-scale); [Hallo review](https://hallo.ai/top-4-best-ai-language-proficiency-assessments/); [Papora](https://www.papora.com/business/blog/language-tests-for-hiring/)
+- **Mercer | Mettl SpeechX (spoken English).** AI scoring of pronunciation, fluency, grammar and listening comprehension, mapped to CEFR. Mettl claims it "considers local accents and regional variations" and uses Carnegie Speech technology. It is marketed to BPOs. No independent validation was found. [VENDOR] (snippet) — [Mettl English proficiency test](https://mettl.com/english-proficiency-test/); [Mettl blog](https://blog.mettl.com/english-proficiency-test-software/)
+- **Xobin.** Sells a "CEFR Test", a "Communication Checker" and "Communication Assessments" (speaking and writing). [VENDOR] — [Xobin](https://xobin.com/pricing/)
+- **TestGorilla English B1/B2/C2.** CEFR-based multiple-choice reading and listening tests of about 10–12 minutes; no speaking component was found. [VENDOR] (snippet) — [TestGorilla English B2](https://testgorilla.com/test-library/language-tests/english-upper-intermediate-b2-test)
+- **Duolingo English Test and independent review.**
+  - DET is an at-home adaptive test priced at about $59–70 in 2026 (sources conflict). [PRACT] (snippet) — [Coursera guide](https://www.coursera.org/in/articles/duolingo-english-test)
+  - Isbell & Kremmel (2020, *Language Testing*) independently reviewed seven at-home tests, including the Duolingo English Test, Versant, LanguageCert, IELTS Indicator and TOEFL iBT Home Edition. Their main concerns were technology demands, security and validity of score use. [PEER/INDEP] (snippet) — [paper listing](https://bergesinstitutespanish.com/papers/106)
+- **TOEIC (ETS).** Separate Listening & Reading (10–990) and Speaking & Writing (20–400) tests, built around workplace content. An undated source gives the India fee as about US$85. [PRACT] (snippet) — [Shiksha](https://www.shiksha.com/studyabroad/all-about-toeic-exam-articlepage-221990); [GyanDhan](https://www.gyandhan.com/blogs/toeic-exam)
+
+**(b) Legal and fairness guardrails: US**
+- **National-origin guidelines (29 CFR 1606.6).** The EEOC applies UGESP to national-origin adverse impact (§1606.6(a)(1)). It "has found that the use of the following selection procedures may be discriminatory on the basis of national origin… will carefully investigate… (1) Fluency-in-English requirements, such as denying employment opportunities because of an individual's foreign accent, or inability to communicate well in English" (§1606.6(b)(1)). [LAW] — [29 CFR 1606.6 (Cornell LII)](https://www.law.cornell.edu/cfr/text/29/1606.6)
+- **EEOC Enforcement Guidance on National Origin Discrimination (Notice 915.005, 18 November 2016):**
+  - "an English fluency or English proficiency requirement is permissible only if required for the effective performance of the position for which it is imposed".
+  - Employers should assess the required level "on a case-by-case basis". "Applying uniform fluency requirements to a broad range of dissimilar positions or requiring a greater degree of fluency than is necessary for a position may result in a violation of Title VII."
+  - **Example 25:** rejecting an applicant with "very limited skill with spoken English" for a retail **sales** job serving English-only customers did not violate Title VII.
+  - **Accent:** decisions may rest on accent only if it "interferes materially with job performance". The employer must show that effective spoken English is required *and* that the accent materially interferes. Customer or co-worker preference is not a justification.
+
+  [LAW (agency guidance)] — [EEOC guidance](https://www.eeoc.gov/laws/guidance/eeoc-enforcement-guidance-national-origin-discrimination); text read from a hosted copy: [PDF copy](https://pospislaw.com/wp-content/uploads/2016/11/EEOC-Enforcement-Guidance-on-National-Origin-Discrimination.pdf)
+- **Status of the national-origin guidelines.** The EEOC is expected to rescind its 1980 national-origin guidelines (RIN 3046-AB40). Title VII's ban on national-origin discrimination is unchanged. [PRACT] — [Troutman Pepper Locke](https://www.troutman.com/insights/eeocs-2026-national-enforcement-plan-and-related-actions-what-changed-and-what-employers-should-do-now/)
+  - Bloomberg Law (23 July 2026) described the rescission as planned. A November 2026 source said the guidance was still posted on eeoc.gov. [PRACT] (snippet) — [Bloomberg Law](https://news.bloomberglaw.com/daily-labor-report/employer-english-only-rules-risk-suits-even-with-eeoc-rescission)
+  - Executive Order 14224 (1 March 2025) makes English the official language for the federal government. It does not change private employers' Title VII duties. [PRACT] (snippet) — [Employers Council](https://members.employerscouncil.org/blogs/barbara-bagdon/2026/03/19/executive-order-14224-establishes-english-as-the-o?hlmlt=BL)
+- **UGESP content-validity standards (29 CFR 1607.14, current to 30 November 2026):**
+  - Content validity fits "to the extent that it is a representative sample of the content of the job". A knowledge, skill or ability (KSA) may be justified if "operationally defined" and "a necessary prerequisite".
+  - A content strategy "is not appropriate for demonstrating the validity of selection procedures which purport to measure traits or constructs" (§14C(1)).
+  - A skill test "should either closely approximate an observable work behavior, or its product should closely approximate an observable work product" (§14C(4)).
+  - Ranking on a content-valid test requires showing that higher scores mean better performance (§14C(9)).
+  - "Sole reliance upon a single selection instrument which is related to only one of many job duties… will also be subject to close review" (§14B(6)).
+
+  [LAW] — [29 CFR 1607.14](https://www.ecfr.gov/current/title-29/part-1607/section-1607.14)
+  - **Status of these standards:** the EEOC's rescission of UGESP's interpretive portions is pending at OIRA (January 2027 target). Title VII's job-relatedness and business-necessity burden remains. [PRACT] — [Ogletree](https://ogletree.com/insights-resources/blog-posts/eeoc-sends-oira-final-rule-rescinding-uniform-guidelines-on-employee-selection-procedures/)
+- **ADA, test administration (29 CFR 1630.11).** Tests given to applicants with disabilities that impair "sensory, manual or speaking skills" must "accurately reflect the skills, aptitude, or whatever other factor… the test purports to measure, rather than reflecting the impaired sensory, manual, or speaking skills… (except where such skills are the factors that the test purports to measure)". [LAW] — [eCFR 1630.11](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1630/section-1630.11)
+- **ADA interpretive guidance (Appendix to Part 1630, §1630.11):**
+  - Tests must be given "in formats that do not require the use of the impaired skill".
+  - An employer "may also be required… to allow more time to complete the test", or to evaluate the skill another way (interview, education, work experience).
+  - An employer "could require that an applicant complete a test within established time frames if speed were one of the skills for which the applicant was being tested. However, the results… could not be used to exclude an individual with a disability unless the skill was necessary to perform an essential function… and no reasonable accommodation was available."
+  - Under §1630.10, criteria that screen out people with disabilities must be "job related… and consistent with business necessity".
+
+  [LAW] — [29 CFR Part 1630 Appendix (Cornell LII)](https://www.law.cornell.edu/cfr/text/29/appendix-to_part_1630)
+- **ADEA, reasonable factors other than age (29 CFR 1625.7):**
+  - A practice that "adversely affects individuals within the protected age group on the basis of older age is discriminatory unless the practice is justified by a 'reasonable factor other than age'". The employer bears the burden of proving the defence.
+  - Relevant factors include "the extent to which the employer assessed the adverse impact of its employment practice on older workers" (§1625.7(c)–(e)).
+
+  [LAW] — [29 CFR 1625.7 (Cornell LII)](https://www.law.cornell.edu/cfr/text/29/1625.7)
+- **Automated age screening.** *EEOC v. iTutorGroup* (E.D.N.Y. No. 1:22-cv-02565) settled for $365,000 in September 2023. Application software allegedly auto-rejected women aged 55+ and men aged 60+ (200+ applicants). The company denied wrongdoing. [LAW (regulator press release)] (snippet) — [EEOC](https://eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit)
+- **Typing and age.** Salthouse (1984, *J. Exp. Psych.: General*) studied typists aged 19–72 (17–104 net WPM). Older typists were slower in tapping and choice reaction time but *not* in typing speed, apparently because they anticipate upcoming characters. Salthouse cautions this may reflect selection of skilled older typists. [PEER] (snippet) — [PubMed 6237168](https://pubmed.ncbi.nlm.nih.gov/6237168); [summary](https://www.jimdavies.org/summaries/salthouse1984.html)
+
+**(b) Legal and fairness guardrails: UK**
+- **Indirect discrimination (Equality Act 2010 s.19).** A "provision, criterion or practice" that puts people sharing a protected characteristic at a particular disadvantage is unlawful unless shown to be "a proportionate means of achieving a legitimate aim". Relevant characteristics include age, disability and race (which covers nationality and national origins). The text is current to 26 November 2026. [LAW] — [legislation.gov.uk s.19](https://www.legislation.gov.uk/ukpga/2010/15/section/19)
+- ***Government Legal Service v Brookes* [2017] IRLR 780 (UKEAT/0302/16/RN).** A mandatory online multiple-choice situational-judgement test put an applicant with Asperger's at a disadvantage. She had asked to give short written answers instead. Refusing was indirect disability discrimination and a breach of the reasonable-adjustments duty, even though the multiple-choice format served a legitimate aim. [LAW (judgment) via PRACT] (snippet) — [EAT judgment PDF](https://assets.publishing.service.gov.uk/media/59f73e7be5274a3485f7ce7d/The_Government_Legal_Service_v_Ms_T_Brookes_UKEAT_0302_16_RN.pdf); [HSF Kramer](https://www.hsfkramer.com/notes/employment/2017-06/uk-recruitment-employers-may-need-to-consider-adjustments-to-psychometric-testing-or-other-processes-which-could-disadvantage-disabled-candidates)
+- **Health questions (s.60).** Employers may ask about health pre-offer only to establish adjustments for assessments, among other narrow exceptions (see Section 2). [LAW] — [legislation.gov.uk s.60](https://www.legislation.gov.uk/ukpga/2010/15/section/60)
+- **Visa English requirement.** The Skilled Worker (and related routes) English requirement rose from B1 to B2 for initial applications on or after 8 January 2026. Evidence must come from a Home Office-approved SELT, such as IELTS for UKVI, PTE Academic UKVI, LanguageCert SELT or Trinity SELT. [PRACT/LAW] (snippet) — [GOV.UK guidance](https://www.gov.uk/government/publications/english-language-requirement-levels-for-immigration-applications/english-language-requirement-levels-for-immigration-applications); [Littler](https://www.littler.com/news-analysis/asap/higher-english-language-requirements-uk-work-visas)
+
+**(b) Legal and fairness guardrails: India**
+- **RPwD Act 2016.**
+  - s.20: non-discrimination and reasonable accommodation in **government** establishments.
+  - s.21: equal-opportunity policies. Under the implementing rules, private establishments with 20 or more employees must have a policy with prescribed contents, displayed on their website.
+
+  [LAW via PRACT] (snippet) — [India Code: RPwD Act PDF](https://indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf); [Gujarat EOP example](https://sje.gujarat.gov.in/disability/assets/downloads/Equal_Oppertunity_Policy_2021.pdf)
+- **Government exam norms.** Government guidelines for written exams for persons with benchmark disabilities provide compensatory time of at least 20 minutes per hour and set scribe eligibility. A revised DEPwD guideline of 1 August 2025 was reportedly in abeyance until 31 March 2026. [LAW via PRACT] (snippet) — [Vikaspedia](https://vikaspedia.in/social-welfare/differently-abled-welfare/policies-and-standards/guidelines-for-conducting-written-examination-for-pwd); [DEPwD PDF](https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf)
+- **Code on Wages s.3(2)(ii).** Bars sex discrimination "while recruiting any employee for the same work or work of similar nature" (see Section 6). [LAW] — [Code on Wages s.3](https://www.advocatekhoj.com/library/bareacts/codeonwages/3.php)
+
+### Inferences
+- **WPM is the wrong instrument for the stated purpose.**
+  - Copy-typing speed mostly reflects motor fluency and keyboard practice, including touch-typing training and computer access, with only a weak link to language proficiency (Barkaoui).
+  - Typing tests built on random word lists (TestGorilla) barely involve language at all.
+  - Vendors themselves position typing tests for data entry and support, not sales.
+  - Using WPM to infer "English proficiency" is therefore a construct inference that UGESP §14C(1) says cannot rest on content validity, and a startup cannot produce the criterion evidence needed instead.
+- **Fairness risks of a WPM screen:**
+  - Disability: motor impairments, dyslexia, dyspraxia, RSI. Extra time or alternatives are needed under the ADA and the Equality Act.
+  - Age: possible impact if older candidates are less practised. Salthouse suggests skilled older typists are not slower, so the effect is likely about practice. Monitor it and document a reasonable-factor-other-than-age rationale.
+  - Socioeconomic background: keyboard access, a serious consideration in India.
+  - National origin: indirectly, if WPM is treated as an "English" proxy.
+- **Defensible alternative for SDR/AE hiring:**
+  1. Define the English level each role needs, and document why. For example, CEFR C1 spoken and written for an AE selling to UK/US enterprise buyers; B2 for an SDR selling to Indian e-commerce brands. Do not apply one level across dissimilar roles (EEOC 2016 guidance).
+  2. Measure speaking and listening with a CEFR-aligned spoken test (Versant, Linguaskill Business speaking module, EF SET 4-skill, Emmersion, or Mettl SpeechX for India BPO-style volume). Better still, use the job-content cold-call or discovery role-play already in the process, scored on comprehensibility, clarity and persuasion, not accent.
+  3. Measure writing with a role-specific email or LinkedIn task scored on content and correctness, giving reasonable time rather than scoring keystroke speed.
+  4. Keep a typing test only if live chat or high-volume data entry is a genuine essential function. Then use a low floor (e.g., about 30–40 WPM, within vendors' "acceptable" range), offer extended time or alternatives on request, and record it as a keyboarding check, not an English measure.
+  5. Monitor pass rates by age band and sex, plus race/national origin in the US. Log accommodation requests, and keep the job-analysis rationale.
+- **India accommodations.** Adopt government-style compensatory time (at least 20 minutes per hour) and alternative formats for candidates with relevant disabilities. This is not strictly mandated for private employers outside the RPwD equal-opportunity-policy rules, but it is a defensible benchmark.
+- **UK visas.** For UK hires needing sponsorship, the employer's own English test does not replace the B2 SELT required for the visa.
+
+### Gaps
+- I found no peer-reviewed study that correlates typing WPM with English proficiency, or with sales performance, in a hiring context.
+- The claim that L2 copy-typing is slower than L1 could not be verified from full texts.
+- Official employer prices for Versant and Linguaskill in India are not published.
+- Cambridge's Linguaskill validation reports and the EF SET Academic Report were not opened, and no independent validation of Emmersion, Mettl SpeechX or the TestGorilla/Xobin English tests was found.
+- The full text of the RPwD Act could not be retrieved (India Code timed out), so the s.20/21 and Rule 8 details rest on secondary sources.
+- No Indian case law or guidance on English-language requirements in private hiring was found.
+- The UK EHRC Employment Code's discussion of language requirements was not reviewed.
+- Two statuses after 2 December 2026 are unknown: whether the EEOC has finalised rescission of the national-origin guidelines (RIN 3046-AB40), and whether the UGESP final rule (RIN 3046-AB43) has been published.
