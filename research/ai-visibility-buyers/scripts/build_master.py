@@ -80,6 +80,20 @@ def key_of(r):
     return ("d", d) if d else ("n", norm_name(r.get("company")))
 
 
+COUNTRY_ALIASES = {
+    "us": "United States", "usa": "United States", "u.s.": "United States",
+    "united states of america": "United States", "uk": "United Kingdom",
+    "england": "United Kingdom", "scotland": "United Kingdom", "great britain": "United Kingdom",
+    "korea": "South Korea", "republic of korea": "South Korea", "uae": "United Arab Emirates",
+    "": "",
+}
+
+
+def clean_country(c):
+    c = (c or "").strip()
+    return COUNTRY_ALIASES.get(c.lower(), c)
+
+
 def country_of(hq):
     if not hq:
         return ""
@@ -135,7 +149,7 @@ def load_prior(folder):
                 "priority_tier": TIER_MAP.get(r.get("tier", ""), "2"),
                 "linkedin_url": "", "x_handle": "", "evidence": r.get("domain_check", ""),
                 "confidence": "High", "source_url": r.get("evidence", ""),
-                "notes": "; ".join(x for x in [r.get("flag"), r.get("dedupe_status_1dec"), "Proposed owner: " + r.get("owner_proposed", "")] if x),
+                "notes": r.get("flag", ""),
                 "list_source": "Prior: adjacent focus list (1 Dec 2026)",
             })
     return rows
@@ -221,6 +235,7 @@ def main():
         m["other_use_areas"] = "; ".join(sorted({r["use_area"] for r in grp} - {m["use_area"]}))
         m["list_source"] = "; ".join(sorted({r["list_source"] for r in grp}))
         m["anakin_relationship"] = rel.get(norm_name(m["company"]), "")
+        m["hq_country"] = clean_country(m.get("hq_country"))
 
         notes_all = " ".join(r.get("notes", "") for r in grp).lower()
         flags = []
@@ -268,6 +283,8 @@ def main():
             status = "Hold: sanctions check"
         elif not d:
             status = "Needs domain"
+        elif not a.sdr:
+            status = "Not yet checked against SDR lists"
         else:
             status = "Net new"
         m["outreach_status"] = status
@@ -279,7 +296,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=OUT)
         w.writeheader()
         w.writerows(out)
-    ready = [r for r in out if r["outreach_status"] == "Net new"]
+    ready = [r for r in out if r["outreach_status"] in ("Net new", "Not yet checked against SDR lists")]
     with open(os.path.join(a.out, "outreach-ready.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=OUT)
         w.writeheader()
