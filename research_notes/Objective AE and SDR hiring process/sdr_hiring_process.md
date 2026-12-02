@@ -859,3 +859,118 @@ Accent bias in hiring is well documented. Standard-accented candidates are rated
 - No peer-reviewed study was found that validates a "listener recall" comprehensibility measure in sales hiring. The rubric item is an inferred design drawn from the accentedness/comprehensibility distinction in the linguistics literature, but Munro & Derwing (1995) was not accessed in this session.
 - No independent validity or adverse-impact data was found for Versant, EF SET or CEFR-based tests in Indian sales hiring; only vendor material, much of it from 2009.
 - No evidence was found on which communication behaviours predict SDR meeting conversion with US vs UK vs Australian buyers. Market-specific adaptation guidance remains practitioner intuition.
+
+## Q9. Typing speed (WPM) as a hiring parameter and as a barometer of English proficiency (added at the requester's request)
+
+### Takeaway
+- **Typing tests are rare in B2B SaaS SDR hiring.** No SDR/BDR posting or SDR hiring guide reviewed sets a WPM bar. They are standard in India's BPO "non-voice" and chat hiring, typically about 30–35 WPM at 90–95% accuracy, and in contact-centre screening generally.
+- **Copy-typing WPM is a poor proxy for English proficiency.** Pearson, a major English-test publisher, uses its 60-second copy-typing task only as a *validity check* on its writing test. Typing is not one of the five scored subscores, and Pearson says typing skill must be "disambiguate[d]… from their written English proficiency." Writing researchers likewise use copy tasks specifically to *separate* motor typing skill from language processes.
+- **Composition, not keystrokes, is the bottleneck.** Composing runs at about 19 WPM versus about 33 WPM for copy-typing in a classic study.
+- **AI drafting further shrinks the value of raw speed.** 87% of sales organisations now use AI for tasks including drafting emails, and sellers expect agents to cut email-drafting time by 36%.
+- **Recommendation:** do not use WPM as a scored criterion or as an English proxy. At most, use a low pass/fail functional floor (with accommodations) when the role includes live chat. Measure English directly through job-relevant work samples: a timed cold email from an account brief, a live chat or DM reply simulation, an edit task, and the spoken role-play.
+
+### Cited Findings
+
+**How typing tests are used: SDR/inside sales vs India BPO**
+- [VEN/PRAC, low-quality sources, search summary] No typing-speed requirement specific to SDRs was found. Career and typing-test blogs give adjacent-role figures from 35–70 WPM for customer service or chat support, and "for most office jobs, 40 WPM (the average) is acceptable." Provenance of individual figures is unclear. — [Typelit](https://www.typelit.io/blog/typing-speed-requirements); [TypeTest.io](https://typetest.io/blog/posts/2026-03-08-typing-speed-for-job-applications.html)
+- [VEN] TestGorilla (sells typing tests): "A good typing speed in the workplace is around 40 to 60 WPM," with customer service representatives at 50–70 WPM. Its tests are copy tasks: candidates "type a set passage within a time limit" for "instant results on WPM and error rates." Even this vendor states "typing speed is rarely the only factor that impacts the success of a person in a specific role." — [TestGorilla (updated Oct 2024)](https://www.testgorilla.com/blog/good-typing-speed)
+- [PRAC, job posting, read directly] A Teleperformance international chat role in Mohali, India specifies: "Typing Speed - 30 WPM; Accuracy - 90%, Language Proficiency: B2, 10th + 2." Language is specified *separately*, as a CEFR level, not inferred from WPM. — [Built In posting](https://builtin.com/job/mohali-40-amr-chat-28-may-26/9368023)
+- [PRAC, search summary] An IntouchCX international chat role in Hyderabad asks for "30 WPM+ with good accuracy," and another India non-voice posting asks for 35 WPM at 95% accuracy. — [beincareer](https://beincareer.com/intouchcx-hiring-in-hyderabad/)
+- [VEN, conflict of interest: sells chat simulations] Harver argues typing tests "simply aren't a good indicator of job performance" when used in isolation. "Even live chat agents who are only responsible for written chat support require more skills than just typing speed or accuracy." It recommends job simulations that assess "multitasking, language and grammar proficiency, as well as typing skills" together. — [Harver (2022)](https://harver.com/blog/chat-support-simulations-vs-typing-tests/)
+
+**How the tests are administered: copy-typing vs composing**
+- [VEN, technical documentation] The Versant Writing Test's Part A is copy-typing: candidates "have 60 seconds to type the passage exactly as it appears." Passages are 120–130-word business texts at a readability of grade 10–12. Part E is composition: an email written to a work situation, with "nine minutes," "Responses of at least 100 words… expected," and "less than 30 words or… off-topic" receiving the lowest score. — [Pearson Versant Writing Test: Test Description & Validation Summary](https://www.pearson.com/content/dam/one-dot-com/one-dot-com/english/SupportingDocs/Versant/ValidationSummary/Versant-Writing-Test-Description-Validation-Summary.pdf)
+- [PR, large-scale baseline] Dhakal, Feit, Kristensson & Oulasvirta (CHI 2018) studied 168,960 volunteers (136M keystrokes) transcribing 15 English sentences.
+  - Mean 51.56 WPM (SD 20.2); "slowest 10% (less than approx. 26 WPM)"; the fastest typists exceed 120 WPM.
+  - Mean uncorrected error rate 1.167% (SD 1.43%).
+  - Trained vs untrained typists: 54.35 vs 49.00 WPM (d = 0.27).
+  - Caveat on the sample: self-selected typing-test-site users; 68% US; "85% native language English"; mean 3.2 hours of typing a day.
+
+  — [CHI '18 paper](https://userinterfaces.aalto.fi/136Mkeystrokes/resources/chi-18-analysis.pdf); [project page](https://userinterfaces.aalto.fi/136Mkeystrokes/)
+- [PR, via secondary source] Karat et al. (1999) found that average computer users typed 32.5 WPM when transcribing but 19.0 WPM when composing (search summary; dated). — [Wikipedia, "Words per minute"](https://en.wikipedia.org/wiki/Words_per_minute)
+
+**Evidence on WPM as a barometer of English proficiency**
+- **[VEN, technical documentation] Pearson's Versant Writing Test treats typing as a separate construct.**
+  - The typing task exists to introduce the test mode, let candidates "familiarize themselves with the keyboard," and measure typing.
+  - "The Versant Writing Test assumes a basic competence in typing for every candidate. Since it is important to disambiguate candidates' typing skills from their written English proficiency… If typing speed is below 12 Words per Minute, and/or accuracy is below 90%, then it is likely that this candidate's written English proficiency was not properly measured due to poor typing skills."
+  - The Overall score is a weighted average of five subscores: Grammar 30%, Vocabulary 30%, Organization 10%, Voice & Tone 10% and Reading Comprehension 20%. Typing is not a subscore.
+
+  — [Pearson validation summary](https://www.pearson.com/content/dam/one-dot-com/one-dot-com/english/SupportingDocs/Versant/ValidationSummary/Versant-Writing-Test-Description-Validation-Summary.pdf)
+- [PR] Writing-process researchers built a standardised multilingual copy task (Inputlog) to measure typing and motor skill so it can be accounted for when analysing writing. They recommend including copy-task measures "in the analysis of keystroke logging data in writing studies." The task's reliability was shown by test-retest, and "copying speed non-linearly varies with age" (search summary). — [Van Waes et al. 2019, *Journal of Open Research Software* (DOAJ record)](https://doaj.org/article/641869551df946fb8d5a2395f7d325c4); [Van Waes et al. 2021, *Journal of Writing Research*](https://jowr.org/jowr/article/download/779/836/726)
+- [PR] Révész et al. (2022), *Journal of Second Language Writing* 58:100927, studied 60 Chinese L2 users of English (CEFR B1–C1) writing TOEFL iBT independent essays under keystroke logging: "proficiency was the strongest predictor of speed fluency." This concerns *composing* fluency on a real writing task, not copy-typing speed. — [UCL Discovery open-access PDF](https://discovery.ucl.ac.uk/id/eprint/10157598/1/Revesz_The%20relationship%20of%20proficiency%20to%20speed%20fluency%2C%20pausing%2C%20and%20eye-gaze%20behaviours%20in%20L2%20writing_VoR.pdf)
+- **[VEN] SHL's SVAR, an automated spoken-English test from Aspiring Minds that is widely used in Indian BPO hiring.**
+  - It scores eight parameters: Pronunciation, Fluency, Spoken English, Understanding, Active Listening, Grammar, Vocabulary and "Indianism."
+  - On Indianism, SHL itself says "companies should not overlook candidates just because they use Indianism" and "Indianism or any other form of hybrid English should never be the main benchmark."
+  - It also notes that in international calls many Indianisms "will sound like poor grammar and sentence structuring to the caller."
+
+  — [SHL blog (2021)](https://www.shl.com/en/blog/detecting-indianism-in-spoken-english-through-assessments)
+  - Separate US, UK and Australian SVAR variants exist (search summary). — [SHL SVAR (AUS)](https://shl.com/solutions/products/product-catalog/view/svar-spoken-english-aus); [SHL SVAR (U.K.)](https://www.shl.com/products/product-catalog/view/svar-spoken-english-u-k)
+
+**Legal and fairness considerations (US)**
+- **[LAW] EEOC.**
+  - The EEOC lists "English proficiency tests [that] determine English fluency" among employment tests.
+  - Neutral tests that disproportionately exclude people by national origin (or another protected basis) must be "job-related and consistent with business necessity," and employers should adopt an equally effective alternative with less adverse impact if one exists.
+  - "While a test vendor's documentation supporting the validity of a test may be helpful, the employer is still responsible for ensuring that its tests are valid."
+  - Under the ADA, it is unlawful to fail to administer tests so results "accurately reflect the skills… rather than reflecting an applicant's… impairment," or to fail to provide "reasonable accommodations, including in the administration of tests."
+
+  — [EEOC: Employment Tests and Selection Procedures](https://www.eeoc.gov/laws/guidance/employment-tests-and-selection-procedures)
+
+**How relevant raw typing speed is today**
+- **[VEN] Salesforce *State of Sales*, 7th edition.** Survey of 4,050 sales professionals including SDRs/BDRs, run Aug–Sep 2025 across 22 countries including India.
+  - "87% of sales organizations currently use some form of AI for tasks like prospecting, forecasting, lead scoring, or drafting emails."
+  - 54% of sellers have used AI agents, and nearly 9 in 10 plan to by 2027. Sellers expect agents to "cut prospect research time by 34% and email drafting by 36%."
+  - The average seller spends 40% of their time selling; Gen Z reps spend 35% and lose about "two full hours each week to manual data entry."
+
+  — [Salesforce newsroom (Feb 2026)](https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/)
+- [VEN] The 2024 edition (5,500 respondents) found reps spend "70% of their time on non-selling tasks." Teams use generative AI "to write personalized emails to prospects — saving time trying to craft a message manually." — [Salesforce newsroom (July 2024)](https://www.salesforce.com/news/stories/sales-ai-statistics-2024/)
+- [VEN] HubSpot (2023 survey of 1,350+ US business professionals): "26% of sales professionals who regularly use AI/automation use generative AI to write emails, social media messages, call scripts, or other types of communication for prospect outreach." Separately, 79% of sales professionals using generative AI believe it lets them spend more time selling. — [HubSpot blog](https://blog.hubspot.com/sales/sales-ai-emails)
+- [IND] The median SDR does 112 activities a day, including 41 emails and 19 LinkedIn touches, and "AI SDRs" appear for the first time (1% of respondents). — [Bridge Group 2025](https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group)
+- [VEN/PRAC] For writing exercises: "tell candidates whether they may use AI writing tools. If you allow them, ask for a quick verbal walkthrough of their choices… so you're scoring their judgment, not a tool's output." — [CourseCareers](https://coursecareers.com/blog-posts/how-to-assess-sdr-candidates)
+
+### Inferences
+- **WPM should not be used as an English-proficiency barometer.** Copy-typing WPM mixes motor skill, keyboard familiarity, test conditions and disability, with at most a partial language component. The English-test publisher (Pearson) and writing researchers both treat typing as something to *separate out* from language ability. Using WPM as a proxy risks two errors: rejecting strong communicators who type slowly or are mobile-first (the mobile-first effect is an unverified hypothesis), and accepting fast copy-typists who write unclear prospect emails. In US hiring it also creates disparate-impact and ADA exposure unless it is job-related and accommodations are offered.
+- **The arithmetic of typing time (an upper bound, since many SDR emails are automated sequence steps).**
+  - A 100-word email takes 2.5 minutes of keying at 40 WPM and 1.7 minutes at 60 WPM, a difference of about 50 seconds.
+  - Even if an SDR hand-typed all 41 median daily emails at 100 words each, 40 vs 60 WPM differs by about 34 minutes a day (102.5 vs 68.3 minutes).
+  - In practice, composition time (about 19 WPM in the Karat data) is dominated by thinking, research and editing, and AI drafting is expected to cut drafting time further.
+  - So above a basic floor, WPM has little marginal productivity value compared with research quality, message quality and call time.
+- **Where typing does still matter for SDRs:**
+  - live website chat for inbound SDRs;
+  - real-time LinkedIn or WhatsApp replies;
+  - CRM notes during or after calls;
+  - fast follow-ups.
+
+  Only very slow typists (roughly the slowest decile in the Dhakal sample, under about 26 WPM) are likely to create friction.
+- **If a WPM gate is kept, use it only as a pass/fail floor** (all of the following is inference):
+  - About 25–30 WPM net at ≥90% accuracy on a 1–2-minute business-text copy test. This aligns with Indian chat-process postings (30 WPM / 90%) and sits near the slowest decile of the Dhakal sample.
+  - Never rank or weight candidates above the floor.
+  - Use the same text and keyboard type for everyone, with a practice run.
+  - Offer accommodations and an alternative (e.g., a live chat simulation) on request.
+  - Document why it is job-related (e.g., the role includes live chat).
+  - Mirror Pearson's approach: an unusually low typing result means "this written score may not be valid; re-test or accommodate," not "reject."
+- **Recommended written-English battery to replace WPM as the proficiency signal** (integrates with Q3 Exercise C and the Q8 rubric):
+  1. **Timed cold email from an account brief** (25–30 min; first-touch email ≤120 words, a follow-up, a LinkedIn note, and a 2-sentence rationale).
+     - Rubric: relevance and personalisation; buyer framing; clarity and brevity; grammar, mechanics and target-market conventions (US vs UK spelling); a single call to action; quality of the rationale.
+     - Record *time to complete* as a composing-fluency signal; this is the speed measure that the L2 research ties to proficiency.
+  2. **Live chat / LinkedIn DM simulation** (10 min). The interviewer sends 3–4 prospect messages in a chat window ("What exactly do you do?", "We already use an agency", "Send me pricing"). Score:
+     - reply latency (e.g., each reply within about 60–90 seconds; an untested threshold);
+     - clarity;
+     - grammar and tone;
+     - whether each reply moves toward a next step.
+
+     This tests "speed + English" together, as the job does.
+  3. **Edit or "fix-this-draft" task** (5–10 min). Give a 120-word draft written for a US, UK or Australian buyer that contains errors, unclear phrasing and Indian-English idioms that a foreign buyer may misread (e.g., "do the needful," "revert back"). The candidate edits it and explains the changes. This measures target-market written English directly.
+     - Treat idioms as a teachable *usage* issue, not a disqualifier, consistent with SHL's caution.
+     - Where AI tools are allowed, use an AI-generated draft with planted flaws, because "AI drafts, human edits" mirrors the job.
+  4. **Spoken English:** the phone screen and role-play scored with the Q8 rubric. Optionally add a standardised spoken test (SVAR or Versant, matched to the target-market variant) as *one* input with a published cut-off applied equally, never as a sole gate, and monitor pass rates by group.
+  5. **AI-use policy:** state it up front. If AI is allowed, require the verbal walkthrough (CourseCareers) and score editing judgment and fact accuracy, which are the skills that matter when tools write the first draft.
+- **Make the change visible to recruiters.** Record "WPM" only as a pass/fail logistics field, outside the competency score, and move "written English" into the scored rubric. This prevents a fast-typing result from creating a halo over weak writing.
+
+### Gaps
+- No SDR/BDR-specific WPM thresholds were found, and no evidence links typing speed to SDR output (meetings booked, pipeline).
+- No peer-reviewed study was found that validates copy-typing WPM as a measure of English proficiency. A study reporting the size of the correlation between copy-task speed and L2 proficiency was not found or verified. A search summary pointed to a 2025 study of 40 German students in which language proficiency predicted typing dynamics beyond typing skill, but its full text and URL could not be confirmed.
+- India BPO thresholds come from job postings and prep sites. No industry standard (e.g., from NASSCOM) was found.
+- No data was found on typing speeds or keyboard-versus-mobile familiarity among Indian SDR candidates.
+- The Karat et al. (1999) composition-vs-transcription figures come from a secondary source and are dated.
+- The Salesforce and HubSpot AI statistics come from vendor surveys with a marketing interest; HubSpot's figures vary across its own posts.
+- Whether Indian law imposes job-relatedness or accommodation duties on typing or English tests for private employers was not researched (defer to the legal researcher).
