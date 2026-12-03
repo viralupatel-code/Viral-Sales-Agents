@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 // Turns the result of the competition-decision-tree workflow into files people can read.
 //
-//   node render.mjs <result.json> <outDir> [--product "Product name"] [--url <page>] [--date YYYY-MM-DD]
+//   node render.mjs <result.json> <outDir> [--product "Product name"] [--url <page>] [--date YYYY-MM-DD] [--edits <edits.json>]
 //
 // Writes README.md, competitors.csv, decision-tree.html and result.public.json into outDir.
 // The result's `private` block (internal call notes and CRM evidence) is dropped as soon as
 // the file is loaded, so nothing this script writes contains it.
+//
+// --edits takes corrections made by hand after checking the sources: a JSON array of
+// { find, replace, why, redact }. Each one replaces an exact piece of text wherever the result
+// holds it. An edit that matches nothing stops the run, the page says how many corrections were
+// made, and result.public.json lists them (redact: true leaves the removed text out of that list).
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -19,7 +24,7 @@ for (let i = 2; i < process.argv.length; i++) {
 }
 const [inFile, outDir] = pos
 if (!inFile || !outDir) {
-  console.error('usage: node render.mjs <result.json> <outDir> [--product "Product name"] [--url <page>] [--date YYYY-MM-DD]')
+  console.error('usage: node render.mjs <result.json> <outDir> [--product "Product name"] [--url <page>] [--date YYYY-MM-DD] [--edits <edits.json>]')
   process.exit(1)
 }
 
@@ -28,6 +33,35 @@ delete R.private
 if (!R.tree || !R.vendors || !R.frame) {
   console.error('this does not look like a competition-decision-tree result (no tree, vendors or frame)')
   process.exit(1)
+}
+
+// Hand corrections. Applied to every string in the result, so the tree, the vendor rows and the
+// CSV stay in step (the CSV doubles its quotes, so that spelling is tried too).
+if (flags.edits) {
+  const edits = JSON.parse(fs.readFileSync(flags.edits, 'utf8')).filter(e => e && e.find && typeof e.replace === 'string')
+  const csvq = t => t.replace(/"/g, '""')
+  const missed = []
+  for (const e of edits) {
+    let hits = 0
+    const swap = v => {
+      if (typeof v === 'string') {
+        if (v.includes(e.find)) { hits++; v = v.split(e.find).join(e.replace) }
+        if (csvq(e.find) !== e.find && v.includes(csvq(e.find))) { hits++; v = v.split(csvq(e.find)).join(csvq(e.replace)) }
+        return v
+      }
+      if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) v[i] = swap(v[i]); return v }
+      if (v && typeof v === 'object') { for (const k of Object.keys(v)) v[k] = swap(v[k]) }
+      return v
+    }
+    swap(R)
+    if (!hits) missed.push(e.find)
+  }
+  if (missed.length) {
+    console.error('Nothing was written. These edits match no text in the result:\n' + missed.map(m => '- ' + m.slice(0, 120)).join('\n'))
+    process.exit(1)
+  }
+  // redact: true keeps the removed text out of the log, for wording that should not be published at all
+  R.edits = edits.map(e => ({ find: e.redact ? '(removed)' : e.find, replace: e.replace, why: e.why || '' }))
 }
 
 const F = R.frame
@@ -84,6 +118,8 @@ const ranked = (panel.ranked || []).filter(t => norm(t.vendor) !== norm(F.own_na
 const hasPanel = !!panel.total_answers
 const reviewedNames = (R.plan && R.plan.reviewed) || []
 const reviewLine = reviewedNames.length ? 'Where that second read could not settle how a vendor captures its answers, a third read went back to the vendor\'s page; ' + listAnd(reviewedNames) + ' ' + (reviewedNames.length === 1 ? 'was' : 'were') + ' settled that way, and the vendor\'s own words are quoted in the notes.' : ''
+const editCount = (R.edits || []).length
+const editLine = editCount ? 'After the run, ' + plural(editCount, 'passage') + ' ' + (editCount === 1 ? 'was' : 'were') + ' corrected by hand after checking the sources; each change and its reason is listed in result.public.json.' : ''
 const answersBy = panel.answers_by_engine || {}
 
 // The plain-language path from the root to a node: the answers a buyer gives to get there.
@@ -201,9 +237,9 @@ function readme() {
 
   out.push('## How this was produced, and how to run it again', '')
   out.push('1. **Frame.** The product page is read into a brief, a rubric and research lanes.')
-  out.push('2. **Scout.** One agent per lane (' + R.plan.lanes.join(', ') + ') reads vendor sites.' + (R.plan.panel ? ' One more asks AI engines the buyer\'s questions.' : ''))
+  out.push('2. **Scout.** One agent per lane (' + R.plan.lanes.join(', ') + ') reads vendor sites.' + (R.plan.panel ? ' One more asks AI engines the buyer\'s questions.' : '') + (R.plan.internal ? ' A private lane reads the team\'s own call notes; it shapes emphasis and order only, and nothing from it is in these files.' : ''))
   out.push('3. **Verify.** ' + (R.plan.verify.length ? 'A second agent re-reads the strongest vendors in the direct lanes (' + R.plan.verify.join(', ') + ') and tries to refute each one.' : 'Skipped in this run.') + (reviewLine ? ' ' + reviewLine : ''))
-  out.push('4. **Decide.** Code classifies every vendor with the rubric. One agent designs the deal tree, and code deletes any vendor name the scouts did not back with evidence.', '')
+  out.push('4. **Decide.** Code classifies every vendor with the rubric. One agent designs the deal tree, and code deletes any vendor name the scouts did not back with evidence.' + (editLine ? '\n5. **Correct.** ' + editLine : ''), '')
   out.push('Run it for another page with `/competition-tree <url>`. The orchestrator is `.claude/workflows/competition-decision-tree.js`; this file is written by `.claude/skills/competition-tree/render.mjs`.', '')
   out.push('## Caveats', '')
   out.push('- Every vendor fact comes from that vendor\'s own marketing, docs or pricing page on ' + prettyDate + '. Nothing was tested by calling a competitor\'s product. Re-check a price or a coverage list before quoting it to a prospect.')
@@ -603,10 +639,12 @@ ${engines}
   <h2>Method and limits</h2>
   <div class="two">
     <div><h3>How this was produced</h3><ul class="plain">
-      <li>${plural(R.plan.agents, 'agent')}: one per research lane (${esc(R.plan.lanes.join(', '))})${R.plan.verify.length ? ', a second reader for the direct lanes' : ''}${R.plan.panel ? ', an AI-engine panel' : ''}, and one decision step.</li>
+      <li>${plural(R.plan.agents, 'agent')}: one per research lane (${esc(R.plan.lanes.join(', '))})${R.plan.verify.length ? ', a second reader for the direct lanes' : ''}${R.plan.panel ? ', an AI-engine panel' : ''}${R.plan.internal ? ', a private lane over the team\'s own call notes' : ''}, and one decision step.</li>
+      ${R.plan.internal ? '<li>The private lane shaped emphasis and order only. Nothing from it is quoted on this page.</li>' : ''}
       <li>Vendor facts were read on each vendor's own site on ${esc(prettyDate)}. Nothing was tested by calling a competitor's product.</li>
       ${reviewLine ? '<li>' + esc(reviewLine) + '</li>' : ''}
       <li>The decision step may only name vendors the research backed. Code deletes any other name.</li>
+      ${editLine ? '<li>' + esc(editLine) + '</li>' : ''}
       <li>Re-check a price or a coverage list before quoting it to a prospect.</li>
     </ul></div>
     <div><h3>What it could not settle</h3><ul class="plain">${openItems.map(o => '<li>' + esc(o) + '</li>').join('') || '<li>Nothing flagged.</li>'}</ul></div>

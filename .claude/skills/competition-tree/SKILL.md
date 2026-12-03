@@ -33,7 +33,7 @@ Agents gather the facts. Code makes the call. The orchestrator is
 5. **Render:**
 
    ```bash
-   node .claude/skills/competition-tree/render.mjs <result.json> <outDir> --product "Product name"
+   node .claude/skills/competition-tree/render.mjs <result.json> <outDir> --product "Product name" [--edits edits.json]
    ```
 
    It writes `README.md`, `competitors.csv`, `decision-tree.html` and `result.public.json`, and drops
@@ -87,7 +87,14 @@ and `resumeFromRunId`. Finished agents are reused only if their prompt and optio
   The internal picture goes to the user in chat, never in a file.
 - **Facts.** Every vendor fact is one read of the vendor's own site on the run date. Spot-check the
   prices and coverage of the top direct competitors against their source links before a seller quotes
-  them. A claim the run could not confirm is labelled; keep the label.
+  them, and read the third-party studies the tree quotes. A claim the run could not confirm is
+  labelled; keep the label.
+- **Corrections.** When a check proves a sentence wrong, loose or unsafe to publish, do not edit the
+  output files. Write the fix into an edits file, a JSON list of `{ find, replace, why }`, and render
+  with `--edits`. The text is replaced wherever the result holds it (tree, vendor rows, CSV), an edit
+  that matches nothing stops the render, the page says how many passages were corrected, and
+  `result.public.json` lists each one with its reason. Add `"redact": true` when the removed text
+  itself should not be published.
 - **Look once.** Open `decision-tree.html` and check the tree figure and the vendor table render.
 - **Where it goes.** Publish the page as a private artifact and attach the CSV. Check whether the
   repository is public before committing the research output; a write-up with "how to win" plays
