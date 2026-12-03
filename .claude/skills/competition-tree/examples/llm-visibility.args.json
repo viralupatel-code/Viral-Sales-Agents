@@ -1,0 +1,264 @@
+{
+  "_about": "Worked example for the competition-decision-tree workflow: the frame written for anakin.io/use-cases/llm-visibility on 2026-12-03, with the lighter-model choices and the review reads from that run. It leaves out the internal lane (private call notes and CRM): add internal: { enabled: true, pointers: \"...\" } to turn it on. Set today to the run date.",
+  "url": "https://anakin.io/use-cases/llm-visibility",
+  "today": "2026-12-03",
+  "maxAgents": 9,
+  "frame": {
+    "own_name": "Anakin",
+    "brief": "Anakin AI Visibility API (anakin.io/use-cases/llm-visibility; docs at anakin.io/docs/geo-aeo). A developer API: you send a prompt, it runs the prompt on the real consumer surface of an AI answer engine (the app or search page, not the model API) from a country you choose, and returns structured data: the full answer text and Markdown, the cited sources (URL, title, domain; claim-to-source mapping on Google AI Overviews, AI Mode and Bing Copilot), the web searches the engine ran (fan-out queries), products shown, the ads ChatGPT shows, and the raw response. Async job with polling or a signed webhook; a second endpoint fans one prompt out to several engines and adds a consensus/outlier synthesis. Engines (11): ChatGPT, Gemini, Perplexity, Google AI Overviews, Google AI Mode, Meta AI, Naver AI Briefing, Naver AI Mode, Wenxin (Baidu ERNIE), Bing Copilot Search, Yandex Alice. Stated buyers: GEO and AEO platforms, SEO agencies and AI product teams that track how brands appear in AI answers 'without running their own scrapers'. Price: 300 free credits (about 150 answers); self-serve $100 to $4,500 a month at $1.00 per 1,000 answers, falling to $0.95, $0.90 and $0.85 (from $5,000 a month); a ChatGPT answer with ads costs three times a normal answer; failed calls are not billed; no contract. Claims: about 99.8% success, 95% of answers inside 30 seconds, about 1M answers a day, 207 countries with state and city in major markets, never cached, up to 600 concurrent requests, SOC 2 Type II and ISO 27001. Competitors the page itself names: Bright Data, Firecrawl, DataForSEO, Exa and Cloro ('typically about 30% cheaper'). The same company also sells a general web-data platform (scrape, crawl, search, browser sessions, a catalog of site APIs).",
+    "job": "Get what an AI answer engine actually shows a real user for a given prompt (the answer, its citations, the ads) as structured data, at scale, without building or maintaining scrapers.",
+    "rubric": {
+      "same_form": "an API a developer calls with a prompt or query to get back an AI engine's answer and its citations as structured data",
+      "method_same": "the answer is captured live from the engine's real consumer app or search page",
+      "method_approx": "the answer comes from a model API, or from a pre-collected dataset instead of a live run of the buyer's own prompt",
+      "downstream": "a finished AI-visibility product (dashboard, reports, recommendations) that a brand, marketer or agency logs into",
+      "official": "the engine maker's own developer API with web search or grounding (for example OpenAI, Perplexity Sonar, Google Gemini)",
+      "diy": "infrastructure for building the scraper yourself: cloud browsers, proxies, unblockers, open-source scrapers"
+    },
+    "coverage_units": [
+      {
+        "key": "ChatGPT",
+        "match": "chat\\s*gpt",
+        "weight": 3
+      },
+      {
+        "key": "Gemini",
+        "match": "gemini",
+        "weight": 3
+      },
+      {
+        "key": "Perplexity",
+        "match": "perplexity",
+        "weight": 3
+      },
+      {
+        "key": "Google AI Overviews",
+        "match": "google\\s*ai\\s*overview|^ai\\s*overview|\\baio\\b",
+        "weight": 3
+      },
+      {
+        "key": "Google AI Mode",
+        "match": "google\\s*ai\\s*mode|^ai\\s*mode",
+        "weight": 3
+      },
+      {
+        "key": "Copilot",
+        "match": "copilot",
+        "weight": 2
+      },
+      {
+        "key": "Meta AI",
+        "match": "meta\\s*ai",
+        "weight": 1
+      },
+      {
+        "key": "Naver",
+        "match": "naver",
+        "weight": 1
+      },
+      {
+        "key": "Baidu / Wenxin",
+        "match": "wenxin|ernie|baidu",
+        "weight": 1
+      },
+      {
+        "key": "Yandex",
+        "match": "yandex|alice",
+        "weight": 1
+      }
+    ],
+    "feature_checks": [
+      {
+        "key": "citations",
+        "question": "Returns the cited sources (URL and title) with each answer?"
+      },
+      {
+        "key": "country",
+        "question": "Lets the caller choose the country or city the prompt runs from?"
+      },
+      {
+        "key": "fanout_queries",
+        "question": "Returns the web searches the engine ran behind the answer (fan-out queries)?"
+      },
+      {
+        "key": "chatgpt_ads",
+        "question": "Returns the ads ChatGPT shows, as data?"
+      },
+      {
+        "key": "pay_on_success",
+        "question": "Bills only successful requests?"
+      },
+      {
+        "key": "self_serve",
+        "question": "Public self-serve pricing with a free trial or free credits?"
+      }
+    ],
+    "own_price": {
+      "unit": "1,000 answers",
+      "usd_per_unit": 1
+    },
+    "named_on_page": [
+      "Bright Data",
+      "Firecrawl",
+      "DataForSEO",
+      "Exa",
+      "Cloro"
+    ],
+    "lanes": [
+      {
+        "key": "answer-apis",
+        "title": "AI-answer capture APIs from specialists and scraping companies",
+        "verify": true,
+        "max": 12,
+        "scope": "Vendors whose API takes a prompt and returns what an AI assistant or AI search surface answered, with citations: specialists built for AI-visibility tracking, and scraping or proxy companies that added 'LLM scraper' or 'AI scraper' endpoints. Record every engine each one lists (ChatGPT, Perplexity, Gemini, Copilot, Meta AI, Grok, Claude, DeepSeek, Google AI Overviews, AI Mode and regional engines), whether the vendor says it captures the real consumer UI or calls a model API, sync versus async, and the price per 1,000 answers. Answer two specific questions in market_notes: does any vendor other than the product return ChatGPT ads as data, and does any other vendor cover Meta AI, Naver, Baidu/Wenxin or Yandex? Named customers that are AI-visibility platforms are valuable: record them. Leave the pure SERP-API vendors (SerpApi, DataForSEO and similar) to another lane.",
+        "seeds": [
+          "Cloro (cloro.dev)",
+          "Bright Data",
+          "Oxylabs",
+          "Decodo (formerly Smartproxy)",
+          "Scrapeless",
+          "Apify (store actors for ChatGPT and Perplexity)",
+          "ScrapingBee",
+          "Nimble",
+          "ScrapeGraphAI",
+          "Olostep",
+          "Thordata",
+          "ZenRows"
+        ]
+      },
+      {
+        "key": "serp-and-seo-data-apis",
+        "title": "SERP and SEO-data APIs with AI-answer endpoints",
+        "verify": true,
+        "max": 10,
+        "scope": "SERP API and SEO-data API vendors that return Google AI Overviews, Google AI Mode and Bing Copilot answers as structured data, plus any LLM endpoints they have added (ChatGPT, Perplexity or Gemini scrapers, or 'LLM responses'). These vendors already sit in most SEO tools' stacks, so they are the incumbent a rank-tracking or GEO product would extend first. For each vendor, separate three things that are easy to confuse: (1) live capture from the real search or chat surface, (2) a model-API pass-through sold as 'LLM responses', and (3) a pre-collected 'LLM mentions' or 'AI visibility' database queried by API. Say which engines fall under which, and classify the offering by the one a buyer of this product would actually use. Also record regional coverage (Naver, Baidu, Yandex). Leave the general scraping and proxy companies (Bright Data, Oxylabs and similar) to another lane.",
+        "seeds": [
+          "DataForSEO (AI Optimization API)",
+          "SerpApi",
+          "SearchApi.io",
+          "Scrapingdog",
+          "HasData",
+          "Serper.dev",
+          "Traject Data (ValueSERP, Scale SERP)",
+          "SE Ranking API",
+          "Semrush API",
+          "Ahrefs API (Brand Radar)",
+          "Similarweb API"
+        ]
+      },
+      {
+        "key": "geo-platforms",
+        "title": "Finished AI-visibility platforms (GEO/AEO tools) and suites",
+        "verify": false,
+        "max": 18,
+        "scope": "Finished products that a brand, marketer or agency logs into to track and improve how AI engines mention them. The product page names these platforms as its customers, and they are also what a brand buys instead of an API, so two facts matter most for each: (1) whether it sells its own data API, MCP server or export that a builder or agency could use instead of a raw answer API (that decides sells_same_job), and (2) whether it says how it collects answers (its own scrapers, a data vendor, or model APIs). Also record who it sells to, entry price and enterprise price, engines tracked, white-label or agency plans, and funding, acquisition or scale signals. Cover the roughly 15 with the most traction, then the large SEO suites and marketing clouds that bundle an AI-visibility module. In market_notes, say how crowded and how consolidated this layer is (counts, funding totals, acquisitions, with sources) and which platforms publish an 'AI visibility API' of their own.",
+        "seeds": [
+          "Profound",
+          "Peec AI",
+          "Otterly.AI",
+          "Scrunch AI",
+          "AthenaHQ",
+          "Evertune",
+          "Bluefish",
+          "Goodie AI",
+          "Gumshoe",
+          "Rankscale",
+          "LLM Pulse",
+          "Searchable",
+          "Omnia",
+          "Cite42",
+          "Semrush",
+          "Ahrefs",
+          "SE Ranking",
+          "Similarweb",
+          "HubSpot",
+          "Adobe LLM Optimizer",
+          "BrightEdge",
+          "Conductor",
+          "seoClarity",
+          "SEOmonitor",
+          "Writesonic",
+          "AirOps"
+        ],
+        "model": "sonnet"
+      },
+      {
+        "key": "do-it-yourself",
+        "title": "Official model APIs, build-it-yourself stacks and look-alike agent APIs",
+        "verify": false,
+        "max": 14,
+        "scope": "Three ways a technical team answers 'what does the AI say' without buying an answer-capture API. (a) Official developer APIs with web search or grounding from the engine makers (OpenAI, Perplexity Sonar, Google Gemini grounding, Anthropic, xAI, Microsoft): record the list price per 1,000 grounded answers and, above all, any published evidence of how far API answers differ from what users see in the consumer app (studies, benchmarks, vendor write-ups with numbers). (b) Building the scraper in-house on cloud browsers, proxies and open-source tools (Browserbase, Kernel, Browserless, Bright Data or Oxylabs proxies, open-source ChatGPT scrapers): record published evidence of AI-visibility companies doing this (case studies, engineering posts, job posts) and any cost or reliability numbers. (c) Agent search and scrape APIs that the product page lists next to its real competitors (Firecrawl, Exa) and their peers (Tavily, Linkup, Brave Search API, Jina, Perplexity Search API): check each vendor's own site for whether it can return what an AI assistant answered. Most cannot; say so plainly so a seller knows to leave them out. Use form_factor official_source for (a), diy_input for (b) and adjacent_tool for (c) unless a vendor's site proves otherwise.",
+        "seeds": [
+          "OpenAI Responses API with web search",
+          "Perplexity Sonar API",
+          "Google Gemini API grounding with Google Search",
+          "Anthropic web search tool",
+          "xAI Grok API live search",
+          "Browserbase",
+          "Kernel",
+          "Browserless",
+          "Firecrawl",
+          "Exa",
+          "Tavily"
+        ],
+        "model": "sonnet"
+      }
+    ],
+    "panel_questions": [
+      "What is the best API to get ChatGPT, Perplexity and Gemini answers with their citations, for building an AI visibility (GEO) tracking product?",
+      "What is the best ChatGPT scraper API in 2026?",
+      "What is the best API for Google AI Overviews and Google AI Mode results with cited sources?",
+      "Which data providers do AI visibility and GEO platforms use to collect AI answers at scale?",
+      "What are the best alternatives to Cloro for an LLM answer scraping API?",
+      "What is the best AI visibility tracking tool for a B2B marketing team?",
+      "What is the best white-label AI visibility tool for SEO agencies?"
+    ]
+  },
+  "panel": {
+    "enabled": true,
+    "engines": [
+      "chatgpt",
+      "gemini",
+      "perplexity",
+      "google-ai-overview",
+      "ai-mode"
+    ],
+    "model": "sonnet"
+  },
+  "verifyModel": "sonnet",
+  "review": [
+    {
+      "name": "Cloro",
+      "same_method": "confirmed",
+      "url": "https://cloro.dev/",
+      "quote": "API responses are nothing like the UI. cloro captures the live search experience, so you measure what customers read."
+    },
+    {
+      "name": "Bright Data",
+      "same_method": "confirmed",
+      "url": "https://brightdata.com/use-cases/seo-ai-visibility",
+      "quote": "Our Web UI capture extracts the fully rendered interface.",
+      "note": "its ChatGPT scraper docs add: Each request triggers a live ChatGPT search session"
+    },
+    {
+      "name": "Scrapeless",
+      "same_method": "confirmed",
+      "url": "https://www.scrapeless.com/en/product/ai-scrapers",
+      "quote": "Collect real answers from AI web interfaces, including available structured fields and citation sources, without reverse engineering the UI."
+    },
+    {
+      "name": "SearchApi",
+      "same_method": "confirmed",
+      "url": "https://www.searchapi.io/chatgpt-api",
+      "quote": "request_url: https://chatgpt.com/?q=Tell+me+about+the+Eiffel+Tower",
+      "note": "the documented sample response shows the request going to the ChatGPT web app; the page states the method no more directly than that"
+    },
+    {
+      "name": "Olostep",
+      "same_method": "confirmed",
+      "url": "https://docs.olostep.com/examples/geo",
+      "quote": "ChatGPT @olostep/chatgpt-results https://chatgpt.com/?q={query}",
+      "note": "the docs list the consumer web address each parser loads, also for Perplexity and Gemini; the page states the method no more directly than that"
+    }
+  ]
+}
