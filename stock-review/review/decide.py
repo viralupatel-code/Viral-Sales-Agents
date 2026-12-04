@@ -5,6 +5,9 @@ The policy (buckets, matrix, limits) is in config.yaml; nothing here is a thresh
 from datetime import date
 
 
+STEPS = ("bullish", "neutral", "bearish")  # the technical view, best first; one step along is one notch
+
+
 def bucket(evaluation: dict, cuts: dict, names: tuple, min_coverage: float) -> str:
     """names = (best, middle, worst); cuts carries the score for the best and worst bucket."""
     score = evaluation["score"]
@@ -12,6 +15,30 @@ def bucket(evaluation: dict, cuts: dict, names: tuple, min_coverage: float) -> s
         return "unknown"
     hi, lo = cuts[names[0]], cuts[names[2]]
     return names[0] if score >= hi else names[2] if score <= lo else names[1]
+
+
+def price_triggers(m: dict, fb: str, tb: str, matrix: dict | None) -> list:
+    """The two price levels for the coming week, and where each would move the technical view.
+
+    A close below the ATR stop lowers the view one notch; a close above the 20-day high on volume
+    raises it one. The action that follows is read from the matrix and named. `matrix` is None when
+    something else decided the holding (a risk limit, or no view at all): then the view still moves
+    but the action is not the matrix's to name.
+    """
+    if m["support_20d"] is None or tb not in STEPS:
+        return []
+
+    def then(step: int) -> str:
+        return f" -> {matrix[fb][STEPS[STEPS.index(tb) + step]][0]}" if matrix else ""
+
+    out = []
+    if tb != "bearish" and m["atr_stop"] is not None:
+        out.append(f"weekly close below {m['atr_stop']:,.2f} (the ATR stop): technical view down one notch{then(1)}")
+    if tb != "bullish" and m["benchmark_trend"] == -1:
+        out.append(f"close above {m['resistance_20d']:,.2f}: no upgrade while the benchmark is below its own 200-day average")
+    elif tb != "bullish":
+        out.append(f"close above {m['resistance_20d']:,.2f} on above-average volume: technical view up one notch{then(-1)}")
+    return out
 
 
 def decide(row: dict, events: dict | None, prev: dict | None, cfg: dict, today: date, version: str) -> dict:
@@ -75,13 +102,8 @@ def decide(row: dict, events: dict | None, prev: dict | None, cfg: dict, today: 
     known = set(((prev or {}).get("data") or {}).get("verify_keys") or [])
     questions = [key for key in data.get("verify_keys", []) if key not in known]
 
-    m = tech["metrics"]
-    triggers = []
-    if m["support_20d"] is not None:
-        triggers = [
-            f"weekly close below {min(m['support_20d'], m['atr_stop']):,.2f}: downgrade one notch (act on the stop)",
-            f"close above {m['resistance_20d']:,.2f} on above-average volume: upgrade one notch",
-        ]
+    by_matrix = action == from_matrix and fb in pol["matrix"] and tb in STEPS and not data.get("blocking")
+    triggers = price_triggers(tech["metrics"], fb, tb, pol["matrix"] if by_matrix else None)
     if upcoming:
         triggers.append("decide position size BEFORE the event; do not add into it")
 

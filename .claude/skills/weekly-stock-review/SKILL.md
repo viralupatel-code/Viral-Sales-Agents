@@ -44,10 +44,17 @@ with "new data question") gets the `fundamental-analyst` alone, asked to settle 
 
 ## 4. Draft the final action
 
-Start from `decision.action`. For each judgement principle returned as **violated**, apply that
-principle's `if_violated` text. Move along this ladder, at most one notch per principle and two in total:
+Start from the model's two views (`decision.fundamental_bucket`, `decision.technical_bucket`) and
+its `decision.action`. For each judgement principle returned as **violated**, apply that
+principle's `if_violated` text.
 
-`EXIT < TRIM < HOLD - WATCH < HOLD < HOLD / ADD ON DIPS`
+A **notch** is one step of a view: strong, neutral, weak for the fundamental view; bullish,
+neutral, bearish for the technical view. Move the view, then read the action from the matrix
+(`policy.matrix` in `stock-review/config.yaml`). At most one notch per principle and two in total.
+A view already at the end of its scale stays there. If the view moves and the matrix gives the same
+action, keep the action and say that the view moved.
+
+"Cap at TRIM" turns any HOLD action into TRIM; SELL INTO STRENGTH and EXIT stand.
 
 Rules that do not bend:
 - Risk overrides (`EXIT REVIEW`, `TRIM TO CAP`) are not adjustable by analysts. Only the owner waives them.
@@ -55,13 +62,17 @@ Rules that do not bend:
 - A holding flagged "its benchmark is below its own 200-day average" (T-FLG-9) is not upgraded on
   technical grounds that week.
 - An adjustment must name the principle id behind it. No id, no adjustment.
-- `MANUAL REVIEW` means the model has no view: start from HOLD, apply the verdicts, and mark the
-  holding **OWNER DECISION**.
+- `MANUAL REVIEW` means the model has no view: take both views as neutral (HOLD), apply the
+  verdicts, and mark the holding **OWNER DECISION**.
 
 ## 5. Challenge
 
-Send the scorecard, every analyst note and the draft actions to `risk-reviewer`. Apply its verdicts.
-Where it says "reverse", do not pick a side: present both cases and mark the holding **OWNER DECISION**.
+Send the scorecard, every analyst note and the draft actions to `risk-reviewer`. Then, per holding:
+- `stands` - keep the draft.
+- `soften` - take back the last notch a verdict added. If there is none to take back, the reviewer
+  is disputing the model itself: keep the action, record the argument, mark **OWNER DECISION**.
+- `strengthen` or `reverse` - do not pick a side. Present both cases and mark **OWNER DECISION**.
+  The reviewer names no principle, so it cannot move a view on its own.
 
 ## 6. Result
 

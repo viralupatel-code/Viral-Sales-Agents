@@ -269,7 +269,7 @@ principles:
     statement: "Prices keep drifting in the direction of an earnings surprise for weeks; a clear miss or a guidance cut is a reason to act early."
     source: "Ball & Brown (1968), Journal of Accounting Research; Bernard & Thomas (1989), 'Post-Earnings-Announcement Drift', Journal of Accounting Research."
     evidence: "Most recent quarterly result against consensus and prior guidance; management commentary; estimate changes since the result."
-    if_violated: "Downgrade the action one notch."
+    if_violated: "Lower the fundamental view one notch."
 
   - id: F-JDG-3
     name: Competitive position
@@ -278,7 +278,7 @@ principles:
     statement: "High returns last only while something stops competitors from taking them."
     source: "Buffett, Berkshire Hathaway shareholder letter for 2007 (enduring moat); Porter, Competitive Strategy (1980)."
     evidence: "News from the last quarter on new entrants, price cuts, lost customers or contracts, regulation and technology shifts; market-share data where published."
-    if_violated: "Downgrade the action one notch and mark the thesis for rewriting."
+    if_violated: "Lower the fundamental view one notch and mark the thesis for rewriting."
 
   - id: F-JDG-4
     name: Governance and capital allocation
@@ -305,7 +305,7 @@ principles:
     statement: "For a lender, asset quality and capital matter more than any ratio computed from the income statement."
     source: "Uniform Financial Institutions Rating System (CAMELS: capital adequacy, asset quality, management, earnings, liquidity, sensitivity to market risk), FFIEC, as revised in 1996 (61 FR 67021)."
     evidence: "Gross and net NPA trend, credit cost, net interest margin, capital adequacy and deposit mix from the latest quarterly results."
-    if_violated: "Downgrade one notch; if two or more of these are deteriorating, cap the final action at TRIM."
+    if_violated: "Lower the fundamental view one notch; if two or more of these are deteriorating, cap the final action at TRIM."
 
   - id: F-JDG-7
     name: Insurer health
@@ -314,4 +314,4 @@ principles:
     statement: "An insurer is judged on the quality of its underwriting and the strength of its reserves, which reported earnings and book value do not show."
     source: "IRDAI (Actuarial, Finance and Investment Functions of Insurers) Regulations, 2024 - the solvency margin of Indian insurers; NAIC Risk-Based Capital (RBC) for Insurers Model Act (#312) - its US counterpart; and the standard insurance disclosures (embedded value, value of new business, combined ratio)."
     evidence: "Life: embedded value growth, value-of-new-business margin, persistency. General: combined ratio and claims trend. Health: medical loss ratio and membership. All: the solvency ratio against the regulatory minimum (India), or risk-based capital against the company action level (US). From the latest quarterly disclosures."
-    if_violated: "Downgrade one notch; a solvency ratio approaching the regulatory minimum caps the final action at TRIM."
+    if_violated: "Lower the fundamental view one notch; a solvency ratio approaching the regulatory minimum caps the final action at TRIM."

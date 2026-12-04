@@ -80,6 +80,7 @@ quality:
   one_off_share: 0.25           # one-off items above this share of reported operating profit mark 'verify'
   debt_without_interest_line: 1.0   # net debt above this multiple of EBITDA, with no interest expense reported, marks 'verify'
   lender_like_assets_to_revenue: 10 # a holding detected as an ordinary company with assets above this multiple of revenue marks 'verify'
+  price_gap: 0.30               # a one-session fall of this size, or the rise that would undo it, marks 'verify': possibly a demerger or split the source has not adjusted for
 
 # unit: pct | x (multiple) | price | index | signal (-1, 0, +1) | number | count
 # plausible: a value outside this range is still scored but is noted as an oddity.
@@ -102,7 +103,7 @@ metrics:
   atr14:                {dataset: prices, unit: price, definition: "Wilder's 14-day average true range.", used_by: decision}
   support_20d:          {dataset: prices, unit: price, definition: "Lowest low of the 20 sessions before the latest one."}
   resistance_20d:       {dataset: prices, unit: price, definition: "Highest high of the 20 sessions before the latest one."}
-  atr_stop:             {dataset: prices, unit: price, definition: "Close minus risk.atr_stop_multiple times ATR.", used_by: decision}
+  atr_stop:             {dataset: prices, unit: price, definition: "Close minus risk.atr_stop_multiple times ATR. Not given when that is not above zero.", used_by: decision}
   crossed_200dma:       {dataset: prices, unit: signal, definition: "+1 if price moved above the 200-day average within the last 5 sessions, -1 if below, else 0."}
   ma_cross:             {dataset: prices, unit: signal, definition: "+1 if the 50-day average moved above the 200-day within the last 5 sessions, -1 if below, else 0."}
   benchmark_trend:      {dataset: benchmark_prices, unit: signal, definition: "+1 if the holding's benchmark closed above its own 200-day average, -1 if below."}

@@ -93,6 +93,7 @@ Four rules govern the data:
    gains and write-downs out of ROCE, interest cover and leverage.
 3. **The numbers are tested.** A holding is marked `verify` when: statement-derived ROE or P/E
    differs materially from the source's own snapshot; prices are stale or statements old; the
+   price history has a one-day move the size of a demerger or an unadjusted split; the
    share count is well above the last balance sheet's (a new issue or merger the statements
    predate); one-off items are large against the year's operating profit; debt could not be
    tested for interest cover; the detected kind looks wrong; or coverage is thin. A question
@@ -119,9 +120,19 @@ Four rules govern the data:
 | **Neutral** | HOLD - TRAIL STOP | HOLD | TRIM |
 | **Weak** | SELL INTO STRENGTH | TRIM | EXIT |
 
-Fundamentals decide *whether* to own it; technicals decide *when* to act. An analyst can move
-the action only by naming a judgement principle found violated, one notch per principle and
-two at most. Risk overrides are yours alone to waive.
+Fundamentals decide *whether* to own it; technicals decide *when* to act.
+
+A **notch** is one step of a view - strong, neutral, weak, or bullish, neutral, bearish - and the
+action is whatever the matrix then says. Two things move a view after the scores are in:
+
+- **An analyst**, only by naming a judgement principle found violated: one notch per principle,
+  two at most.
+- **Next week's prices.** Each holding is given two levels. A weekly close below the ATR stop
+  lowers the technical view a notch; a close above the 20-day high on above-average volume raises
+  it one, unless the holding's benchmark is itself below its 200-day average. The report names
+  the action each would lead to.
+
+Risk overrides are yours alone to waive.
 
 ## Layer 4 - Result
 
@@ -129,8 +140,8 @@ Each run writes two files to `reports/<date>/`:
 
 - **`report.md`** - the action sheet. A summary table of every holding (proposed action, both
   scores, data status, why it is listed), then per holding: the principles that failed with
-  their values, flags, support / resistance / stop levels, and the two price triggers for the
-  week. The full review appends the **final action sheet**: final action, what to do at what
+  their values, flags, support / resistance / stop levels, and the two price levels for the
+  week with the action each leads to. The full review appends the **final action sheet**: final action, what to do at what
   level, the principles that decided it, whether it differs from the model, and confidence.
 - **`scorecard.json`** - the audit trail. Every principle's score and evidence for every
   holding, every metric, the data checks, and the principle-set version it was produced with.
@@ -181,6 +192,10 @@ In Claude Code, `/weekly-stock-review` runs the whole review including the analy
   stocks it did not rank the next quarter's return against the benchmark. It says whether the
   market currently agrees with the holding, which is what the timing of an action needs, and it
   still changes bucket in about one week in six.
+- **The ATR stop is a reading, not an order.** It sits three ATRs under the latest close and is
+  re-set every week, so it bounds one week's fall and does not ratchet up behind a rising price.
+  In the same sample, holdings that broke it did the same against the benchmark over the next
+  quarter as those that did not.
 - **Insurers and funds** get a technical view and analyst judgement only.
 - **Kind detection** is a heuristic and is wrong for some state-owned financiers and financial
   conglomerates. Setting `kind` in `holdings.csv` is the dependable fix.

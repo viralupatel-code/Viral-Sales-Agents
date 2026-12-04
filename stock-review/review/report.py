@@ -9,6 +9,10 @@ def _pct(x):
     return "n/a" if x is None else f"{x:+.1%}"
 
 
+def _price(x):
+    return "n/a" if x is None else f"{x:,.2f}"
+
+
 def _score(evaluation, bucket):
     return "n/a" if evaluation["score"] is None else f"{evaluation['score']:.0f} ({bucket})"
 
@@ -91,7 +95,7 @@ def render(card: dict) -> str:
             out.append(f"- **Flags:** {'; '.join(flags)}")
         if m["support_20d"] is not None:
             out.append(f"- **Levels:** support {m['support_20d']:,.2f}, resistance {m['resistance_20d']:,.2f}, "
-                       f"ATR stop {m['atr_stop']:,.2f}; 50-day {m['sma50']:,.2f}, 200-day {m['sma200']:,.2f}")
+                       f"ATR stop {_price(m['atr_stop'])}; 50-day {m['sma50']:,.2f}, 200-day {m['sma200']:,.2f}")
         if d["next_week_triggers"]:
             out.append("- **Next week:** " + " | ".join(d["next_week_triggers"]))
         if d["action_required"] or r["data"]["verify"]:

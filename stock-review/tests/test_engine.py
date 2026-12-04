@@ -386,6 +386,22 @@ def test_risk_limits_override_the_matrix():
     assert stopped["action"] == "EXIT REVIEW" and stopped["action_required"]
     oversized = decide.decide(holding(tech, fund, weight=0.40), {}, None, CFG, TODAY, "v1")
     assert oversized["action"] == "TRIM TO CAP"
+    assert oversized["next_week_triggers"] and "->" not in oversized["next_week_triggers"][0]   # the limit decides, not the matrix
+
+
+def test_price_triggers_name_the_stop_and_the_action_each_level_leads_to():
+    matrix = CFG["policy"]["matrix"]
+    m = dict(UP, atr_stop=90.0, support_20d=70.0, resistance_20d=110.0)
+    down, up = decide.price_triggers(m, "neutral", "neutral", matrix)
+    assert down.startswith("weekly close below 90.00 (the ATR stop)") and down.endswith("-> TRIM")   # the stop, not a lower level
+    assert up.startswith("close above 110.00") and up.endswith("-> HOLD - TRAIL STOP")
+    assert [t[-7:] for t in decide.price_triggers(m, "weak", "bearish", matrix)] == ["-> TRIM"]      # nowhere lower to go
+    assert [t[-7:] for t in decide.price_triggers(m, "strong", "bullish", matrix)] == ["-> HOLD"]    # nowhere higher to go
+    # with its benchmark in a downtrend a breakout upgrades nothing
+    assert "no upgrade while the benchmark" in decide.price_triggers(dict(m, benchmark_trend=-1), "neutral", "neutral", matrix)[1]
+    assert decide.price_triggers(m, "strong", "unknown", matrix) == []                              # no view to move
+    held = decide.decide(holding(evaluated("technical", UP), evaluated("fundamental", GOOD)), {}, None, CFG, TODAY, "v1")
+    assert held["next_week_triggers"] == [f"weekly close below {UP['atr_stop']:,.2f} (the ATR stop): technical view down one notch -> HOLD"]
 
 
 def test_insurers_and_thin_data_go_to_manual_review():
@@ -490,6 +506,24 @@ def test_a_detected_kind_is_questioned_where_the_figures_look_like_another():
     labelled = bundle(healthy_statements(), {"industry": "Credit Services"})
     fm, ctx = metrics.fundamental(labelled, close=30.0)
     assert any("set kind to 'lender'" in v for v in quality(labelled, fm, ctx)["verify"])
+
+
+def test_a_one_day_move_the_size_of_a_corporate_action_is_marked_for_checking():
+    b = bundle(healthy_statements())
+    fm, ctx = metrics.fundamental(b, close=30.0)
+    assert not any(k.startswith("price gap") for k in quality(b, fm, ctx)["verify_keys"])
+    px = PX.copy()
+    px.iloc[-40:] *= [0.35, 0.35, 0.35, 0.35, 1.0]                      # every price falls 65% in one session: a demerger
+    day = str(px.index[-40].date())
+    doubt = quality(b | {"prices": px}, fm, ctx)
+    assert f"price gap on {day}" in doubt["verify_keys"] and any("-65% in one session" in v for v in doubt["verify"])
+    results_day = PX["Close"].copy()
+    results_day.iloc[-1] *= 1.2
+    assert metrics.price_gap(PX.assign(Close=results_day), 0.30) is None  # a 20% day is trading, not a corporate action
+    results_day.iloc[-1] *= 1.25                                         # +50%: the rise that undoes a fall of a third
+    assert metrics.price_gap(PX.assign(Close=results_day), 0.30)[1] == pytest.approx(0.5, abs=0.01)
+    broken = PX.assign(High=PX["Close"] * 3)                             # a daily range wider than the price itself
+    assert metrics.technical(broken, None, 3.0)["atr_stop"] is None
 
 
 def test_debt_that_cannot_be_tested_for_interest_cover_is_marked_for_checking():

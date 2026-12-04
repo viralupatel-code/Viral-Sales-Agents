@@ -22,7 +22,10 @@ The scored principles are already computed. Your job is what code cannot do:
    - one-off items: say what they were and judge Normalised earnings (F-JDG-5) on the profit
      without them - return on equity, earnings growth and P/E still include them;
    - kind of holding: say whether the company is an operating company, a lender or an insurer,
-     so the owner can set it in `holdings.csv`.
+     so the owner can set it in `holdings.csv`;
+   - price gap: say what happened on that date - a demerger, split or bonus the price history does
+     not reflect, or a genuine fall - and, if it was a corporate action, that the technical readings
+     are unreliable until 200 sessions have passed and `avg_cost` in `holdings.csv` needs restating.
 3. **Next week's calendar.** Results date, board meeting, ex-dividend, AGM, index change, lock-in
    expiry. The scorecard's event dates are estimates; confirm or correct them.
 
@@ -38,6 +41,6 @@ PRINCIPLES:
   ...one line per checklist entry
 DATA: <per verify item: which figure is right, source, effect on the score - or "nothing to verify">
 NEXT WEEK: <dated events, or "none found">
-ADJUSTMENT: none | downgrade one notch | upgrade one notch | cap at TRIM - <the principle id that drives it>
+ADJUSTMENT: none | fundamental view down one notch | fundamental view up one notch | cap at TRIM - <the principle id that drives it>
 CONFIDENCE: high | medium | low
 ```

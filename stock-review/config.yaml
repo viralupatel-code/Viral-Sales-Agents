@@ -26,7 +26,7 @@ policy:
       neutral: ["HOLD", "good business, no trend edge - nothing to do"]
       bearish: ["HOLD - WATCH", "good business in a downtrend - re-test the thesis, do not add until the trend turns"]
     neutral:
-      bullish: ["HOLD - TRAIL STOP", "average business riding momentum - protect gains with the ATR stop"]
+      bullish: ["HOLD - TRAIL STOP", "average business riding momentum - the trend is the reason to hold, and the ATR stop is where it weakens"]
       neutral: ["HOLD", "nothing compelling either way"]
       bearish: ["TRIM", "average business losing its trend - reduce and tighten the stop"]
     weak:
@@ -42,7 +42,16 @@ policy:
 risk:                         # these override the matrix
   max_position_weight: 0.15   # above this share of the portfolio -> TRIM TO CAP
   hard_stop_pct: -0.25        # loss versus average cost that forces EXIT REVIEW
-  atr_stop_multiple: 2.0      # trailing stop = close - N x ATR(14)  (Wilder 1978; LeBeau's chandelier exit)
+  # The ATR stop = latest close - N x ATR(14). A weekly close below it lowers the technical view one notch.
+  # Wilder's volatility system (1978) and LeBeau's chandelier exit both hang the stop about three ATRs below
+  # the best price since entry; this one is measured from the latest close and re-set every week, so it
+  # bounds one week's fall and is not a ratchet. On five years of weekly data a holding closed the next
+  # week below a 3-ATR stop about once in 35 weeks and below a 2-ATR stop once in 12. After a 3-ATR break
+  # the technical bucket was itself at least a notch lower in most cases (63% from bullish, 95% from
+  # neutral); after a 2-ATR break from bullish it was still bullish more often than not. Holdings that
+  # broke either stop did the same against the benchmark over the following quarter as those that did
+  # not: the stop limits how far a position is carried down, it does not forecast.
+  atr_stop_multiple: 3.0
   event_window_days: 10       # flag earnings / ex-dividend dates inside this window
   # Flag week-over-week score moves at least this large. A fundamental score moves only when results or the
   # price change. The technical score moved 10 points or more in 22% of holding-weeks on five years of data,

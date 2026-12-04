@@ -100,12 +100,24 @@ def technical(px: pd.DataFrame, bench: pd.DataFrame | None, atr_stop_multiple: f
         # the latest bar is excluded so that a break of the level is visible
         support_20d=float(px["Low"].iloc[-21:-1].min()),
         resistance_20d=float(px["High"].iloc[-21:-1].max()),
-        atr_stop=last - atr_stop_multiple * atr,
+        atr_stop=last - atr_stop_multiple * atr if last > atr_stop_multiple * atr else None,  # a broken series, not a level
         crossed_200dma=_crossed(c > sma200),
         ma_cross=_crossed(sma50 > sma200),
         benchmark_trend=None if regime is None else 1 if regime["above_200dma"] else -1,
     )
     return _rounded(m)
+
+
+def price_gap(px: pd.DataFrame, fall: float) -> tuple | None:
+    """The largest one-session move in the history, as (date, move), if it is a fall of `fall` or more or the rise
+    that would undo one. A move that size is as likely a demerger or a split the source has not adjusted for as a
+    day's trading, and every reading that spans it compares two different things."""
+    ratio = (px["Close"] / px["Close"].shift(1)).dropna()
+    size = ratio.where(ratio >= 1, 1 / ratio)
+    if size.empty or not size.max() >= 1 / (1 - fall):
+        return None
+    when = size.idxmax()
+    return str(when.date()), float(ratio[when] - 1)
 
 
 def market_regime(bench: pd.DataFrame | None) -> dict | None:

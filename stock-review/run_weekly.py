@@ -59,6 +59,11 @@ def data_quality(bundle: dict, tech: dict, fund: dict, kind: str, kind_source: s
             verify["kind of holding"] = (f"scored as an ordinary company, but its assets are {ratio:.0f} times its revenue, as a "
                                          "lender's would be - set kind in holdings.csv (lender if it is one, operating to confirm)")
 
+    gap = metrics.price_gap(bundle["prices"], q["price_gap"])
+    if gap:
+        verify[f"price gap on {gap[0]}"] = (
+            f"price moved {gap[1]:+.0%} in one session on {gap[0]} - if that was a demerger, a split or another corporate action "
+            "the source has not adjusted for, the technical readings and the P&L against cost are not comparable across it")
     last_bar = bundle["prices"].index[-1].date()
     if (today - last_bar).days > catalog["datasets"]["prices"]["stale_after_days"]:
         verify["stale prices"] = f"prices are stale - last session {last_bar}"

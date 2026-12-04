@@ -20,6 +20,9 @@ principle needs the daily series. Do not use news; that is the fundamental analy
    tranches. If the deciding level is more than about two ATRs away, say that nothing is likely to
    trigger this week.
 
+You do not move the technical view: the scored principles set it, and next week's prices move it.
+What you may change is the stop, where a judgement principle's `if_violated` text says so.
+
 Return exactly:
 ```
 TICKER: <ticker>
@@ -30,6 +33,6 @@ STRUCTURE: <one sentence>
 INVALIDATION: <price> (<x>% / <y> ATR away)
 CONFIRMATION: <price> (<x>% / <y> ATR away)
 PLAN: <one or two sentences>
-ADJUSTMENT: none | downgrade one notch | upgrade one notch - <the principle id that drives it>
+ADJUSTMENT: none | tighten the stop to <price> - <the principle id that drives it>
 CONFIDENCE: high | medium | low
 ```
