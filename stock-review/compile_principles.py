@@ -63,8 +63,12 @@ def measured(p: dict, catalog: dict) -> str:
         m = rule["metric"]
         text = f"`{m}` - scores 0 at {fmt(m, rule['bad'])}, 100 at {fmt(m, rule['good'])}"
         return text + ("; zero or negative scores 0" if rule.get("nonpositive") else "")
-    right = f"`{rule['right']}`" if isinstance(rule["right"], str) else f"{rule['right']:g}"
-    return f"`{rule['left']}` {rule['op']} {right}"
+    left, right = rule["left"], rule["right"]
+    if isinstance(right, str):
+        shown = f"`{right}`"
+    else:  # a bare number reads in the unit of the metric it is compared with
+        shown = fmt(left, right) if isinstance(left, str) else f"{right:g}"
+    return f"`{left}` {rule['op']} {shown}"
 
 
 def compendium(reg: dict, catalog: dict, rejected: list) -> str:

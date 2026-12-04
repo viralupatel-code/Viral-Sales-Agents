@@ -17,8 +17,8 @@ The scored principles are already computed. Your job is what code cannot do:
    - `not found` - you could not find the evidence. This is a valid answer and moves nothing.
 2. **Data questions.** For every item under `data.verify`, find the figure in the company's own
    results or annual report and say which number is right, and whether the affected principle's
-   score is therefore too high or too low. Statement data from the source has been wrong before,
-   especially for lenders.
+   score is therefore too high or too low. The source's statement data has disagreed with its own
+   ratios before, especially for lenders.
 3. **Next week's calendar.** Results date, board meeting, ex-dividend, AGM, index change, lock-in
    expiry. The scorecard's event dates are estimates; confirm or correct them.
 

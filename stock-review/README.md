@@ -52,7 +52,7 @@ Principles apply by **kind** of holding, because a debt ratio means nothing for 
 | Kind | Fundamentals | How it is recognised |
 |---|---|---|
 | operating | Scored on quality, growth, strength, earnings quality, valuation | Reports a current / non-current balance sheet |
-| lender | Scored on the subset that fits a bank or NBFC, plus a lender-health judgement | No current / non-current split, no operating-profit line |
+| lender | Scored on returns (on equity and on assets), growth and valuation, with a capital floor and a lender-health judgement | No current / non-current split, no operating-profit line |
 | insurer | Not scored - judgement only | No current / non-current split, has an operating-profit line |
 | fund | Not scored - judgement only | Marked in `holdings.csv` |
 
@@ -150,9 +150,10 @@ In Claude Code, `/weekly-stock-review` runs the whole review including the analy
 
 ## Limits
 
-- **Source.** Yahoo Finance is free and unofficial. Statement figures have been seen to be
-  wrong for Indian lenders, and coverage is thinner for small caps. The cross-checks catch
-  disagreements, not errors both figures share.
+- **Source.** Yahoo Finance is free and unofficial. Its annual statement figures have been seen
+  to disagree with its own ratios for an Indian lender (shareholders' equity, by about a third),
+  and coverage is thinner for small caps. The cross-checks catch disagreements, not errors both
+  figures share.
 - **Annual statements.** Structural principles use the last fiscal year, so they can be up to
   a year behind; only the two latest-quarter growth principles and the analysts see newer results.
 - **One scale for all sectors.** Apart from the kind of holding, thresholds are not

@@ -134,6 +134,8 @@ def test_score_renormalises_over_available_weight_and_reports_coverage():
 def test_fundamental_metrics_from_known_statements():
     assert GOOD["roe"] == pytest.approx(150 / 560, abs=1e-4)
     assert GOOD["roce"] == pytest.approx(240 / 800, abs=1e-4)
+    assert GOOD["roa"] == pytest.approx(150 / 950, abs=1e-4)
+    assert GOOD["equity_to_assets"] == pytest.approx(0.60, abs=1e-4)
     assert GOOD["revenue_growth_fy"] == pytest.approx(0.20, abs=1e-4)
     assert GOOD["earnings_growth_fy"] == pytest.approx(0.25, abs=1e-4)
     assert GOOD["debt_to_equity"] == pytest.approx(0.25, abs=1e-4)
@@ -175,6 +177,13 @@ def test_a_value_missing_in_the_latest_year_is_not_borrowed_from_an_older_one():
     st["income"].loc["Interest Expense"] = [np.nan, 20, 20, 20]
     m, _ = metrics.fundamental(bundle(st), close=30.0)
     assert m["interest_coverage"] is None
+
+
+def test_negative_equity_gives_no_return_on_equity_but_still_shows_as_thin_capital():
+    st = healthy_statements()
+    st["balance"].loc["Stockholders Equity"] = [-50, 520, 470, 430]
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["roe"] is None and m["price_to_book"] is None and m["equity_to_assets"] == pytest.approx(-0.05)
 
 
 def test_kind_is_read_from_how_the_company_reports():
@@ -221,8 +230,8 @@ def test_trend_direction_drives_the_technical_bucket():
 
 def test_lenders_are_not_scored_on_principles_that_do_not_fit_them():
     ids = {r["id"] for r in evaluated("fundamental", GOOD, "lender")["principles"]}
-    assert "F-VAL-4" in ids and not ids & {"F-QUA-2", "F-STR-1", "F-STR-2", "F-EQ-1", "F-EQ-2", "F-VAL-3"}
-    assert "F-VAL-4" not in {r["id"] for r in evaluated("fundamental", GOOD)["principles"]}
+    assert {"F-QUA-3", "F-VAL-4"} <= ids and not ids & {"F-QUA-2", "F-STR-1", "F-STR-2", "F-EQ-1", "F-EQ-2", "F-VAL-3"}
+    assert not {"F-QUA-3", "F-VAL-4"} & {r["id"] for r in evaluated("fundamental", GOOD)["principles"]}
 
 
 def test_good_business_in_uptrend_and_in_downtrend():
@@ -237,6 +246,16 @@ def test_failed_solvency_gate_caps_the_business_at_weak():
     d = decide.decide(holding(evaluated("technical", UP), evaluated("fundamental", m)), {}, None, CFG, TODAY, "v1")
     assert d["fundamental_bucket"] == "weak" and d["action"] == "SELL INTO STRENGTH"
     assert any("F-STR-G" in w for w in d["why_listed"])
+
+
+def test_thin_capital_caps_a_lender_at_weak_and_is_not_asked_of_other_companies():
+    thin = dict(GOOD, equity_to_assets=0.031)
+    lender = evaluated("fundamental", thin, "lender")
+    assert any("F-CAP-G" in g and "3.1% not >= 4.0%" in g for g in lender["gates_failed"])
+    d = decide.decide(holding(evaluated("technical", UP), lender, kind="lender"), {}, None, CFG, TODAY, "v1")
+    assert d["fundamental_bucket"] == "weak" and d["action"] == "SELL INTO STRENGTH"
+    assert evaluated("fundamental", thin)["gates_failed"] == []                       # an operating company
+    assert evaluated("fundamental", dict(GOOD, equity_to_assets=0.08), "lender")["gates_failed"] == []
 
 
 def test_risk_limits_override_the_matrix():

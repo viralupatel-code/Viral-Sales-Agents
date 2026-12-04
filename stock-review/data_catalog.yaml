@@ -25,7 +25,7 @@ datasets:
   statements:
     what: "Annual income statement, balance sheet and cash flow for the last four fiscal years, the trailing-twelve-month income statement, and the current share count."
     source: "Yahoo Finance fundamentals time series (yfinance income_stmt, balance_sheet, cashflow, ttm_income_stmt, fast_info)"
-    reliability: high for availability; accuracy varies and has been seen to be wrong for Indian lenders, which is what the cross-checks are for
+    reliability: high for availability; accuracy varies - annual figures have been seen to disagree with the source's own ratios for an Indian lender, which is what the cross-checks are for
     refreshed: every run; the content changes once a year, or once a quarter for the trailing figures
     stale_after_days: 550
     if_missing: "Every statement-based principle is 'no data'; fundamental coverage falls below the minimum and the holding goes to MANUAL REVIEW."
@@ -107,10 +107,12 @@ metrics:
   # ---- from statements (latest fiscal year = FY0, the one before = FY1)
   roe:                  {dataset: statements, unit: pct, plausible: [-0.5, 0.6], cross_check: {field: returnOnEquity}, definition: "FY0 net income over average shareholders' equity of FY0 and FY1. Not computed when equity is negative."}
   roce:                 {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 EBIT over capital employed (total assets minus current liabilities)."}
+  roa:                  {dataset: statements, unit: pct, plausible: [-0.03, 0.08], definition: "FY0 net income over average total assets of FY0 and FY1."}
   revenue_growth_fy:    {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 revenue over FY1 revenue, minus 1."}
   earnings_growth_fy:   {dataset: statements, unit: pct, plausible: [-0.9, 2.0], definition: "FY0 net income over FY1 net income, minus 1. Not computed when FY1 was a loss."}
   debt_to_equity:       {dataset: statements, unit: x, plausible: [0, 4], cross_check: {field: debtToEquity, scale: 0.01}, definition: "FY0 total debt over shareholders' equity. Not computed when equity is negative."}
   interest_coverage:    {dataset: statements, unit: x, definition: "FY0 EBIT over interest expense. Not computed when no interest expense is reported."}
+  equity_to_assets:     {dataset: statements, unit: pct, plausible: [0.03, 0.35], definition: "FY0 shareholders' equity over total assets, both at book value. A proxy for the regulatory leverage ratio, and usually higher than it. Negative when equity is negative."}
   cash_conversion:      {dataset: statements, unit: pct, plausible: [-1, 4], definition: "Operating cash flow over net income, both summed over the last three fiscal years."}
   piotroski_ratio:      {dataset: statements, unit: pct, definition: "Share of Piotroski's nine tests passed, FY0 against FY1. Needs at least seven tests to be computable. Deviations from the paper: year-end rather than opening assets, and share-count growth under 0.5% is not treated as dilution."}
   piotroski_tests:      {dataset: statements, unit: count, definition: "How many of the nine tests had data.", used_by: report}

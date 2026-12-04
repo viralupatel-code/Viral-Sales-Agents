@@ -12,8 +12,8 @@ TECHNICAL = (
     "atr_stop", "crossed_200dma", "ma_cross",
 )
 FUNDAMENTAL = (
-    "roe", "roce", "revenue_growth_fy", "earnings_growth_fy", "revenue_growth_q", "earnings_growth_q",
-    "debt_to_equity", "interest_coverage", "cash_conversion", "piotroski_ratio", "piotroski_tests",
+    "roe", "roce", "roa", "revenue_growth_fy", "earnings_growth_fy", "revenue_growth_q", "earnings_growth_q",
+    "debt_to_equity", "interest_coverage", "equity_to_assets", "cash_conversion", "piotroski_ratio", "piotroski_tests",
     "earnings_cagr_3y", "pe_ttm", "peg", "fcf_yield", "price_to_book",
 )
 MIN_BARS = 210  # the 200-day average and its 20-session slope need this much history
@@ -226,7 +226,7 @@ def fundamental(bundle: dict, close: float | None) -> tuple[dict, dict]:
     eq0, eq1 = g("balance", "Stockholders Equity"), g("balance", "Stockholders Equity", 1)
     ebit0 = g("income", "EBIT")
     rev0, rev1 = g("income", "Total Revenue"), g("income", "Total Revenue", 1)
-    ta0, cl0 = g("balance", "Total Assets"), g("balance", "Current Liabilities")
+    ta0, ta1, cl0 = g("balance", "Total Assets"), g("balance", "Total Assets", 1), g("balance", "Current Liabilities")
     interest0 = g("income", "Interest Expense")
 
     if eq0 is not None and eq0 > 0:
@@ -235,6 +235,9 @@ def fundamental(bundle: dict, close: float | None) -> tuple[dict, dict]:
         m["debt_to_equity"] = _div(g("balance", "Total Debt"), eq0)
     if ta0 is not None and cl0 is not None and ta0 - cl0 > 0:
         m["roce"] = _div(ebit0, ta0 - cl0)
+    if ta0 is not None and ta0 > 0:
+        m["roa"] = _div(ni0, (ta0 + ta1) / 2 if ta1 is not None and ta1 > 0 else ta0)
+        m["equity_to_assets"] = _div(eq0, ta0)  # negative equity stays negative: it must fail the capital gate
     if rev1 is not None and rev1 > 0:
         m["revenue_growth_fy"] = _div(rev0, rev1) - 1 if rev0 is not None else None
     if ni1 is not None and ni1 > 0 and ni0 is not None:

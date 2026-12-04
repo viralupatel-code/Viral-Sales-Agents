@@ -70,6 +70,24 @@ rejected:
     reason: "These are how insurers are actually judged, but none can be computed from the statement source; P/E, P/B and revenue growth are misleading for them, so no scored fundamental principle applies to insurers at all. They are judged under F-JDG-7."
     revisit_when: "Embedded-value and underwriting disclosures can be fetched by code."
 
+  - name: Scored asset quality for lenders (gross and net NPA, credit cost, provision cover)
+    domain: fundamental
+    failed: data-backed
+    reason: "The most important facts about a lender, but the statement source does not carry them. They are examined by the analyst under F-JDG-6 from the quarterly results instead."
+    revisit_when: "A source for NPA and provisioning figures is added to the data catalogue."
+
+  - name: Equity to assets as a scored principle for lenders
+    domain: fundamental
+    failed: non-redundant
+    reason: "Return on equity is return on assets divided by equity-to-assets, so with ROE and ROA both scored the third carries no new information. Kept as a floor instead (the capital gate F-CAP-G)."
+    revisit_when: "Either ROE or ROA is dropped for lenders."
+
+  - name: Separate return-on-assets and capital scales for banks and NBFCs
+    domain: fundamental
+    failed: scoped
+    reason: "NBFCs run at roughly half a bank's leverage, so one ROA scale is easy for them and one capital floor is low for them. But the statements do not tell a bank from an NBFC, and the source's industry label is intermittent."
+    revisit_when: "Holdings include several NBFCs and the owner is willing to mark them in the kind column, or the industry label becomes dependable."
+
   - name: Macro views (rates, currency, crude)
     domain: fundamental
     failed: relevant

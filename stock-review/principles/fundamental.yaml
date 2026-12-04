@@ -32,6 +32,17 @@ principles:
     rule: {type: linear, metric: roce, bad: 0.08, good: 0.20}
     for_action: "High ROE with low ROCE means leverage is doing the work; treat the quality score as overstated."
 
+  - id: F-QUA-3
+    name: Return on assets
+    role: score
+    category: quality
+    weight: 12
+    applies_to: lender
+    statement: "A lender's return on equity is its return on assets multiplied by its leverage; the return on assets is the part that is earned rather than borrowed."
+    source: "FDIC Risk Management Manual of Examination Policies, section 5.1 (Earnings) - return on average assets as the starting point for analysing a bank's earnings."
+    rule: {type: linear, metric: roa, bad: 0.005, good: 0.015}
+    for_action: "High ROE with low ROA means leverage is doing the work. NBFCs run with less leverage than banks and clear this bar easily - for them lean on ROE and the lender-health judgement."
+
   # ------------------------------------------------------------------- growth
   - id: F-GRO-1
     name: Revenue growth, last fiscal year
@@ -108,6 +119,15 @@ principles:
     source: "Graham & Dodd, Security Analysis (1934) - minimum earnings coverage as a condition of safety."
     rule: {type: compare, left: interest_coverage, op: ">=", right: 1.5}
     for_action: "Failing caps the fundamental bucket at weak, so the action can be no better than trim."
+
+  - id: F-CAP-G
+    name: Capital gate
+    role: gate
+    applies_to: lender
+    statement: "A lender whose equity is under 4% of its assets has almost no cushion against loan losses, whatever its growth or valuation."
+    source: "Basel III leverage ratio as applied by the Reserve Bank of India (circular RBI/2018-19/225 of 28 June 2019: minimum 4% for systemically important banks, 3.5% for other banks). Book equity over total assets stands in for the regulatory ratio and usually reads higher."
+    rule: {type: compare, left: equity_to_assets, op: ">=", right: 0.04}
+    for_action: "Failing caps the fundamental bucket at weak, so the action can be no better than trim. Passing is not evidence of strong capital - that is judged under Lender health."
 
   # --------------------------------------------------------- earnings quality
   - id: F-EQ-1
@@ -269,7 +289,7 @@ principles:
     role: judgement
     applies_to: lender
     statement: "For a lender, asset quality and capital matter more than any ratio computed from the income statement."
-    source: "CAMELS supervisory rating framework (capital adequacy, asset quality, management, earnings, liquidity, sensitivity) used by bank regulators."
+    source: "Uniform Financial Institutions Rating System (CAMELS: capital adequacy, asset quality, management, earnings, liquidity, sensitivity to market risk), FFIEC, as revised in 1996 (61 FR 67021)."
     evidence: "Gross and net NPA trend, credit cost, net interest margin, capital adequacy and deposit mix from the latest quarterly results."
     if_violated: "Downgrade one notch; if two or more of these are deteriorating, cap the final action at TRIM."
 

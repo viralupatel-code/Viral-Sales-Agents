@@ -55,7 +55,7 @@ Every metric a surviving rule reads must be in `stock-review/data_catalog.yaml`:
 | Cannot be fetched by code | Make the principle a `judgement` with explicit `evidence` for the analyst |
 
 Compute any new metric for at least three real holdings and look at the values before trusting it.
-Source data has been wrong before; a metric that looks implausible probably is.
+Source data has been inconsistent before; a metric that looks implausible deserves a check against the company's filings.
 
 ## 5. Formalise and validate
 

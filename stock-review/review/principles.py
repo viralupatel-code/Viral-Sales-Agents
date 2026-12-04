@@ -175,7 +175,10 @@ def _evidence(rule: dict, metrics: dict, units: dict, outcome) -> str:
     left, right = rule["left"], rule["right"]
     holds = "no data:" if outcome is None else "" if outcome else "not"
     text = f"{left} {show(left, metrics, units)} {holds} {rule['op']} ".replace("  ", " ")
-    return text + (f"{right} {show(right, metrics, units)}" if isinstance(right, str) else f"{right:g}")
+    if isinstance(right, str):
+        return text + f"{right} {show(right, metrics, units)}"
+    # a bare number is shown in the unit of the metric it is compared with: "3.1% not >= 4.0%"
+    return text + (UNITS[units.get(left, "number")](right) if isinstance(left, str) else f"{right:g}")
 
 
 def evaluate(principles: list, metrics: dict, kind: str, units: dict, verdicts: dict) -> dict:
