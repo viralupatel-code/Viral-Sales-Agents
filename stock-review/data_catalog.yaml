@@ -23,15 +23,15 @@ datasets:
     if_missing: "Relative strength is 'no data'; technical coverage falls and the market backdrop line is omitted."
 
   statements:
-    what: "Annual income statement, balance sheet and cash flow for the last four fiscal years, the trailing-twelve-month income statement, and the current share count."
-    source: "Yahoo Finance fundamentals time series (yfinance income_stmt, balance_sheet, cashflow, ttm_income_stmt, fast_info)"
+    what: "Annual income statement, balance sheet and cash flow for the last four fiscal years, the trailing-twelve-month income statement, the currency they are reported in, and the current share count."
+    source: "Yahoo Finance fundamentals time series (yfinance income_stmt, balance_sheet, cashflow, ttm_income_stmt, fast_info; the currency from one direct request to the same feed)"
     reliability: high for availability; accuracy varies - annual figures have been seen to disagree with the source's own ratios for an Indian lender, which is what the cross-checks are for
     refreshed: every run; the content changes once a year, or once a quarter for the trailing figures
     stale_after_days: 550
-    if_missing: "Every statement-based principle is 'no data'; fundamental coverage falls below the minimum and the holding goes to MANUAL REVIEW."
+    if_missing: "Every statement-based principle is 'no data'; fundamental coverage falls below the minimum and the holding goes to MANUAL REVIEW. If only the reporting currency or the share count is missing, the valuation principles alone are 'no data' - neither is ever assumed."
 
   snapshot:
-    what: "Year-on-year revenue and earnings growth for the latest quarter, the reporting currency, and the source's own ROE, P/E, P/B and debt/equity for cross-checking."
+    what: "Year-on-year revenue and earnings growth for the latest quarter, and the source's own ROE, P/E, P/B and debt/equity for cross-checking. Also a second source for the reporting currency."
     source: "Yahoo Finance quote summary (yfinance Ticker.info)"
     reliability: intermittent - needs a session token that Yahoo rate-limits, so it can fail for a whole run
     refreshed: every run, with retries
@@ -45,11 +45,11 @@ datasets:
     if_missing: "The report lists the holding under 'check event dates by hand'. It never assumes there is no event."
 
   fx:
-    what: "Spot rates to convert market values into the base currency."
+    what: "Spot rates to convert market values into the base currency, and into the statements' reporting currency where that differs from the trading currency (depositary receipts, foreign listings)."
     source: "Yahoo Finance chart data (pairs such as USDINR=X)"
     reliability: high
     refreshed: every run
-    if_missing: "The holding is reported as DATA ERROR."
+    if_missing: "No rate to the base currency: the holding is reported as DATA ERROR. No rate to the reporting currency: the valuation principles are 'no data'."
 
   position:
     what: "Ticker, quantity, average cost, the one-line thesis and (optionally) the kind of each holding."
@@ -76,6 +76,7 @@ quality:
   cross_check_tolerance: 0.25   # relative gap between a statement-derived metric and the snapshot's own figure...
   cross_check_floor: {pct: 0.02, x: 0.25}   # ...which must also exceed this absolute gap to count
   full_coverage: 0.8            # below this share of principle weight with data, a holding is marked 'verify'
+  share_count_change: 0.10      # today's share count above the last balance sheet's by more than this marks 'verify'
 
 # unit: pct | x (multiple) | price | index | signal (-1, 0, +1) | number | count
 # plausible: a value outside this range is still scored but is noted as an oddity.

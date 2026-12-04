@@ -79,11 +79,14 @@ catalogue does not define, or if the catalogue and the code disagree.
 Four rules govern the data:
 
 1. **Missing is never guessed.** A metric without inputs is `no data`; its principle drops out
-   and the score's `coverage` falls. Below half coverage the holding goes to MANUAL REVIEW.
+   and the score's `coverage` falls. Below half coverage the holding goes to MANUAL REVIEW. That
+   includes the currency a company reports in, which for an ADR is not the one its shares trade
+   in: it is read from the statements feed, and valuation is not scored without it.
 2. **Fundamentals come from the statements, not from pre-computed ratios**, so every number
    has a formula you can read in the catalogue and does not vanish when the snapshot is down.
 3. **The numbers are tested.** Statement-derived ROE, P/E, P/B and debt/equity are cross-checked
-   against the source's own snapshot; a material gap, stale prices, old statements or thin
+   against the source's own snapshot; a material gap, stale prices, old statements, a share count
+   well above the last balance sheet's (a new issue or merger the statements predate) or thin
    coverage mark the holding `verify`, and the analyst must settle it from the company's filings.
 4. **Like is compared with like.** If the principle set changed, or a principle lost its data,
    week-over-week score alerts are suppressed for that run instead of raising a false alarm.

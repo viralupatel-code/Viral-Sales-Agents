@@ -11,7 +11,8 @@ import pandas as pd
 import pytest
 import yaml
 
-from review import decide, metrics, principles
+from review import data, decide, metrics, principles
+from run_weekly import data_quality
 
 ROOT = Path(__file__).parents[1]
 REG = principles.load(ROOT / "principles")
@@ -155,6 +156,18 @@ def test_trailing_income_is_preferred_and_a_loss_gives_a_negative_pe():
     st["ttm_income"] = pd.DataFrame({pd.Timestamp("2026-09-30"): {"Net Income": -60.0}})
     m, _ = metrics.fundamental(bundle(st), close=30.0)
     assert m["pe_ttm"] == pytest.approx(-50.0) and m["peg"] is None
+
+
+def test_valuation_is_not_computed_when_the_currency_or_the_share_count_is_unknown():
+    for gap in ({"fx_to_fin": None}, {"shares": None}):
+        m, _ = metrics.fundamental(bundle(healthy_statements()) | gap, close=30.0)
+        assert m["roe"] is not None                              # the statements still speak for themselves
+        assert [m[k] for k in ("pe_ttm", "peg", "fcf_yield", "price_to_book")] == [None] * 4
+
+
+def test_market_value_is_converted_into_the_currency_of_the_statements():
+    m, _ = metrics.fundamental(bundle(healthy_statements()) | {"fx_to_fin": 32.0}, close=30.0)
+    assert m["pe_ttm"] == pytest.approx(20.0 * 32) and m["price_to_book"] == pytest.approx(5.0 * 32)
 
 
 def test_shrinking_earnings_have_no_growth_to_pay_for():
@@ -304,6 +317,35 @@ def test_week_over_week_compares_only_like_with_like():
 
 
 # --------------------------------------------------------------------------- data checks
+
+def test_a_rate_is_never_assumed_and_pence_are_not_pounds():
+    assert data.fx_rate("USD", "USD") == 1.0
+    assert data.fx_rate("GBp", "GBP") == 0.01
+    with pytest.raises(ValueError):
+        data.fx_rate(None, "INR")
+    with pytest.raises(ValueError):
+        data.fx_rate("USD", None)
+
+
+def test_reporting_currency_is_read_only_when_the_feed_is_unambiguous():
+    twd = [{"annualNetIncome": [{"currencyCode": "TWD", "reportedValue": {"raw": 1.0}}, None], "timestamp": [1]},
+           {"annualTotalAssets": [{"currencyCode": "TWD"}], "meta": {"symbol": ["TSM"]}}]
+    assert data.currency_of(twd) == "TWD"
+    assert data.currency_of(twd + [{"annualTotalAssets": [{"currencyCode": "USD"}]}]) is None
+    assert data.currency_of([]) is None and data.currency_of(None) is None
+
+
+def test_share_count_far_above_the_balance_sheet_marks_the_valuation_for_checking():
+    st = healthy_statements()
+    px = price_frame(0.002)
+    for shares, expect in ((100.0, False), (105.0, False), (140.0, True), (30.0, False)):   # 30: a depositary receipt
+        b = bundle(st) | {"shares": shares, "prices": px, "issues": []}
+        fm, ctx = metrics.fundamental(b, close=30.0)
+        fund, tech = evaluated("fundamental", fm), evaluated("technical", UP)
+        q = data_quality(b, tech, fund, "operating", ctx, CAT, px.index[-1].date())
+        assert any("share count is +40%" in v for v in q["verify"]) is expect
+    insurer = evaluated("fundamental", fm, "insurer")                # no valuation principle in use: nothing to distort
+    assert data_quality(b | {"shares": 140.0}, tech, insurer, "insurer", dict(ctx, share_count_change=0.4), CAT, px.index[-1].date())["verify"] == []
 
 def test_cross_check_flags_material_disagreement_only():
     used = {"roe", "price_to_book"}

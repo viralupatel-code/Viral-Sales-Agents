@@ -31,16 +31,20 @@ def previous_card(out_dir: Path, today: date) -> dict:
     return {}
 
 
-def data_quality(bundle: dict, tech: dict, fund: dict, kind: str, fy_end, catalog: dict, today: date) -> dict:
+def data_quality(bundle: dict, tech: dict, fund: dict, kind: str, ctx: dict, catalog: dict, today: date) -> dict:
     """What is known about the reliability of this holding's inputs.
 
     `verify` lists reasons the scores should not be relied on until someone has looked;
     `notes` are for information. Nothing here changes a score.
     """
     used = set(tech["metrics_used"]) | set(fund["metrics_used"])
+    fy_end, q = ctx["fy_end"], catalog["quality"]
     disagreements, oddities = principles.data_checks({**tech["metrics"], **fund["metrics"]}, used, bundle["snapshot"], catalog)
     verify = [f"two sources disagree on {d}" for d in disagreements]
-    notes = list(bundle["issues"]) + oddities
+    issues = bundle["issues"]
+    if kind == "fund":  # a fund has no statements and no quarterly growth; saying so every week is noise
+        issues = [i for i in issues if not i.startswith(("financial statements unavailable", "snapshot unavailable"))]
+    notes = list(issues) + oddities
     expected = metrics.kind_per_source(bundle["snapshot"])
     if expected and expected != kind:
         verify.append(f"scored as '{kind}' but the source's industry is '{bundle['snapshot']['industry']}' - "
@@ -52,8 +56,14 @@ def data_quality(bundle: dict, tech: dict, fund: dict, kind: str, fy_end, catalo
         notes.append(f"only {len(bundle['prices'])} sessions of price history - technical principles not scored")
     if fy_end and (today - date.fromisoformat(fy_end)).days > catalog["datasets"]["statements"]["stale_after_days"]:
         verify.append(f"latest annual statements are old - fiscal year to {fy_end}")
+    grown = ctx.get("share_count_change")
+    priced = {n for n in used if "prices" in catalog["metrics"][n]["dataset"] and "statements" in catalog["metrics"][n]["dataset"]}
+    if grown is not None and grown > q["share_count_change"] and priced:
+        verify.append(f"share count is {grown:+.0%} against the balance sheet of {fy_end} (new issue, merger, bonus or "
+                      f"depositary-receipt ratio) - {', '.join(sorted(priced))} may set today's market value against "
+                      f"earnings and equity from before it")
     for label, ev in (("fundamental", fund), ("technical", tech)):
-        if ev["score"] is not None and ev["coverage"] < catalog["quality"]["full_coverage"]:
+        if ev["score"] is not None and ev["coverage"] < q["full_coverage"]:
             verify.append(f"{label} score rests on only {ev['coverage']:.0%} of its principle weight")
     return {"status": "verify" if verify else "ok", "verify": verify, "notes": notes}
 
@@ -115,12 +125,13 @@ def main():
 
             row.update(
                 name=h.name or b["long_name"] or h.ticker,
-                currency=b["currency"], benchmark=bt, as_of=str(b["prices"].index[-1].date()),
+                currency=b["currency"], reporting_currency=b["reporting_currency"], benchmark=bt,
+                as_of=str(b["prices"].index[-1].date()),
                 kind=kind, kind_source="holdings.csv" if h.kind else "detected",
                 industry=b["snapshot"].get("industry"), fy_end=ctx["fy_end"],
                 technical=tech, fundamental=fund,
                 judgement_checklist=fund["checklist"] + tech["checklist"],
-                data=data_quality(b, tech, fund, kind, ctx["fy_end"], catalog, today),
+                data=data_quality(b, tech, fund, kind, ctx, catalog, today),
                 market_value_base=row["quantity"] * tm["close"] * fx[b["currency"]],
                 pnl_pct=round(tm["close"] / row["avg_cost"] - 1, 4) if row["avg_cost"] else None,
             )

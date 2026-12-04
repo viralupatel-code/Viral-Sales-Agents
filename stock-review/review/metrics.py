@@ -217,10 +217,13 @@ def fundamental(bundle: dict, close: float | None) -> tuple[dict, dict]:
     m["revenue_growth_q"], m["earnings_growth_q"] = _num(snap.get("revenueGrowth")), _num(snap.get("earningsGrowth"))
 
     s = Statements(st.get("income"), st.get("balance"), st.get("cashflow"))
-    ctx = {"fy_end": str(s.dates[0].date()) if s.dates else None, "fiscal_years": len(s.dates)}
+    ctx = {"fy_end": str(s.dates[0].date()) if s.dates else None, "fiscal_years": len(s.dates), "share_count_change": None}
     if not s.dates:
         return m, ctx
     g = s.get
+    # today's share count against the balance sheet's: a large rise means the statements predate a new issue or merger
+    change = _div(bundle.get("shares"), g("balance", "Ordinary Shares Number"))
+    ctx["share_count_change"] = round(change - 1, 4) if change is not None else None
 
     ni0, ni1 = g("income", "Net Income"), g("income", "Net Income", 1)
     eq0, eq1 = g("balance", "Stockholders Equity"), g("balance", "Stockholders Equity", 1)
@@ -264,7 +267,7 @@ def fundamental(bundle: dict, close: float | None) -> tuple[dict, dict]:
                 break
 
     # ---- valuation: needs market value in the statements' reporting currency
-    shares = bundle.get("shares") or g("balance", "Ordinary Shares Number")
+    shares = bundle.get("shares")  # the listed line's own count; the balance sheet's is wrong for depositary receipts
     fx = bundle.get("fx_to_fin")
     if close is not None and shares and fx:
         mcap = close * shares * fx

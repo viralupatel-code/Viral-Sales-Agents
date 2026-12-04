@@ -4,8 +4,10 @@ Each dataset in data_catalog.yaml is fetched independently, so one failing never
 the others. What went missing is recorded in `issues` and surfaces in the report; nothing
 is ever filled in with a guess.
 """
+import json
 import logging
 import time
+from urllib.parse import quote
 
 import pandas as pd
 import yfinance as yf
@@ -13,6 +15,7 @@ import yfinance as yf
 logging.getLogger("yfinance").setLevel(logging.CRITICAL)  # failures are reported through `issues`
 
 _snapshot_failures = 0  # consecutive snapshot failures; after two we stop retrying for the rest of the run
+MINOR_UNITS = {"GBp": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}  # exchanges that quote in hundredths
 
 
 def _retry(fn, tries=3, wait=2.0):
@@ -44,10 +47,13 @@ def prices(ticker: str) -> pd.DataFrame:
 
 
 def fx_rate(currency: str, base: str) -> float:
-    """Units of `base` per one unit of `currency`."""
-    if not currency or currency == base:
-        return 1.0
-    return float(prices(f"{currency}{base}=X")["Close"].iloc[-1])
+    """Units of `base` per one unit of `currency`. Raises when either is unknown: a rate is never assumed."""
+    if not currency or not base:
+        raise ValueError("currency unknown")
+    currency, scale = MINOR_UNITS.get(currency, (currency, 1.0))
+    if currency == base:
+        return scale
+    return scale * float(prices(f"{currency}{base}=X")["Close"].iloc[-1])
 
 
 def _frame(df):
@@ -67,6 +73,31 @@ def _statements(tk) -> dict:
         except Exception:
             out[key] = None
     return out
+
+
+def currency_of(result: list) -> str | None:
+    """The one currency every figure in a statements-feed response is reported in, or None if unclear."""
+    codes = {point.get("currencyCode") for series in result or [] for values in series.values()
+             if isinstance(values, list) for point in values if isinstance(point, dict)}
+    codes.discard(None)
+    return codes.pop() if len(codes) == 1 else None
+
+
+def _reporting_currency(tk, ticker: str) -> str | None:
+    """The currency the statements are in, read from the statements feed itself.
+
+    The library drops this field when it builds its tables, so one small request to the same
+    endpoint fetches it. It matters for ADRs and foreign listings, whose shares trade in one
+    currency while the company reports in another.
+    """
+    symbol = quote(ticker, safe="")
+    url = (f"https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{symbol}"
+           f"?symbol={symbol}&type=annualNetIncome,annualTotalAssets&period1=1483142400"
+           f"&period2={int(pd.Timestamp.now('UTC').ceil('D').timestamp())}")
+    try:
+        return currency_of(json.loads(_retry(lambda: tk._data.cache_get(url=url), tries=2).text)["timeseries"]["result"])
+    except Exception:
+        return None
 
 
 def _snapshot(ticker: str) -> dict:
@@ -128,6 +159,8 @@ def collect(ticker: str) -> dict:
         shares = float(tk.fast_info["shares"])
     except Exception:
         shares = None
+        if statements["income"] is not None:
+            issues.append("share count unavailable - valuation principles not scored")
 
     snapshot = _snapshot(ticker)
     if not snapshot:
@@ -137,14 +170,21 @@ def collect(ticker: str) -> dict:
     if events is None:
         issues.append("no event dates returned")
 
-    # Market value must be in the currency the statements are reported in (matters for ADRs).
-    fin_ccy = snapshot.get("financialCurrency") or currency
-    try:
-        fx_to_fin = fx_rate(currency, fin_ccy)
-    except Exception:
-        fx_to_fin = None
-        issues.append(f"no {currency}/{fin_ccy} rate - valuation principles not scored")
+    # Market value must be in the currency the statements are reported in, which for ADRs and
+    # foreign listings is not the one the shares trade in. It is read, never assumed.
+    fin_ccy, fx_to_fin = None, None
+    if statements["income"] is not None:
+        fin_ccy = _reporting_currency(tk, ticker) or snapshot.get("financialCurrency")
+        if not fin_ccy:
+            issues.append("reporting currency of the statements unknown - valuation principles not scored")
+        else:
+            try:
+                fx_to_fin = fx_rate(currency, fin_ccy)
+            except Exception:
+                issues.append(f"no {currency}/{fin_ccy} rate - valuation principles not scored")
+            if MINOR_UNITS.get(currency, (currency,))[0] != fin_ccy:
+                issues.append(f"statements are in {fin_ccy}, the shares trade in {currency} - valuation converts at today's rate")
 
-    return {"prices": px, "currency": currency, "long_name": meta.get("longName"),
+    return {"prices": px, "currency": currency, "reporting_currency": fin_ccy, "long_name": meta.get("longName"),
             "instrument_type": meta.get("instrumentType"), "statements": statements,
             "shares": shares, "snapshot": snapshot, "events": events, "fx_to_fin": fx_to_fin, "issues": issues}
