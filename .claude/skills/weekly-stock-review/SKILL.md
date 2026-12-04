@@ -21,10 +21,13 @@ were missing for the whole run. A holding with `error` is a data gap - report it
 
 ## 2. Triage
 
-Take forward:
-- every holding with `decision.action_required: true`;
-- every holding with `data.status: verify`, for a data check only (step 3);
-- nothing else. Skipping quiet holdings is the point of the triage.
+Take forward every holding with `decision.action_required: true`, and nothing else. Skipping
+quiet holdings is the point of the triage.
+
+A doubt about a holding's data puts it on the list once, in the week it first appears
+(`decision.data_questions`). A holding that is still marked `verify` for a question raised in an
+earlier week is not taken forward again: carry the answer from that week's final action sheet in
+`stock-review/reports/`, and say that you did.
 
 If more than about eight are flagged, do risk overrides and non-HOLD actions first and say which were deferred.
 
@@ -36,8 +39,8 @@ For each holding taken forward:
 - `technical-analyst` gets: the holding's `technical` block, the `market` entry for its benchmark,
   and the `T-` entries of its `judgement_checklist`.
 
-A holding taken forward only for `data.status: verify` gets the `fundamental-analyst` alone, asked
-to settle the data question.
+A holding on the list only for a new data question (every entry of `decision.why_listed` starts
+with "new data question") gets the `fundamental-analyst` alone, asked to settle it.
 
 ## 4. Draft the final action
 
@@ -66,8 +69,9 @@ Append to `stock-review/reports/<today>/report.md`:
 ## Final action sheet
 | Ticker | Final action | Do what, at what level | Principles that decided it | Changed from model? | Confidence |
 ```
-then next week's event calendar, the risk reviewer's portfolio paragraph, and a list of anything
-that could not be verified.
+then next week's event calendar, the risk reviewer's portfolio paragraph, every data question with
+its answer (for a kind question, the value to put in the `kind` column of `holdings.csv`), and a
+list of anything that could not be verified.
 
 Tell the owner the result, leading with the holdings that need action and saying plainly when none
 do. If the same adjustment was made for the same reason on several holdings, say so and recommend

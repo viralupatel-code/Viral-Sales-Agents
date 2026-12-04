@@ -42,12 +42,12 @@ def frame(rows: dict) -> pd.DataFrame:
 def healthy_statements() -> dict:
     return {
         "income": frame({"Total Revenue": [1200, 1000, 900, 800], "Gross Profit": [480, 390, 340, 300],
-                         "EBIT": [240, 190, 160, 140], "Net Income": [150, 120, 100, 90],
-                         "Interest Expense": [20, 20, 20, 20]}),
+                         "EBIT": [240, 190, 160, 140], "EBITDA": [300, 245, 210, 185],
+                         "Net Income": [150, 120, 100, 90], "Interest Expense": [20, 20, 20, 20]}),
         "balance": frame({"Total Assets": [1000, 900, 850, 800], "Current Assets": [400, 340, 320, 300],
                           "Current Liabilities": [200, 190, 180, 170], "Long Term Debt": [100, 120, 130, 140],
-                          "Total Debt": [150, 170, 180, 190], "Stockholders Equity": [600, 520, 470, 430],
-                          "Ordinary Shares Number": [100, 100, 100, 100]}),
+                          "Total Debt": [150, 170, 180, 190], "Cash And Cash Equivalents": [50, 40, 40, 40],
+                          "Stockholders Equity": [600, 520, 470, 430], "Ordinary Shares Number": [100, 100, 100, 100]}),
         "cashflow": frame({"Operating Cash Flow": [180, 130, 110, 95], "Free Cash Flow": [120, 80, 70, 60]}),
         "ttm_income": None,
     }
@@ -67,7 +67,14 @@ def holding(tech, fund, kind="operating", pnl=0.05, weight=0.05) -> dict:
     return {"technical": tech, "fundamental": fund, "kind": kind, "pnl_pct": pnl, "weight": weight}
 
 
+def quality(b: dict, fm: dict, ctx: dict, kind: str = "operating", kind_source: str = "detected") -> dict:
+    px = b.get("prices", PX)
+    return data_quality({"prices": px, "issues": [], **b}, evaluated("technical", UP), evaluated("fundamental", fm, kind),
+                        kind, kind_source, ctx, CAT, px.index[-1].date())
+
+
 TODAY = date(2026, 12, 4)
+PX = price_frame(0.002)
 UP = metrics.technical(price_frame(0.002), price_frame(0.0005), 2.0)
 DOWN = metrics.technical(price_frame(-0.002), price_frame(0.0005), 2.0)
 GOOD, _ = metrics.fundamental(bundle(healthy_statements()), close=30.0)
@@ -139,7 +146,7 @@ def test_fundamental_metrics_from_known_statements():
     assert GOOD["equity_to_assets"] == pytest.approx(0.60, abs=1e-4)
     assert GOOD["revenue_growth_fy"] == pytest.approx(0.20, abs=1e-4)
     assert GOOD["earnings_growth_fy"] == pytest.approx(0.25, abs=1e-4)
-    assert GOOD["debt_to_equity"] == pytest.approx(0.25, abs=1e-4)
+    assert GOOD["net_debt_to_ebitda"] == pytest.approx(100 / 300, abs=1e-4)   # debt 150 less cash 50
     assert GOOD["interest_coverage"] == pytest.approx(12.0)
     assert GOOD["cash_conversion"] == pytest.approx(420 / 370, abs=1e-4)
     assert GOOD["piotroski_tests"] == 9 and GOOD["piotroski_ratio"] == pytest.approx(1.0)
@@ -147,34 +154,94 @@ def test_fundamental_metrics_from_known_statements():
     assert GOOD["pe_ttm"] == pytest.approx(20.0)             # 30 x 100 shares / 150
     assert GOOD["peg"] == pytest.approx(20 / 18.56, abs=1e-2)
     assert GOOD["fcf_yield"] == pytest.approx(90 / 3000, abs=1e-4)
-    assert GOOD["price_to_book"] == pytest.approx(5.0)
-    assert GOOD["revenue_growth_q"] is None                  # no snapshot supplied
+    assert GOOD["share_count_growth_fy"] == 0
+    assert GOOD["revenue_growth_recent"] is None             # nothing reported since the fiscal year-end
 
 
 def test_trailing_income_is_preferred_and_a_loss_gives_a_negative_pe():
     st = healthy_statements()
     st["ttm_income"] = pd.DataFrame({pd.Timestamp("2026-09-30"): {"Net Income": -60.0}})
     m, _ = metrics.fundamental(bundle(st), close=30.0)
-    assert m["pe_ttm"] == pytest.approx(-50.0) and m["peg"] is None
+    assert m["pe_ttm"] == pytest.approx(-50.0)
+
+
+def test_growth_since_the_fiscal_year_end_comes_from_the_trailing_statement():
+    st = healthy_statements()
+    st["ttm_income"] = pd.DataFrame({pd.Timestamp("2026-09-30"): {"Total Revenue": 1260.0, "Net Income": 165.0}})
+    m, ctx = metrics.fundamental(bundle(st), close=30.0)
+    assert ctx["quarters_since_fy"] == 2 and ctx["trailing_to"] == "2026-09-30"
+    assert m["revenue_growth_recent"] == pytest.approx(60 / 600)    # two new quarters against half of last year
+    assert m["earnings_growth_recent"] == pytest.approx(15 / 75)
+    st["ttm_income"].columns = [YEARS[0]]                            # trailing year is the fiscal year: nothing newer
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["revenue_growth_recent"] is None and m["earnings_growth_recent"] is None
+
+
+def test_one_off_items_do_not_reach_the_operating_profit_measures():
+    st = healthy_statements()
+    # a gain of 200 sits inside EBIT and EBITDA; the business itself made 40
+    st["income"].loc["Operating Income"] = [45, 190, 160, 140]
+    st["income"].loc["Normalized EBITDA"] = [100, 245, 210, 185]
+    m, ctx = metrics.fundamental(bundle(st), close=30.0)
+    assert m["roce"] == pytest.approx(45 / 800, abs=1e-4)           # the middle of 45, 240 and 240 - 200
+    assert m["interest_coverage"] == pytest.approx(45 / 20)
+    assert m["net_debt_to_ebitda"] == pytest.approx(100 / 105, abs=1e-4)
+    assert ctx["one_off_share"] == pytest.approx(200 / 240, abs=1e-4)
+    q = quality(bundle(st), m, ctx)
+    assert q["status"] == "verify" and "one-off items in the year to 2026-03-31" in q["verify_keys"]
+    # the source's 'Operating Income' line misfires too: two readings that agree outvote it
+    st["income"].loc["Operating Income"] = [400, 190, 160, 140]
+    st["income"].loc["Normalized EBITDA"] = [300, 245, 210, 185]
+    m, ctx = metrics.fundamental(bundle(st), close=30.0)
+    assert m["roce"] == pytest.approx(240 / 800, abs=1e-4) and quality(bundle(st), m, ctx)["verify"] == []
+
+
+def test_a_loss_maker_scores_worst_instead_of_dropping_out():
+    st = healthy_statements()
+    st["income"].loc["Net Income"] = [-40, -10, 100, 90]
+    st["income"].loc["EBIT"] = [-30, 5, 160, 140]
+    st["income"].loc["EBITDA"] = [-5, 30, 210, 185]
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["earnings_growth_fy"] == metrics.TOTAL_LOSS and m["peg"] == metrics.OFF_SCALE
+    assert m["net_debt_to_ebitda"] == metrics.OFF_SCALE             # net debt and no operating profit to service it
+    st["balance"].loc["Stockholders Equity"] = [-50, 20, 470, 430]  # and the losses have consumed the equity
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["roe"] == metrics.TOTAL_LOSS
+    st["income"].loc["Net Income"] = [300, -10, 100, 90]            # a one-off gain does not bring the equity back
+    assert metrics.fundamental(bundle(st), close=30.0)[0]["roe"] == metrics.TOTAL_LOSS
+    st["income"].loc["Net Income"] = [-40, -10, 100, 90]
+    ev = evaluated("fundamental", m)
+    scores = {r["id"]: r["score"] for r in ev["principles"]}
+    assert [scores[i] for i in ("F-QUA-1", "F-GRO-2", "F-STR-1", "F-VAL-1", "F-VAL-2")] == [0] * 5
+    assert any("negative net worth" in f for f in ev["flags"])
+
+
+def test_earnings_growth_is_per_share():
+    st = healthy_statements()
+    st["balance"].loc["Ordinary Shares Number"] = [120, 100, 100, 100]
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["earnings_growth_fy"] == pytest.approx((150 / 120) / (120 / 100) - 1, abs=1e-4)   # 4%, not 25%
+    assert m["share_count_growth_fy"] == pytest.approx(0.20)
+    assert any("share count rose 20%" in f for f in evaluated("fundamental", m)["flags"])
 
 
 def test_valuation_is_not_computed_when_the_currency_or_the_share_count_is_unknown():
     for gap in ({"fx_to_fin": None}, {"shares": None}):
         m, _ = metrics.fundamental(bundle(healthy_statements()) | gap, close=30.0)
         assert m["roe"] is not None                              # the statements still speak for themselves
-        assert [m[k] for k in ("pe_ttm", "peg", "fcf_yield", "price_to_book")] == [None] * 4
+        assert [m[k] for k in ("pe_ttm", "peg", "fcf_yield")] == [None] * 3
 
 
 def test_market_value_is_converted_into_the_currency_of_the_statements():
     m, _ = metrics.fundamental(bundle(healthy_statements()) | {"fx_to_fin": 32.0}, close=30.0)
-    assert m["pe_ttm"] == pytest.approx(20.0 * 32) and m["price_to_book"] == pytest.approx(5.0 * 32)
+    assert m["pe_ttm"] == pytest.approx(20.0 * 32) and m["fcf_yield"] == pytest.approx(90 / 3000 / 32, abs=1e-4)
 
 
 def test_shrinking_earnings_have_no_growth_to_pay_for():
     st = healthy_statements()
     st["income"].loc["Net Income"] = [80, 120, 100, 90]
     m, _ = metrics.fundamental(bundle(st), close=30.0)
-    assert m["earnings_cagr_3y"] < 0 and m["peg"] == 99.0
+    assert m["earnings_cagr_3y"] < 0 and m["peg"] == metrics.OFF_SCALE
 
 
 def test_piotroski_counts_only_tests_that_have_data():
@@ -192,11 +259,11 @@ def test_a_value_missing_in_the_latest_year_is_not_borrowed_from_an_older_one():
     assert m["interest_coverage"] is None
 
 
-def test_negative_equity_gives_no_return_on_equity_but_still_shows_as_thin_capital():
+def test_a_profitable_company_with_negative_equity_gets_no_return_on_equity():
     st = healthy_statements()
-    st["balance"].loc["Stockholders Equity"] = [-50, 520, 470, 430]
+    st["balance"].loc["Stockholders Equity"] = [-50, 520, 470, 430]   # bought back, not lost
     m, _ = metrics.fundamental(bundle(st), close=30.0)
-    assert m["roe"] is None and m["price_to_book"] is None and m["equity_to_assets"] == pytest.approx(-0.05)
+    assert m["roe"] is None and m["equity_to_assets"] == pytest.approx(-0.05)
 
 
 def test_a_company_with_more_cash_than_debt_is_not_failed_on_interest_cover():
@@ -207,7 +274,8 @@ def test_a_company_with_more_cash_than_debt_is_not_failed_on_interest_cover():
     assert any("F-STR-G" in g for g in evaluated("fundamental", m)["gates_failed"])
     st["balance"].loc["Cash And Cash Equivalents"] = [400, 300, 250, 200]  # against total debt of 150
     m, _ = metrics.fundamental(bundle(st), close=30.0)
-    assert m["interest_coverage"] == metrics.NO_CONSTRAINT and evaluated("fundamental", m)["gates_failed"] == []
+    assert m["interest_coverage"] == metrics.OFF_SCALE and m["net_debt_to_ebitda"] == 0
+    assert evaluated("fundamental", m)["gates_failed"] == []
     st["balance"].loc["Cash And Cash Equivalents"] = [100, 300, 250, 200]  # less cash than debt: the test applies again
     m, _ = metrics.fundamental(bundle(st), close=30.0)
     assert m["interest_coverage"] == pytest.approx(-1.5)
@@ -216,10 +284,10 @@ def test_a_company_with_more_cash_than_debt_is_not_failed_on_interest_cover():
 def test_kind_is_read_from_how_the_company_reports():
     st = healthy_statements()
     assert metrics.kind_of(st, "EQUITY") == "operating"
-    lender = {"income": st["income"].drop(index="EBIT"), "balance": st["balance"].drop(index="Current Liabilities")}
+    lender = {"income": st["income"], "balance": st["balance"].drop(index="Current Liabilities")}
     assert metrics.kind_of(lender, "EQUITY") == "lender"
-    insurer = {"income": st["income"], "balance": st["balance"].drop(index="Current Liabilities")}
-    assert metrics.kind_of(insurer, "EQUITY") == "insurer"
+    claims = pd.concat([st["income"], frame({"Net Policyholder Benefits And Claims": [700, 600, 500, 450]})])
+    assert metrics.kind_of({"income": claims, "balance": lender["balance"]}, "EQUITY") == "insurer"
     assert metrics.kind_of({}, "ETF") == "fund"
     assert metrics.kind_per_source({"industry": "Credit Services"}) == "lender"
     assert metrics.kind_per_source({"industry": "Insurance - Life"}) == "insurer"
@@ -257,8 +325,8 @@ def test_trend_direction_drives_the_technical_bucket():
 
 def test_lenders_are_not_scored_on_principles_that_do_not_fit_them():
     ids = {r["id"] for r in evaluated("fundamental", GOOD, "lender")["principles"]}
-    assert {"F-QUA-3", "F-VAL-4"} <= ids and not ids & {"F-QUA-2", "F-STR-1", "F-STR-2", "F-EQ-1", "F-EQ-2", "F-VAL-3"}
-    assert not {"F-QUA-3", "F-VAL-4"} & {r["id"] for r in evaluated("fundamental", GOOD)["principles"]}
+    assert {"F-QUA-3", "F-VAL-5"} <= ids and not ids & {"F-QUA-2", "F-STR-1", "F-STR-2", "F-EQ-2", "F-VAL-1", "F-VAL-3"}
+    assert not {"F-QUA-3", "F-VAL-5"} & {r["id"] for r in evaluated("fundamental", GOOD)["principles"]}
 
 
 def test_good_business_in_uptrend_and_in_downtrend():
@@ -330,6 +398,18 @@ def test_week_over_week_compares_only_like_with_like():
     assert d["week_over_week"] == [] and any("data availability changed" in n for n in d["notes"])
 
 
+def test_a_new_data_question_lists_a_quiet_holding_once():
+    row = holding(evaluated("technical", UP), evaluated("fundamental", GOOD))
+    row["data"] = {"status": "verify", "verify": ["one-off items are 80% of ..."], "verify_keys": ["one-off items in the year to 2026-03-31"]}
+    first = decide.decide(row, {}, None, CFG, TODAY, "v1")
+    assert first["action"] == "HOLD / ADD ON DIPS" and first["action_required"]
+    assert first["why_listed"] == ["new data question: one-off items in the year to 2026-03-31"]
+    last = {"decision": {"action": first["action"]}, "principles_version": "v1", "data": row["data"],
+            "technical": row["technical"], "fundamental": row["fundamental"]}
+    again = decide.decide(row, {}, last, CFG, TODAY, "v1")
+    assert not again["action_required"] and again["data_questions"] == []
+
+
 # --------------------------------------------------------------------------- data checks
 
 def test_a_rate_is_never_assumed_and_pence_are_not_pounds():
@@ -351,21 +431,57 @@ def test_reporting_currency_is_read_only_when_the_feed_is_unambiguous():
 
 def test_share_count_far_above_the_balance_sheet_marks_the_valuation_for_checking():
     st = healthy_statements()
-    px = price_frame(0.002)
     for shares, expect in ((100.0, False), (105.0, False), (140.0, True), (30.0, False)):   # 30: a depositary receipt
-        b = bundle(st) | {"shares": shares, "prices": px, "issues": []}
+        b = bundle(st) | {"shares": shares}
         fm, ctx = metrics.fundamental(b, close=30.0)
-        fund, tech = evaluated("fundamental", fm), evaluated("technical", UP)
-        q = data_quality(b, tech, fund, "operating", ctx, CAT, px.index[-1].date())
-        assert any("share count is +40%" in v for v in q["verify"]) is expect
-    insurer = evaluated("fundamental", fm, "insurer")                # no valuation principle in use: nothing to distort
-    assert data_quality(b | {"shares": 140.0}, tech, insurer, "insurer", dict(ctx, share_count_change=0.4), CAT, px.index[-1].date())["verify"] == []
+        assert any("share count is +40%" in v for v in quality(b, fm, ctx)["verify"]) is expect
+    # no valuation principle in use (an insurer): nothing to distort
+    assert quality(b | {"shares": 140.0}, fm, dict(ctx, share_count_change=0.4), "insurer")["verify"] == []
+
+
+def test_a_split_the_source_has_not_yet_restated_is_not_a_new_share_issue():
+    px = PX.assign(**{"Stock Splits": 0.0})
+    px.iloc[-30, px.columns.get_loc("Stock Splits")] = 2.0          # two-for-one, after the fiscal year-end
+    b = bundle(healthy_statements()) | {"shares": 200.0, "prices": px}
+    fm, ctx = metrics.fundamental(b, close=30.0)
+    assert ctx["share_count_change"] == 0 and quality(b, fm, ctx)["verify"] == []
+    b["shares"] = 100.0                                              # already restated: still no alarm
+    assert metrics.fundamental(b, close=30.0)[1]["share_count_change"] == 0
+
+
+def test_a_detected_kind_is_questioned_where_the_figures_look_like_another():
+    st = healthy_statements()
+    st["balance"].loc["Total Assets"] = [24000, 21000, 19000, 17000]   # twenty times revenue: a financier's balance sheet
+    b = bundle(st)
+    fm, ctx = metrics.fundamental(b, close=30.0)
+    doubt = quality(b, fm, ctx)
+    assert "kind of holding" in doubt["verify_keys"]
+    row = holding(evaluated("technical", UP), evaluated("fundamental", fm)) | {"data": doubt}
+    d = decide.decide(row, {}, None, CFG, TODAY, "v1")                  # no view on a company it may be mis-reading
+    assert d["action"] == "MANUAL REVIEW" and "kind of holding is unconfirmed" in d["reasons"][0]
+    assert "kind of holding" not in quality(b, fm, ctx, kind_source="holdings.csv")["verify_keys"]   # the owner has said
+    labelled = bundle(healthy_statements(), {"industry": "Credit Services"})
+    fm, ctx = metrics.fundamental(labelled, close=30.0)
+    assert any("set kind to 'lender'" in v for v in quality(labelled, fm, ctx)["verify"])
+
+
+def test_debt_that_cannot_be_tested_for_interest_cover_is_marked_for_checking():
+    st = healthy_statements()
+    st["income"] = st["income"].drop(index="Interest Expense")
+    st["balance"].loc["Total Debt"] = [650, 170, 180, 190]             # net debt of twice EBITDA
+    b = bundle(st)
+    fm, ctx = metrics.fundamental(b, close=30.0)
+    assert fm["interest_coverage"] is None and "debt with no interest line" in quality(b, fm, ctx)["verify_keys"]
+    st["balance"].loc["Total Debt"] = [150, 170, 180, 190]             # a third of EBITDA: not worth a question
+    fm, ctx = metrics.fundamental(b, close=30.0)
+    assert "debt with no interest line" not in quality(b, fm, ctx)["verify_keys"]
+
 
 def test_cross_check_flags_material_disagreement_only():
-    used = {"roe", "price_to_book"}
-    m = dict(GOOD, roe=0.012, price_to_book=1.63)
-    disagreements, _ = principles.data_checks(m, used, {"returnOnEquity": 0.016, "priceToBook": 2.18}, CAT)
-    assert len(disagreements) == 1 and disagreements[0].startswith("price_to_book")   # 1.2% vs 1.6% is below the floor
+    used = {"roe", "pe_ttm"}
+    m = dict(GOOD, roe=0.012, pe_ttm=16.3)
+    disagreements, _ = principles.data_checks(m, used, {"returnOnEquity": 0.016, "trailingPE": 21.8}, CAT)
+    assert len(disagreements) == 1 and disagreements[0].startswith("pe_ttm")          # 1.2% vs 1.6% is below the floor
     disagreements, _ = principles.data_checks(m, used, {}, CAT)
     assert disagreements == []                                                       # no snapshot, nothing to compare
 

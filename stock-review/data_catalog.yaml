@@ -8,7 +8,7 @@
 
 datasets:
   prices:
-    what: "Daily open, high, low, close and volume for two years. Split-adjusted but not dividend-adjusted, so levels match what a chart shows."
+    what: "Daily open, high, low, close and volume for two years, and the share splits recorded over them. Split-adjusted but not dividend-adjusted, so levels match what a chart shows."
     source: "Yahoo Finance chart data (yfinance Ticker.history)"
     reliability: high
     refreshed: every run
@@ -25,17 +25,17 @@ datasets:
   statements:
     what: "Annual income statement, balance sheet and cash flow for the last four fiscal years, the trailing-twelve-month income statement, the currency they are reported in, and the current share count."
     source: "Yahoo Finance fundamentals time series (yfinance income_stmt, balance_sheet, cashflow, ttm_income_stmt, fast_info; the currency from one direct request to the same feed)"
-    reliability: high for availability; accuracy varies - annual figures have been seen to disagree with the source's own ratios for an Indian lender, which is what the cross-checks are for
+    reliability: high for availability; accuracy varies. Annual figures have disagreed with the source's own ratios for an Indian lender; its operating-profit lines misfire for about one company in seven (one-off items inside EBIT, ordinary items left out of 'Operating Income'); and its quarterly table disagrees with its own annual figures for about half of Indian companies, so it is not used
     refreshed: every run; the content changes once a year, or once a quarter for the trailing figures
     stale_after_days: 550
     if_missing: "Every statement-based principle is 'no data'; fundamental coverage falls below the minimum and the holding goes to MANUAL REVIEW. If only the reporting currency or the share count is missing, the valuation principles alone are 'no data' - neither is ever assumed."
 
   snapshot:
-    what: "Year-on-year revenue and earnings growth for the latest quarter, and the source's own ROE, P/E, P/B and debt/equity for cross-checking. Also a second source for the reporting currency."
+    what: "The source's own ROE and P/E, for cross-checking the statements, and its industry label, for questioning the detected kind of holding. Also a second source for the reporting currency."
     source: "Yahoo Finance quote summary (yfinance Ticker.info)"
     reliability: intermittent - needs a session token that Yahoo rate-limits, so it can fail for a whole run
     refreshed: every run, with retries
-    if_missing: "The two latest-quarter growth principles are 'no data' and no cross-check is possible. Week-over-week score comparison is suppressed for that holding."
+    if_missing: "No cross-check is possible and the detected kind is not compared with the industry label. No principle depends on it, so no score changes."
 
   events:
     what: "Next earnings date and ex-dividend date."
@@ -77,6 +77,9 @@ quality:
   cross_check_floor: {pct: 0.02, x: 0.25}   # ...which must also exceed this absolute gap to count
   full_coverage: 0.8            # below this share of principle weight with data, a holding is marked 'verify'
   share_count_change: 0.10      # today's share count above the last balance sheet's by more than this marks 'verify'
+  one_off_share: 0.25           # one-off items above this share of reported operating profit mark 'verify'
+  debt_without_interest_line: 1.0   # net debt above this multiple of EBITDA, with no interest expense reported, marks 'verify'
+  lender_like_assets_to_revenue: 10 # a holding detected as an ordinary company with assets above this multiple of revenue marks 'verify'
 
 # unit: pct | x (multiple) | price | index | signal (-1, 0, +1) | number | count
 # plausible: a value outside this range is still scored but is noted as an oddity.
@@ -106,25 +109,25 @@ metrics:
   ma_cross:             {dataset: prices, unit: signal, definition: "+1 if the 50-day average moved above the 200-day within the last 5 sessions, -1 if below, else 0."}
 
   # ---- from statements (latest fiscal year = FY0, the one before = FY1)
-  roe:                  {dataset: statements, unit: pct, plausible: [-0.5, 0.6], cross_check: {field: returnOnEquity}, definition: "FY0 net income over average shareholders' equity of FY0 and FY1. Not computed when equity is negative."}
-  roce:                 {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 EBIT over capital employed (total assets minus current liabilities)."}
+  # "Operating profit" below is the middle of three readings of FY0 - the source's 'Operating Income', its EBIT, and
+  # its EBIT less one-off items - because each of the three misfires for some companies.
+  roe:                  {dataset: statements, unit: pct, plausible: [-1.0, 0.6], cross_check: {field: returnOnEquity}, definition: "FY0 net income over average shareholders' equity of FY0 and FY1. With negative equity it is -100% if the year was a loss, or a profit made only of one-off items (losses consumed the equity), and not computed otherwise (buybacks did)."}
+  roce:                 {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 operating profit, one-off items excluded, over capital employed (total assets minus current liabilities)."}
   roa:                  {dataset: statements, unit: pct, plausible: [-0.03, 0.08], definition: "FY0 net income over average total assets of FY0 and FY1."}
   revenue_growth_fy:    {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 revenue over FY1 revenue, minus 1."}
-  earnings_growth_fy:   {dataset: statements, unit: pct, plausible: [-0.9, 2.0], definition: "FY0 net income over FY1 net income, minus 1. Not computed when FY1 was a loss."}
-  debt_to_equity:       {dataset: statements, unit: x, plausible: [0, 4], cross_check: {field: debtToEquity, scale: 0.01}, definition: "FY0 total debt over shareholders' equity. Not computed when equity is negative."}
-  interest_coverage:    {dataset: statements, unit: x, definition: "FY0 EBIT over interest expense. Set to 99 when cash and short-term investments are at least total debt - the debt could be repaid outright, so interest is not what constrains the company. Otherwise not computed when no interest expense is reported."}
-  equity_to_assets:     {dataset: statements, unit: pct, plausible: [0.03, 0.35], definition: "FY0 shareholders' equity over total assets, both at book value. A proxy for the regulatory leverage ratio, and usually higher than it. Negative when equity is negative."}
-  cash_conversion:      {dataset: statements, unit: pct, plausible: [-1, 4], definition: "Operating cash flow over net income, both summed over the last three fiscal years."}
+  earnings_growth_fy:   {dataset: statements, unit: pct, plausible: [-1.0, 2.0], definition: "FY0 earnings per share over FY1's, minus 1, each being net income over the year-end share count. Floored at -100%, which is also the value when both years were losses. Not computed for a swing from loss to profit."}
+  revenue_growth_recent:  {dataset: statements, unit: pct, plausible: [-0.6, 1.5], definition: "Year-on-year revenue growth of the quarters reported since FY0: trailing-twelve-month revenue minus FY0 revenue, over the same number of quarters of FY0 taken as an even share of the year. Approximate for seasonal businesses. Not computed until a quarter has been reported after FY0."}
+  earnings_growth_recent: {dataset: statements, unit: pct, plausible: [-1.0, 3.0], definition: "The same for net income. Floored at -100%, which is also the value when FY0 and the trailing year were both losses. Not computed for a swing from loss to profit."}
+  net_debt_to_ebitda:   {dataset: statements, unit: x, definition: "FY0 total debt less cash and short-term investments, over operating profit before depreciation and amortisation, one-off items excluded. 0 when cash covers the debt; 99 when there is net debt and no such profit."}
+  interest_coverage:    {dataset: statements, unit: x, definition: "FY0 operating profit, one-off items excluded, over interest expense, held within plus or minus 99. Set to 99 when cash and short-term investments are at least total debt - the debt could be repaid outright, so interest is not what constrains the company. Otherwise not computed when no interest expense is reported."}
+  equity_to_assets:     {dataset: statements, unit: pct, definition: "FY0 shareholders' equity over total assets, both at book value. A proxy for the regulatory leverage ratio, and usually higher than it. Negative when equity is negative."}
+  cash_conversion:      {dataset: statements, unit: pct, plausible: [-1, 4], definition: "Operating cash flow over net income, both summed over the last three fiscal years. Not computed when the three years sum to a loss."}
   piotroski_ratio:      {dataset: statements, unit: pct, definition: "Share of Piotroski's nine tests passed, FY0 against FY1. Needs at least seven tests to be computable. Deviations from the paper: year-end rather than opening assets, and share-count growth under 0.5% is not treated as dilution."}
   piotroski_tests:      {dataset: statements, unit: count, definition: "How many of the nine tests had data.", used_by: report}
-  earnings_cagr_3y:     {dataset: statements, unit: pct, definition: "Compound annual growth of net income over the longest span available, up to three years.", used_by: report}
+  share_count_growth_fy: {dataset: statements, unit: pct, plausible: [-0.15, 0.25], definition: "Year-end share count of FY0 over FY1's, minus 1."}
+  earnings_cagr_3y:     {dataset: statements, unit: pct, definition: "Compound annual growth of earnings per share over the longest span available, up to three years. Not computed when FY0 or every earlier year was a loss.", used_by: report}
 
   # ---- from statements and prices together
   pe_ttm:               {dataset: [statements, prices], unit: x, plausible: [-200, 150], cross_check: {field: trailingPE}, definition: "Market value (close times shares) over trailing-twelve-month net income; the latest fiscal year when trailing figures are unavailable. Negative when loss-making."}
-  peg:                  {dataset: [statements, prices], unit: x, definition: "P/E divided by three-year earnings growth in percent. Set to 99 when earnings are flat or shrinking - there is no growth to pay for. Not computed when loss-making."}
+  peg:                  {dataset: [statements, prices], unit: x, definition: "P/E divided by three-year growth of earnings per share, in percent. Set to 99 when loss-making, or when earnings are flat or shrinking - there is no growth to pay for."}
   fcf_yield:            {dataset: [statements, prices], unit: pct, plausible: [-0.3, 0.3], definition: "Average free cash flow of the last three fiscal years over market value."}
-  price_to_book:        {dataset: [statements, prices], unit: x, plausible: [0, 30], cross_check: {field: priceToBook}, definition: "Market value over FY0 shareholders' equity."}
-
-  # ---- from the snapshot
-  revenue_growth_q:     {dataset: snapshot, unit: pct, plausible: [-0.6, 1.5], definition: "Latest quarter's revenue against the same quarter a year earlier, as reported by the source."}
-  earnings_growth_q:    {dataset: snapshot, unit: pct, plausible: [-1, 3], definition: "Latest quarter's earnings against the same quarter a year earlier, as reported by the source."}

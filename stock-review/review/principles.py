@@ -22,7 +22,7 @@ REQUIRED = {  # fields each role must carry, on top of id / name / role
 }
 UNITS = {
     "pct": lambda v: f"{v:.1%}",
-    "x": lambda v: f"{v:.2f}x",
+    "x": lambda v: f"{v:.2f}x" if v < 99 else "99x or more",  # metrics.py caps a multiple that is off any scale at 99
     "price": lambda v: f"{v:,.2f}",
     "index": lambda v: f"{v:.0f}",
     "signal": lambda v: f"{v:+.0f}",

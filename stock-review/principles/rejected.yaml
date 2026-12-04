@@ -7,32 +7,68 @@ rejected:
   - name: Altman Z-score
     domain: fundamental
     failed: scoped
-    reason: "Built for listed manufacturers; needs different variants for services and emerging-market firms, so one formula across a mixed portfolio misclassifies. The solvency gate asks the same question with one robust input."
+    reason: "Built for listed manufacturers; needs different variants for services and emerging-market firms, so one formula across a mixed portfolio misclassifies. Debt against operating profit (F-STR-1) and interest cover (F-STR-2, F-STR-G) ask the solvency question directly."
     revisit_when: "Each holding carries an industry tag that selects the right variant."
 
   - name: Beneish M-score
     domain: fundamental
-    failed: data-backed
-    reason: "Needs eight ratios built from receivables, SG&A and depreciation lines that the statement source carries unevenly for Indian companies. Manipulation risk is routed to F-JDG-4 instead."
-    revisit_when: "A statement source with complete line items is added to the data catalogue."
+    failed: scoped
+    reason: "The inputs are available for about nine companies in ten, but the model's weights and cut-off were fitted to US companies caught manipulating earnings in 1982-1992 (Beneish 1999, Financial Analysts Journal). Whether they hold for Indian companies, or for today's US ones, is untested here. Manipulation risk is examined under F-JDG-4."
+    revisit_when: "Its hit rate can be checked on the holdings' own markets, for example against restatements and regulatory orders of the last decade."
 
   - name: Analyst price-target upside
     domain: fundamental
-    failed: testable
-    reason: "The input is an opinion, not a fact about the company, and coverage is thin for mid and small caps. Scoring it would mix other people's conclusions into the evidence."
+    failed: relevant
+    reason: "Another person's conclusion, not a fact about the company. Scoring it would put opinions among the evidence, and coverage is thin for mid and small caps."
     revisit_when: "Not expected. Estimate changes after results are already examined under F-JDG-2."
 
   - name: Forward price to earnings
     domain: fundamental
     failed: data-backed
-    reason: "Depends on consensus estimates from the intermittent snapshot source. Trailing P/E plus PEG cover the same question from reported numbers."
+    reason: "Depends on consensus estimates, which only the intermittent snapshot carries. No scored principle may depend on that source. Trailing P/E plus PEG cover the question from reported numbers."
     revisit_when: "A reliable estimates feed is available."
+
+  - name: Latest-quarter growth as reported by the source's snapshot
+    domain: fundamental
+    failed: data-backed
+    reason: "How F-GRO-3 and F-GRO-4 were first measured. The snapshot failed for every Indian holding in a live run, so holdings in one report were scored on different sets of principles. Both now use growth since the fiscal year-end, computed from the trailing-twelve-month statement. The source's quarterly table is not used either: it disagrees with the source's own annual figures for about half of Indian companies."
+    revisit_when: "A dependable source of quarterly figures is added to the data catalogue."
 
   - name: EV/EBIT (earnings yield)
     domain: fundamental
     failed: non-redundant
     reason: "Says what P/E says once leverage is scored separately, which F-STR-1 and F-STR-2 already do."
     revisit_when: "The leverage principles are removed or the portfolio becomes dominated by highly geared companies."
+
+  - name: Price to book for lenders (was F-VAL-4)
+    domain: fundamental
+    failed: non-redundant
+    reason: "Price to book is price to earnings multiplied by return on equity, and lenders are scored on both; across the lenders tested the two sides correlated 0.91. Scored on its own it gave top marks to the lenders earning least on their equity. Lenders now have a P/E scale of their own (F-VAL-5)."
+    revisit_when: "Return on equity or P/E is dropped for lenders."
+
+  - name: Debt to equity (was the measure behind F-STR-1)
+    domain: fundamental
+    failed: scoped
+    reason: "Buybacks and write-offs shrink book equity without making the debt any harder to service. It scored Home Depot, PepsiCo and Mastercard as over-leveraged and disappeared where equity was negative. F-STR-1 now sets net debt against EBITDA."
+    revisit_when: "Not expected."
+
+  - name: Negative net worth as a gate
+    domain: fundamental
+    failed: scoped
+    reason: "17 of the 21 operating companies with negative equity in the test set are profitable franchises that bought back their shares (McDonald's, Starbucks, Philip Morris); a gate would cap them at weak. It is a flag instead (F-FLG-6), and equity consumed by losses scores zero on return on equity."
+    revisit_when: "Not expected."
+
+  - name: Cash conversion as a score (was F-EQ-1)
+    domain: fundamental
+    failed: non-redundant
+    reason: "Operating cash flow adds back depreciation, so it exceeds net income at most companies: 82% scored full marks and the principle separated nobody. The cases that matter are raised by the flag F-FLG-4, and cash flow against profit is one of Piotroski's nine tests (F-EQ-2)."
+    revisit_when: "A measure with spread is wanted - operating cash flow over EBITDA separates companies where this ratio does not."
+
+  - name: Dividend-adjusted PEG (growth plus dividend yield over P/E)
+    domain: fundamental
+    failed: non-redundant
+    reason: "Lynch's fuller formula. It moved the PEG score by more than 25 points for six of 361 companies, all high payers that free cash flow yield (F-VAL-3) already credits, and the dividend series carries special and merger payments that would have to be filtered out first."
+    revisit_when: "The portfolio holds several high-yield companies whose PEG reads as expensive for that reason alone."
 
   - name: Operating margin level
     domain: fundamental
@@ -43,7 +79,7 @@ rejected:
   - name: Current ratio level
     domain: fundamental
     failed: scoped
-    reason: "Penalises businesses that run on negative working capital, which is a strength in consumer franchises. Its year-on-year change is one of the Piotroski tests."
+    reason: "Penalises businesses that run on negative working capital, which is a strength in consumer franchises. It is the test Graham himself set for financial strength, which is why F-STR-1 does not cite him. Its year-on-year change is one of the Piotroski tests."
     revisit_when: "Not expected."
 
   - name: Dividend yield and payout ratio
@@ -67,8 +103,8 @@ rejected:
   - name: Scored principles for insurers (price to embedded value, new-business margin, combined ratio)
     domain: fundamental
     failed: data-backed
-    reason: "These are how insurers are actually judged, but none can be computed from the statement source; P/E, P/B and revenue growth are misleading for them, so no scored fundamental principle applies to insurers at all. They are judged under F-JDG-7."
-    revisit_when: "Embedded-value and underwriting disclosures can be fetched by code."
+    reason: "These are how a life insurer is judged, and none can be computed from the statement source, while P/E, P/B and revenue growth mislead for it. General and health insurers could be scored on return on equity and price to book, but the statements do not tell them from life insurers. So no scored fundamental principle applies to insurers; they are judged under F-JDG-7."
+    revisit_when: "Embedded-value and underwriting disclosures can be fetched by code, or general insurers are marked as a kind of their own."
 
   - name: Scored asset quality for lenders (gross and net NPA, credit cost, provision cover)
     domain: fundamental
@@ -84,7 +120,7 @@ rejected:
 
   - name: Separate return-on-assets and capital scales for banks and NBFCs
     domain: fundamental
-    failed: scoped
+    failed: data-backed
     reason: "NBFCs run at roughly half a bank's leverage, so one ROA scale is easy for them and one capital floor is low for them. But the statements do not tell a bank from an NBFC, and the source's industry label is intermittent."
     revisit_when: "Holdings include several NBFCs and the owner is willing to mark them in the kind column, or the industry label becomes dependable."
 

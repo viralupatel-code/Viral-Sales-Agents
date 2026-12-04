@@ -82,6 +82,8 @@ def render(card: dict) -> str:
         if r["data"]["verify"]:
             out.append(f"- **Verify first:** {'; '.join(r['data']['verify'])}")
         fy = f", fiscal year to {r['fy_end']}" if r.get("fy_end") else ""
+        if r.get("trailing_to") and r["trailing_to"] > r["fy_end"]:
+            fy += f" and trailing figures to {r['trailing_to']}"
         out += _domain_lines("Fundamental", f, d["fundamental_bucket"], fy)
         out += _domain_lines("Technical", t, d["technical_bucket"])
         flags = t["flags"] + f["flags"]

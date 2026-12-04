@@ -52,11 +52,13 @@ Principles apply by **kind** of holding, because a debt ratio means nothing for 
 | Kind | Fundamentals | How it is recognised |
 |---|---|---|
 | operating | Scored on quality, growth, strength, earnings quality, valuation | Reports a current / non-current balance sheet |
-| lender | Scored on returns (on equity and on assets), growth and valuation, with a capital floor and a lender-health judgement | No current / non-current split, no operating-profit line |
-| insurer | Not scored - judgement only | No current / non-current split, has an operating-profit line |
+| lender | Scored on returns (on equity and on assets), growth and valuation, with a capital floor and a lender-health judgement | No current / non-current split |
+| insurer | Not scored - judgement only | Reports policyholder benefits and claims |
 | fund | Not scored - judgement only | Marked in `holdings.csv` |
 
-The detected kind is printed for every holding and can be overridden in the `kind` column.
+The detected kind is a guess, printed for every holding. Where the source's industry label or the
+shape of the balance sheet points elsewhere, the holding is MANUAL REVIEW until you confirm its
+kind in the `kind` column of `holdings.csv` - a score from the wrong set of principles is worse than none.
 
 ## Layer 2 - Data: what is used, and what happens when it is missing
 
@@ -69,8 +71,8 @@ catalogue does not define, or if the catalogue and the code disagree.
 |---|---|---|
 | Daily prices, 2 years | All technical principles; price levels; valuation | High |
 | Benchmark prices | Relative strength; market backdrop | High |
-| Annual statements, trailing income, share count | Almost all fundamental principles | High availability; accuracy varies |
-| Snapshot (latest-quarter growth, source's own ratios) | Two growth principles; cross-checking | Intermittent |
+| Annual statements, trailing income, share count | All fundamental principles | High availability; accuracy varies |
+| Snapshot (the source's own ratios and industry label) | Cross-checking only - no principle depends on it | Intermittent |
 | Event calendar | Earnings / ex-dividend inside the window | Intermittent; dates are estimates |
 | `holdings.csv` | Position size, cost, thesis, kind | Yours to keep current |
 | Previous scorecard | Week-over-week comparison | High |
@@ -78,16 +80,24 @@ catalogue does not define, or if the catalogue and the code disagree.
 
 Four rules govern the data:
 
-1. **Missing is never guessed.** A metric without inputs is `no data`; its principle drops out
-   and the score's `coverage` falls. Below half coverage the holding goes to MANUAL REVIEW. That
-   includes the currency a company reports in, which for an ADR is not the one its shares trade
-   in: it is read from the statements feed, and valuation is not scored without it.
+1. **Missing is never guessed - and meaningless is not missing.** A metric without inputs is
+   `no data`; its principle drops out and the score's `coverage` falls. Below half coverage the
+   holding goes to MANUAL REVIEW. That includes the currency a company reports in, which for an
+   ADR is not the one its shares trade in: it is read from the statements feed, and valuation is
+   not scored without it. But a ratio whose inputs are there and which has no sensible value in
+   the bad direction - a P/E on losses, growth of a continuing loss, a return on equity that
+   losses have wiped out - scores zero, so a troubled company does not shed the principles it fails.
 2. **Fundamentals come from the statements, not from pre-computed ratios**, so every number
    has a formula you can read in the catalogue and does not vanish when the snapshot is down.
-3. **The numbers are tested.** Statement-derived ROE, P/E, P/B and debt/equity are cross-checked
-   against the source's own snapshot; a material gap, stale prices, old statements, a share count
-   well above the last balance sheet's (a new issue or merger the statements predate) or thin
-   coverage mark the holding `verify`, and the analyst must settle it from the company's filings.
+   Operating profit is the middle of three readings of the source's lines, which keeps one-off
+   gains and write-downs out of ROCE, interest cover and leverage.
+3. **The numbers are tested.** A holding is marked `verify` when: statement-derived ROE or P/E
+   differs materially from the source's own snapshot; prices are stale or statements old; the
+   share count is well above the last balance sheet's (a new issue or merger the statements
+   predate); one-off items are large against the year's operating profit; debt could not be
+   tested for interest cover; the detected kind looks wrong; or coverage is thin. A question
+   that was not there last week puts the holding on the list once, for the analyst to settle
+   from the company's filings.
 4. **Like is compared with like.** If the principle set changed, or a principle lost its data,
    week-over-week score alerts are suppressed for that run instead of raising a false alarm.
 
@@ -99,7 +109,7 @@ Four rules govern the data:
 | 2. Aggregate | Weighted score per domain, plus coverage; scores become buckets (strong / neutral / weak, bullish / neutral / bearish) | `review/principles.py`, `config.yaml` |
 | 3. Decide | The two buckets select a proposed action from the matrix below | `review/decide.py`, `config.yaml` |
 | 4. Override | Your risk limits beat the matrix: hard stop, position cap | `config.yaml` |
-| 5. Triage | A holding goes on the list if its action calls for a decision (anything but the three hold-and-let-run actions), a limit or gate fired, an event is near, a trend-change flag fired, or a score moved | `review/decide.py`, `config.yaml` |
+| 5. Triage | A holding goes on the list if its action calls for a decision (anything but the three hold-and-let-run actions), a limit or gate fired, an event is near, a trend-change flag fired, a score moved, or a new doubt about its data appeared | `review/decide.py`, `config.yaml` |
 | 6. Judge | For listed holdings only, analysts evaluate the judgement principles and settle data questions | `fundamental-analyst`, `technical-analyst` |
 | 7. Challenge | A reviewer argues the other side of every proposal and checks the portfolio as a whole | `risk-reviewer` |
 
@@ -158,12 +168,17 @@ In Claude Code, `/weekly-stock-review` runs the whole review including the analy
   and coverage is thinner for small caps. The cross-checks catch disagreements, not errors both
   figures share.
 - **Annual statements.** Structural principles use the last fiscal year, so they can be up to
-  a year behind; only the two latest-quarter growth principles and the analysts see newer results.
-- **One scale for all sectors.** Apart from the kind of holding, thresholds are not
-  sector-relative: a utility and a software company face the same P/E and ROCE bars. The
-  normalised-earnings judgement exists to catch where that misleads.
+  a year behind; only the two principles on growth since the year-end, the P/E and the analysts
+  see newer results. That growth is an estimate from trailing-twelve-month figures (the source's
+  quarterly table is unreliable) and is approximate for seasonal businesses.
+- **One-off items** are kept out of operating profit but not out of net income, so ROE, earnings
+  growth and P/E still carry them. The report says when they are large; the judgement is the analyst's.
+- **One scale for all sectors and markets.** Apart from the kind of holding, thresholds are
+  absolute: a utility and a software company face the same P/E, leverage and ROCE bars, and most
+  Indian large caps score poorly on the P/E scale. The normalised-earnings judgement exists to
+  catch where that misleads; the thresholds are yours to move.
 - **Insurers and funds** get a technical view and analyst judgement only.
-- **Kind detection** is a heuristic and is wrong for some state-owned financiers; the report
-  warns when the source's industry label disagrees.
+- **Kind detection** is a heuristic and is wrong for some state-owned financiers and financial
+  conglomerates. Setting `kind` in `holdings.csv` is the dependable fix.
 - **Keep `reports/` committed** - week-over-week comparison reads the previous scorecard.
 - This is decision support, not investment advice, and it never places trades.

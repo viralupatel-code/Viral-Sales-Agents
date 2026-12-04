@@ -35,7 +35,8 @@ policy:
       bearish: ["EXIT", "weak business in a downtrend - nothing is holding this up"]
 
   # Actions that call for no decision next week. A holding with one of these is listed only
-  # if something else fires: a risk limit, a gate, a nearby event, a trend-change flag, a score shift.
+  # if something else fires: a risk limit, a gate, a nearby event, a trend-change flag, a score shift,
+  # or a doubt about its data that was not there last week.
   quiet_actions: ["HOLD", "HOLD / ADD ON DIPS", "HOLD - TRAIL STOP"]
 
 risk:                         # these override the matrix
@@ -43,4 +44,4 @@ risk:                         # these override the matrix
   hard_stop_pct: -0.25        # loss versus average cost that forces EXIT REVIEW
   atr_stop_multiple: 2.0      # trailing stop = close - N x ATR(14)  (Wilder 1978; LeBeau's chandelier exit)
   event_window_days: 10       # flag earnings / ex-dividend dates inside this window
-  score_shift_alert: 10       # flag week-over-week score moves at least this large
+  score_shift_alert: {fundamental: 10, technical: 10}   # flag week-over-week score moves at least this large

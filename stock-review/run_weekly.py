@@ -31,41 +31,62 @@ def previous_card(out_dir: Path, today: date) -> dict:
     return {}
 
 
-def data_quality(bundle: dict, tech: dict, fund: dict, kind: str, ctx: dict, catalog: dict, today: date) -> dict:
+def data_quality(bundle: dict, tech: dict, fund: dict, kind: str, kind_source: str, ctx: dict, catalog: dict, today: date) -> dict:
     """What is known about the reliability of this holding's inputs.
 
-    `verify` lists reasons the scores should not be relied on until someone has looked;
-    `notes` are for information. Nothing here changes a score.
+    `verify` lists reasons the scores should not be relied on until someone has looked. Each has
+    a short name in `verify_keys`, which is how the decision step tells a new question from one
+    that was already there last week. `blocking` names the ones that put the whole fundamental
+    score in question, not one principle. `notes` are for information. Nothing here changes a score.
     """
     used = set(tech["metrics_used"]) | set(fund["metrics_used"])
-    fy_end, q = ctx["fy_end"], catalog["quality"]
-    disagreements, oddities = principles.data_checks({**tech["metrics"], **fund["metrics"]}, used, bundle["snapshot"], catalog)
-    verify = [f"two sources disagree on {d}" for d in disagreements]
+    fy_end, q, fm = ctx["fy_end"], catalog["quality"], fund["metrics"]
+    disagreements, oddities = principles.data_checks({**tech["metrics"], **fm}, used, bundle["snapshot"], catalog)
+    verify = {f"sources disagree on {d.split(':')[0]}": f"two sources disagree on {d}" for d in disagreements}
     issues = bundle["issues"]
-    if kind == "fund":  # a fund has no statements and no quarterly growth; saying so every week is noise
+    if kind == "fund":  # a fund has no statements to cross-check; saying so every week is noise
         issues = [i for i in issues if not i.startswith(("financial statements unavailable", "snapshot unavailable"))]
     notes = list(issues) + oddities
-    expected = metrics.kind_per_source(bundle["snapshot"])
-    if expected and expected != kind:
-        verify.append(f"scored as '{kind}' but the source's industry is '{bundle['snapshot']['industry']}' - "
-                      f"set kind to '{expected}' in holdings.csv if that is right")
+
+    # The detected kind is a guess. Question it where the source's label or the figures point elsewhere;
+    # a kind the owner has set in holdings.csv is not questioned.
+    if kind_source == "detected":
+        expected, ratio = metrics.kind_per_source(bundle["snapshot"]), ctx.get("assets_to_revenue")
+        if expected and expected != kind:
+            verify["kind of holding"] = (f"scored as '{kind}' but the source's industry is '{bundle['snapshot']['industry']}' - "
+                                         f"set kind to '{expected}' in holdings.csv if that is right")
+        elif kind == "operating" and ratio is not None and ratio > q["lender_like_assets_to_revenue"]:
+            verify["kind of holding"] = (f"scored as an ordinary company, but its assets are {ratio:.0f} times its revenue, as a "
+                                         "lender's would be - set kind in holdings.csv (lender if it is one, operating to confirm)")
+
     last_bar = bundle["prices"].index[-1].date()
     if (today - last_bar).days > catalog["datasets"]["prices"]["stale_after_days"]:
-        verify.append(f"prices are stale - last session {last_bar}")
+        verify["stale prices"] = f"prices are stale - last session {last_bar}"
     if len(bundle["prices"]) < metrics.MIN_BARS:
         notes.append(f"only {len(bundle['prices'])} sessions of price history - technical principles not scored")
     if fy_end and (today - date.fromisoformat(fy_end)).days > catalog["datasets"]["statements"]["stale_after_days"]:
-        verify.append(f"latest annual statements are old - fiscal year to {fy_end}")
+        verify["old statements"] = f"latest annual statements are old - fiscal year to {fy_end}"
+
     grown = ctx.get("share_count_change")
     priced = {n for n in used if "prices" in catalog["metrics"][n]["dataset"] and "statements" in catalog["metrics"][n]["dataset"]}
     if grown is not None and grown > q["share_count_change"] and priced:
-        verify.append(f"share count is {grown:+.0%} against the balance sheet of {fy_end} (new issue, merger, bonus or "
-                      f"depositary-receipt ratio) - {', '.join(sorted(priced))} may set today's market value against "
-                      f"earnings and equity from before it")
+        verify["share count changed"] = (
+            f"share count is {grown:+.0%} against the balance sheet of {fy_end} (new issue, merger, bonus or "
+            f"depositary-receipt ratio) - {', '.join(sorted(priced))} may set today's market value against earnings from before it")
+    one_offs = ctx.get("one_off_share")
+    if one_offs is not None and one_offs > q["one_off_share"] and fund["principles"]:
+        verify[f"one-off items in the year to {fy_end}"] = (
+            f"one-off items are {one_offs:.0%} of reported operating profit in the fiscal year to {fy_end} - return on equity, "
+            "earnings growth and P/E are measured on reported profit and include them; ROCE, interest cover and leverage leave them out")
+    leverage = fm.get("net_debt_to_ebitda")
+    if "interest_coverage" in used and fm.get("interest_coverage") is None and leverage is not None and leverage > q["debt_without_interest_line"]:
+        verify["debt with no interest line"] = (f"net debt is {principles.UNITS['x'](leverage)} EBITDA but no interest expense is "
+                                                "reported - interest cover and the solvency gate could not be tested")
     for label, ev in (("fundamental", fund), ("technical", tech)):
         if ev["score"] is not None and ev["coverage"] < q["full_coverage"]:
-            verify.append(f"{label} score rests on only {ev['coverage']:.0%} of its principle weight")
-    return {"status": "verify" if verify else "ok", "verify": verify, "notes": notes}
+            verify[f"thin {label} data"] = f"{label} score rests on only {ev['coverage']:.0%} of its principle weight"
+    return {"status": "verify" if verify else "ok", "verify": list(verify.values()), "verify_keys": list(verify),
+            "blocking": [k for k in verify if k == "kind of holding"], "notes": notes}
 
 
 def main():
@@ -119,6 +140,7 @@ def main():
             tm = metrics.technical(b["prices"], benches[bt], risk["atr_stop_multiple"])
             fm, ctx = metrics.fundamental(b, tm["close"])
             kind = h.kind or metrics.kind_of(b["statements"], b["instrument_type"])
+            kind_source = "holdings.csv" if h.kind else "detected"
             tech = principles.evaluate(reg["technical"], tm, kind, units, verdicts)
             fund = principles.evaluate(reg["fundamental"], fm, kind, units, verdicts)
             tech["metrics"], fund["metrics"] = tm, fm
@@ -127,11 +149,11 @@ def main():
                 name=h.name or b["long_name"] or h.ticker,
                 currency=b["currency"], reporting_currency=b["reporting_currency"], benchmark=bt,
                 as_of=str(b["prices"].index[-1].date()),
-                kind=kind, kind_source="holdings.csv" if h.kind else "detected",
-                industry=b["snapshot"].get("industry"), fy_end=ctx["fy_end"],
+                kind=kind, kind_source=kind_source,
+                industry=b["snapshot"].get("industry"), fy_end=ctx["fy_end"], trailing_to=ctx["trailing_to"],
                 technical=tech, fundamental=fund,
                 judgement_checklist=fund["checklist"] + tech["checklist"],
-                data=data_quality(b, tech, fund, kind, ctx, catalog, today),
+                data=data_quality(b, tech, fund, kind, kind_source, ctx, catalog, today),
                 market_value_base=row["quantity"] * tm["close"] * fx[b["currency"]],
                 pnl_pct=round(tm["close"] / row["avg_cost"] - 1, 4) if row["avg_cost"] else None,
             )

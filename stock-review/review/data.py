@@ -33,7 +33,8 @@ def _history(tk) -> pd.DataFrame:
     df = _retry(lambda: tk.history(period="2y", auto_adjust=False))
     if df is None or df.empty:
         raise ValueError(f"no price history for {tk.ticker}")
-    df = df[["Open", "High", "Low", "Close", "Volume"]].copy()
+    # splits are kept so that a share count the source has not yet restated can be recognised
+    df = df[["Open", "High", "Low", "Close", "Volume"] + [c for c in ("Stock Splits",) if c in df]].copy()
     # Yahoo sometimes serves the latest session without its close; its own last price fills the gap.
     meta = tk.history_metadata or {}
     last, when = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
@@ -164,7 +165,7 @@ def collect(ticker: str) -> dict:
 
     snapshot = _snapshot(ticker)
     if not snapshot:
-        issues.append("snapshot unavailable - latest-quarter growth not scored, no cross-check")
+        issues.append("snapshot unavailable - no second source to cross-check the statements against")
 
     events = _events(tk)
     if events is None:

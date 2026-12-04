@@ -22,7 +22,12 @@ def decide(row: dict, events: dict | None, prev: dict | None, cfg: dict, today: 
     if fund["gates_failed"]:
         fb = "weak"  # a failed gate is evidence, even when the rest of the data is thin
 
-    if fb == "unknown" and not fund["principles"]:
+    data = row.get("data") or {}
+    if data.get("blocking"):
+        action = "MANUAL REVIEW"
+        why = (f"{data['blocking'][0]} is unconfirmed, so the fundamental score may be the wrong test - "
+               "settle it in holdings.csv; until then the model has no view")
+    elif fb == "unknown" and not fund["principles"]:
         action = "MANUAL REVIEW"
         why = (f"no scored fundamental principle applies to {row['kind']}s - "
                "decide on the analysts' judgement, with the technical view for timing")
@@ -61,10 +66,14 @@ def decide(row: dict, events: dict | None, prev: dict | None, cfg: dict, today: 
                 old = prev.get(domain, {})
                 if set(old.get("scored_ids", [])) != set(cur["scored_ids"]):
                     notes.append(f"{domain} data availability changed - score not comparable with last week")
-                elif None not in (cur["score"], old.get("score")) and abs(cur["score"] - old["score"]) >= risk["score_shift_alert"]:
+                elif None not in (cur["score"], old.get("score")) and abs(cur["score"] - old["score"]) >= risk["score_shift_alert"][domain]:
                     changes.append(f"{domain} score {old['score']:.0f} -> {cur['score']:.0f}")
         if prev["decision"].get("action") != action:
             changes.append(f"action changed from {prev['decision'].get('action')}")
+
+    # a doubt about the data that was not there last week is a reason to look, once
+    known = set(((prev or {}).get("data") or {}).get("verify_keys") or [])
+    questions = [key for key in data.get("verify_keys", []) if key not in known]
 
     m = tech["metrics"]
     triggers = []
@@ -82,8 +91,9 @@ def decide(row: dict, events: dict | None, prev: dict | None, cfg: dict, today: 
     return {
         "action": action,
         "action_required": action not in pol["quiet_actions"]
-        or bool(overrides or upcoming or changes or attention or fund["gates_failed"]),
-        "why_listed": overrides + fund["gates_failed"] + lead + upcoming + changes + attention,
+        or bool(overrides or upcoming or changes or attention or fund["gates_failed"] or questions),
+        "why_listed": overrides + fund["gates_failed"] + lead + upcoming + changes + attention
+        + [f"new data question: {q}" for q in questions],
         "fundamental_bucket": fb,
         "technical_bucket": tb,
         "reasons": reasons,
@@ -91,6 +101,7 @@ def decide(row: dict, events: dict | None, prev: dict | None, cfg: dict, today: 
         "upcoming_events": upcoming,
         "week_over_week": changes,
         "attention_flags": attention,
+        "data_questions": questions,
         "notes": notes,
         "next_week_triggers": triggers,
     }

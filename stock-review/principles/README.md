@@ -28,7 +28,7 @@ A candidate becomes a principle only if it passes all six. One that fails is rec
 4. **Non-redundant** - it adds information the accepted set does not already carry. Two
    oscillators that say the same thing are one principle counted twice.
 5. **Scoped** - it says which kinds of holding it applies to and is not evaluated outside that
-   scope (debt ratios are not applied to lenders; price-to-book is not applied to insurers).
+   scope (debt against operating profit is not applied to lenders; no earnings multiple is applied to insurers).
 6. **Attributed** - the idea traces to a named, checkable source: a book, a paper, a
    regulator's framework. Thresholds may be this framework's own calibration, but the idea
    may not be folklore.
@@ -72,9 +72,13 @@ A candidate becomes a principle only if it passes all six. One that fails is rec
 | Kind | What it is | Detected from |
 |---|---|---|
 | `operating` | An ordinary company, including asset managers, exchanges and brokers | A balance sheet split into current and non-current |
-| `lender` | Bank or NBFC | No such split, and no operating-profit line |
-| `insurer` | Life or general insurer | No such split, but an operating-profit line |
+| `lender` | Bank or NBFC | No such split |
+| `insurer` | Life, general or health insurer | A line for policyholder benefits and claims |
 | `fund` | ETF or fund | Only reliably by the `kind` column in `holdings.csv` |
+
+Detection is a guess, and it misses some state-owned financiers and financial conglomerates. The
+data checks question it where the source's industry label or the balance sheet points elsewhere;
+the `kind` column in `holdings.csv` settles it.
 
 A kind with no `score` principles in a domain is not scored there: its holdings are decided on
 the judgement principles alone. That is deliberate. A thin or ill-fitting score is worse than none.
@@ -90,6 +94,12 @@ the judgement principles alone. That is deliberate. A thin or ill-fitting score 
 
 A rule whose metric is missing is "no data": it scores nothing, its weight is dropped, and
 the domain's `coverage` falls. It is never treated as a pass or a fail.
+
+Missing is not the same as meaningless. Where the inputs are present but the ratio has no
+sensible value in the bad direction - a P/E on losses, growth of a continuing loss, a return on
+equity that losses have consumed, debt against no operating profit - the metric takes a
+worst-case value and the principle scores 0. Otherwise a troubled company would shed exactly the
+principles it fails and be scored on the rest.
 
 ## How a domain score is built
 
