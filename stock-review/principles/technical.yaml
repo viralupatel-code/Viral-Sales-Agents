@@ -1,0 +1,220 @@
+# Technical principles.
+#
+# Rulebook (schema, roles, admission tests): README.md in this folder.
+# After any edit run:  python stock-review/compile_principles.py
+#
+# `source` attributes the idea. The bad/good thresholds are this framework's calibration
+# unless the statement quotes the source's own number - tune them to your standards.
+domain: technical
+question: "Is the market agreeing with the holding, and is now the time to act?"
+
+principles:
+  # -------------------------------------------------------------------- trend
+  - id: T-TRD-1
+    name: Price above the 200-day average
+    role: score
+    category: trend
+    weight: 12
+    applies_to: all
+    statement: "The primary trend is up while price holds above its long-term average, and down while it is below."
+    source: "Dow Theory (Rhea, The Dow Theory, 1932) - primary trend; Faber (2007), 'A Quantitative Approach to Tactical Asset Allocation', Journal of Wealth Management."
+    rule: {type: compare, left: close, op: ">", right: sma200}
+    for_action: "Below the 200-day average, adding is fighting the primary trend; wait for it to be reclaimed."
+
+  - id: T-TRD-2
+    name: 200-day average rising
+    role: score
+    category: trend
+    weight: 10
+    applies_to: all
+    statement: "An advance is healthy when the long-term average itself is rising; a flat or falling average under price is a topping or basing phase."
+    source: "Weinstein, Secrets for Profiting in Bull and Bear Markets (1988) - stage analysis on the 30-week average (the 200-day average is used here as the close equivalent)."
+    rule: {type: compare, left: sma200, op: ">", right: sma200_prev}
+    for_action: "A long-term average that has rolled over means rallies are for reducing, not adding."
+
+  - id: T-TRD-3
+    name: 50-day average above the 200-day average
+    role: score
+    category: trend
+    weight: 10
+    applies_to: all
+    statement: "The intermediate trend should be aligned with the primary trend."
+    source: "Brock, Lakonishok & LeBaron (1992), 'Simple Technical Trading Rules and the Stochastic Properties of Stock Returns', Journal of Finance - moving-average crossover rules."
+    rule: {type: compare, left: sma50, op: ">", right: sma200}
+    for_action: "A 50-day average under the 200-day confirms the downtrend is more than a dip."
+
+  - id: T-TRD-4
+    name: Price above the 50-day average
+    role: score
+    category: trend
+    weight: 8
+    applies_to: all
+    statement: "In a working uptrend the stock holds its intermediate average; losing it is the first sign of a change in character."
+    source: "O'Neil, How to Make Money in Stocks (1988) - the 50-day moving average as support."
+    rule: {type: compare, left: close, op: ">", right: sma50}
+    for_action: "Below the 50-day but above the 200-day is a pullback inside an uptrend - watch, do not sell on this alone."
+
+  # ----------------------------------------------------------------- momentum
+  - id: T-MOM-1
+    name: Six-month price momentum
+    role: score
+    category: momentum
+    weight: 10
+    applies_to: all
+    statement: "Stocks that have done well over the past three to twelve months tend to keep doing well over the next few, and losers keep losing."
+    source: "Jegadeesh & Titman (1993), 'Returns to Buying Winners and Selling Losers', Journal of Finance."
+    rule: {type: linear, metric: return_6m, bad: -0.15, good: 0.20}
+    for_action: "Persistent negative momentum is the evidence against 'it will come back'."
+
+  - id: T-MOM-2
+    name: Relative strength index
+    role: score
+    category: momentum
+    weight: 8
+    applies_to: all
+    statement: "Buying pressure should outweigh selling pressure; Wilder's own reference levels are 30 (oversold) and 70 (overbought)."
+    source: "Wilder, New Concepts in Technical Trading Systems (1978)."
+    rule: {type: linear, metric: rsi14, bad: 30, good: 70}
+    for_action: "Read with the overbought and oversold flags: strong momentum supports holding, an extreme reading affects timing."
+
+  - id: T-MOM-3
+    name: MACD above its signal line
+    role: score
+    category: momentum
+    weight: 5
+    applies_to: all
+    statement: "Short-term momentum should be above its own recent average."
+    source: "Appel, The Moving Average Convergence-Divergence Trading Method (1979)."
+    rule: {type: compare, left: macd_hist, op: ">", right: 0}
+    for_action: "A negative reading inside an uptrend marks a pause; inside a downtrend it confirms it."
+
+  - id: T-MOM-4
+    name: MACD histogram rising
+    role: score
+    category: momentum
+    weight: 5
+    applies_to: all
+    statement: "The direction of momentum over the past week shows which side is gaining control."
+    source: "Aspray (1986) - MACD histogram; Elder, Trading for a Living (1993) - slope of the histogram."
+    rule: {type: compare, left: macd_hist, op: ">", right: macd_hist_prev}
+    for_action: "This is the fastest-moving input; it is a timing aid and never a reason to act by itself."
+
+  # -------------------------------------------------------- relative strength
+  - id: T-RS-1
+    name: Three-month strength against the benchmark
+    role: score
+    category: relative_strength
+    weight: 17
+    applies_to: all
+    statement: "A holding should be at least keeping pace with its market; persistent underperformance is capital that could work harder elsewhere."
+    source: "Levy (1967), 'Relative Strength as a Criterion for Investment Selection', Journal of Finance; O'Neil, How to Make Money in Stocks (1988) - relative strength rating."
+    rule: {type: linear, metric: rel_strength_3m, bad: -0.10, good: 0.10}
+    for_action: "Separates a weak stock from a weak market: falling with the index is a market call, falling against it is a stock call."
+
+  # ------------------------------------------------------------------- volume
+  - id: T-VOL-1
+    name: Volume confirms the trend
+    role: score
+    category: volume
+    weight: 10
+    applies_to: all
+    statement: "Volume should expand on up days and contract on down days; the reverse is distribution."
+    source: "Dow Theory - volume must confirm the trend; Granville, Granville's New Key to Stock Market Profits (1963) - on-balance volume."
+    rule: {type: linear, metric: up_down_volume_ratio, bad: 0.7, good: 1.3}
+    for_action: "Heavy volume on down days while price still looks fine is an early warning to tighten the stop."
+
+  # ---------------------------------------------------------------- structure
+  - id: T-STR-1
+    name: Distance from the 52-week high
+    role: score
+    category: structure
+    weight: 5
+    applies_to: all
+    statement: "Stocks trading near their 52-week high tend to outperform those far below it."
+    source: "George & Hwang (2004), 'The 52-Week High and Momentum Investing', Journal of Finance."
+    rule: {type: linear, metric: pct_from_52w_high, bad: -0.30, good: -0.05}
+    for_action: "A deep drawdown from the high needs a fundamental explanation before it is called a bargain."
+
+  # -------------------------------------------------------------------- flags
+  - id: T-FLG-1
+    name: Lost the 200-day average this week
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: crossed_200dma, op: "==", right: -1}
+    message: "closed below the 200-day average this week"
+    attention: true
+
+  - id: T-FLG-2
+    name: Reclaimed the 200-day average this week
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: crossed_200dma, op: "==", right: 1}
+    message: "reclaimed the 200-day average this week"
+    attention: true
+
+  - id: T-FLG-3
+    name: Death cross this week
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: ma_cross, op: "==", right: -1}
+    message: "50-day average crossed below the 200-day this week"
+    attention: true
+
+  - id: T-FLG-4
+    name: Golden cross this week
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: ma_cross, op: "==", right: 1}
+    message: "50-day average crossed above the 200-day this week"
+    attention: true
+
+  - id: T-FLG-5
+    name: Closed below 20-day support
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: close, op: "<", right: support_20d}
+    message: "closed below the 20-day low ({support_20d:,.2f})"
+    attention: true
+
+  - id: T-FLG-6
+    name: Closed above 20-day resistance
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: close, op: ">", right: resistance_20d}
+    message: "closed above the 20-day high ({resistance_20d:,.2f})"
+    attention: false
+
+  - id: T-FLG-7
+    name: Overbought
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: rsi14, op: ">=", right: 75}
+    message: "overbought (RSI {rsi14:.0f}) - poor moment to add"
+    attention: false
+
+  - id: T-FLG-8
+    name: Oversold
+    role: flag
+    applies_to: all
+    rule: {type: compare, left: rsi14, op: "<=", right: 30}
+    message: "oversold (RSI {rsi14:.0f}) - poor moment to sell"
+    attention: false
+
+  # ---------------------------------------------------------------- judgement
+  - id: T-JDG-1
+    name: Momentum divergence
+    role: judgement
+    applies_to: all
+    statement: "A new price high that momentum does not confirm is a warning; a new low that momentum does not confirm is the first sign of a floor."
+    source: "Wilder, New Concepts in Technical Trading Systems (1978) - divergence; Murphy, Technical Analysis of the Financial Markets (1999)."
+    evidence: "The last two swing highs or lows in price against RSI and the MACD histogram at the same points, from the daily series."
+    if_violated: "Tighten the stop to the nearer of support and the ATR stop; do not add until the divergence resolves."
+
+  - id: T-JDG-2
+    name: Market regime
+    role: judgement
+    applies_to: all
+    statement: "A stock's signals are read against the primary trend of its own market; most stocks follow the tape."
+    source: "Dow Theory (Rhea, 1932); O'Neil, How to Make Money in Stocks (1988) - the 'M' of CAN SLIM, market direction."
+    evidence: "The `market` block of the scorecard: the holding's benchmark against its own 200-day average and its three-month return."
+    if_violated: "With the benchmark in a downtrend, do not upgrade any holding on technical grounds this week."

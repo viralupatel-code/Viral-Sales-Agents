@@ -1,4 +1,4 @@
-ticker,name,quantity,avg_cost,thesis
-RELIANCE.NS,Reliance Industries,60,1250,EXAMPLE ROW - replace with your own holdings
-HDFCBANK.NS,HDFC Bank,150,780,EXAMPLE ROW - one line on why you own it
-AAPL,Apple,3,300,EXAMPLE ROW - Yahoo Finance tickers (.NS = NSE / .BO = BSE / plain = US)
+ticker,name,quantity,avg_cost,kind,thesis
+RELIANCE.NS,Reliance Industries,60,1250,,EXAMPLE ROW - replace with your own holdings
+HDFCBANK.NS,HDFC Bank,150,780,,EXAMPLE ROW - one line on why you own it
+AAPL,Apple,3,300,,EXAMPLE ROW - Yahoo Finance tickers (.NS = NSE / .BO = BSE / plain = US)

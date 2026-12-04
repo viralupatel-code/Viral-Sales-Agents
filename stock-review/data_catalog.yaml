@@ -1,0 +1,127 @@
+# Data catalogue - what data the framework uses, where it comes from, and what happens
+# when it is missing.
+#
+# The list of metrics is not chosen freely: it is exactly what the principles in
+# principles/*.yaml need, plus a few that the decision step and the report use
+# (`used_by`). `python stock-review/compile_principles.py` fails if a principle
+# references a metric that is not here, or if this list and the code disagree.
+
+datasets:
+  prices:
+    what: "Daily open, high, low, close and volume for two years. Split-adjusted but not dividend-adjusted, so levels match what a chart shows."
+    source: "Yahoo Finance chart data (yfinance Ticker.history)"
+    reliability: high
+    refreshed: every run
+    stale_after_days: 6
+    if_missing: "The holding is reported as DATA ERROR and left out of portfolio weights."
+
+  benchmark_prices:
+    what: "The same series for the holding's benchmark index (config.yaml: benchmarks)."
+    source: "Yahoo Finance chart data"
+    reliability: high
+    refreshed: every run
+    if_missing: "Relative strength is 'no data'; technical coverage falls and the market backdrop line is omitted."
+
+  statements:
+    what: "Annual income statement, balance sheet and cash flow for the last four fiscal years, the trailing-twelve-month income statement, and the current share count."
+    source: "Yahoo Finance fundamentals time series (yfinance income_stmt, balance_sheet, cashflow, ttm_income_stmt, fast_info)"
+    reliability: high for availability; accuracy varies and has been seen to be wrong for Indian lenders, which is what the cross-checks are for
+    refreshed: every run; the content changes once a year, or once a quarter for the trailing figures
+    stale_after_days: 550
+    if_missing: "Every statement-based principle is 'no data'; fundamental coverage falls below the minimum and the holding goes to MANUAL REVIEW."
+
+  snapshot:
+    what: "Year-on-year revenue and earnings growth for the latest quarter, the reporting currency, and the source's own ROE, P/E, P/B and debt/equity for cross-checking."
+    source: "Yahoo Finance quote summary (yfinance Ticker.info)"
+    reliability: intermittent - needs a session token that Yahoo rate-limits, so it can fail for a whole run
+    refreshed: every run, with retries
+    if_missing: "The two latest-quarter growth principles are 'no data' and no cross-check is possible. Week-over-week score comparison is suppressed for that holding."
+
+  events:
+    what: "Next earnings date and ex-dividend date."
+    source: "Yahoo Finance quote summary (yfinance Ticker.calendar)"
+    reliability: intermittent, and dates are estimates until the company confirms them
+    refreshed: every run
+    if_missing: "The report lists the holding under 'check event dates by hand'. It never assumes there is no event."
+
+  fx:
+    what: "Spot rates to convert market values into the base currency."
+    source: "Yahoo Finance chart data (pairs such as USDINR=X)"
+    reliability: high
+    refreshed: every run
+    if_missing: "The holding is reported as DATA ERROR."
+
+  position:
+    what: "Ticker, quantity, average cost, the one-line thesis and (optionally) the kind of each holding."
+    source: "holdings.csv, maintained by the owner"
+    reliability: as good as its last update
+    refreshed: by the owner after every trade
+    if_missing: "The run stops."
+
+  history:
+    what: "The previous run's scorecard, for week-over-week comparison."
+    source: "reports/<date>/scorecard.json, committed to the repository"
+    reliability: high
+    refreshed: written by every run
+    if_missing: "No week-over-week comparison on the first run."
+
+  research:
+    what: "Quarterly results, management commentary, exchange filings and news - the evidence for judgement principles."
+    source: "Web research by the analyst agents"
+    reliability: varies; every claim must carry its source and date, and 'not found' is a valid answer
+    refreshed: at each weekly review, for flagged holdings only
+    if_missing: "The judgement principle is reported as 'not found' and cannot move the action."
+
+quality:
+  cross_check_tolerance: 0.25   # relative gap between a statement-derived metric and the snapshot's own figure...
+  cross_check_floor: {pct: 0.02, x: 0.25}   # ...which must also exceed this absolute gap to count
+  full_coverage: 0.8            # below this share of principle weight with data, a holding is marked 'verify'
+
+# unit: pct | x (multiple) | price | index | signal (-1, 0, +1) | number | count
+# plausible: a value outside this range is still scored but is noted as an oddity.
+# cross_check: the same figure in the snapshot; a gap beyond the tolerance marks the holding 'verify'.
+metrics:
+  # ---- from prices
+  close:                {dataset: prices, unit: price, definition: "Last daily close."}
+  sma50:                {dataset: prices, unit: price, definition: "Average of the last 50 closes."}
+  sma200:               {dataset: prices, unit: price, definition: "Average of the last 200 closes."}
+  sma200_prev:          {dataset: prices, unit: price, definition: "The 200-day average as it stood 20 sessions ago."}
+  rsi14:                {dataset: prices, unit: index, definition: "Wilder's 14-day relative strength index."}
+  macd_hist:            {dataset: prices, unit: number, definition: "MACD (12, 26) minus its 9-day signal line."}
+  macd_hist_prev:       {dataset: prices, unit: number, definition: "The MACD histogram 5 sessions ago."}
+  return_1w:            {dataset: prices, unit: pct, definition: "Price change over 5 sessions.", used_by: report}
+  return_3m:            {dataset: prices, unit: pct, definition: "Price change over 63 sessions.", used_by: report}
+  return_6m:            {dataset: prices, unit: pct, definition: "Price change over 126 sessions."}
+  rel_strength_3m:      {dataset: [prices, benchmark_prices], unit: pct, definition: "Three-month price change minus the benchmark's."}
+  up_down_volume_ratio: {dataset: prices, unit: x, definition: "Volume traded on up days divided by volume on down days, last 20 sessions."}
+  high_52w:             {dataset: prices, unit: price, definition: "Highest close of the last 252 sessions.", used_by: report}
+  low_52w:              {dataset: prices, unit: price, definition: "Lowest close of the last 252 sessions.", used_by: report}
+  pct_from_52w_high:    {dataset: prices, unit: pct, definition: "Close relative to the 52-week high (0 at the high, negative below it)."}
+  atr14:                {dataset: prices, unit: price, definition: "Wilder's 14-day average true range.", used_by: decision}
+  support_20d:          {dataset: prices, unit: price, definition: "Lowest low of the 20 sessions before the latest one."}
+  resistance_20d:       {dataset: prices, unit: price, definition: "Highest high of the 20 sessions before the latest one."}
+  atr_stop:             {dataset: prices, unit: price, definition: "Close minus risk.atr_stop_multiple times ATR.", used_by: decision}
+  crossed_200dma:       {dataset: prices, unit: signal, definition: "+1 if price moved above the 200-day average within the last 5 sessions, -1 if below, else 0."}
+  ma_cross:             {dataset: prices, unit: signal, definition: "+1 if the 50-day average moved above the 200-day within the last 5 sessions, -1 if below, else 0."}
+
+  # ---- from statements (latest fiscal year = FY0, the one before = FY1)
+  roe:                  {dataset: statements, unit: pct, plausible: [-0.5, 0.6], cross_check: {field: returnOnEquity}, definition: "FY0 net income over average shareholders' equity of FY0 and FY1. Not computed when equity is negative."}
+  roce:                 {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 EBIT over capital employed (total assets minus current liabilities)."}
+  revenue_growth_fy:    {dataset: statements, unit: pct, plausible: [-0.5, 1.0], definition: "FY0 revenue over FY1 revenue, minus 1."}
+  earnings_growth_fy:   {dataset: statements, unit: pct, plausible: [-0.9, 2.0], definition: "FY0 net income over FY1 net income, minus 1. Not computed when FY1 was a loss."}
+  debt_to_equity:       {dataset: statements, unit: x, plausible: [0, 4], cross_check: {field: debtToEquity, scale: 0.01}, definition: "FY0 total debt over shareholders' equity. Not computed when equity is negative."}
+  interest_coverage:    {dataset: statements, unit: x, definition: "FY0 EBIT over interest expense. Not computed when no interest expense is reported."}
+  cash_conversion:      {dataset: statements, unit: pct, plausible: [-1, 4], definition: "Operating cash flow over net income, both summed over the last three fiscal years."}
+  piotroski_ratio:      {dataset: statements, unit: pct, definition: "Share of Piotroski's nine tests passed, FY0 against FY1. Needs at least seven tests to be computable. Deviations from the paper: year-end rather than opening assets, and share-count growth under 0.5% is not treated as dilution."}
+  piotroski_tests:      {dataset: statements, unit: count, definition: "How many of the nine tests had data.", used_by: report}
+  earnings_cagr_3y:     {dataset: statements, unit: pct, definition: "Compound annual growth of net income over the longest span available, up to three years.", used_by: report}
+
+  # ---- from statements and prices together
+  pe_ttm:               {dataset: [statements, prices], unit: x, plausible: [-200, 150], cross_check: {field: trailingPE}, definition: "Market value (close times shares) over trailing-twelve-month net income; the latest fiscal year when trailing figures are unavailable. Negative when loss-making."}
+  peg:                  {dataset: [statements, prices], unit: x, definition: "P/E divided by three-year earnings growth in percent. Set to 99 when earnings are flat or shrinking - there is no growth to pay for. Not computed when loss-making."}
+  fcf_yield:            {dataset: [statements, prices], unit: pct, plausible: [-0.3, 0.3], definition: "Average free cash flow of the last three fiscal years over market value."}
+  price_to_book:        {dataset: [statements, prices], unit: x, plausible: [0, 30], cross_check: {field: priceToBook}, definition: "Market value over FY0 shareholders' equity."}
+
+  # ---- from the snapshot
+  revenue_growth_q:     {dataset: snapshot, unit: pct, plausible: [-0.6, 1.5], definition: "Latest quarter's revenue against the same quarter a year earlier, as reported by the source."}
+  earnings_growth_q:    {dataset: snapshot, unit: pct, plausible: [-1, 3], definition: "Latest quarter's earnings against the same quarter a year earlier, as reported by the source."}

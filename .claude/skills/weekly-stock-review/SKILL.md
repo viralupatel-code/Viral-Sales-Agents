@@ -1,43 +1,74 @@
 ---
 name: weekly-stock-review
-description: Run the weekly portfolio review - score every holding in stock-review/holdings.csv on fundamentals and technicals, research the flagged ones, and produce next week's action sheet. Use when asked for the weekly stock review, "do my stocks need any action next week", or to evaluate the portfolio.
+description: Run the weekly portfolio review - evaluate every holding in stock-review/holdings.csv against the fundamental and technical principles, research the flagged ones, and produce next week's action sheet. Use when asked for the weekly stock review, "do my stocks need any action next week", or to evaluate the portfolio.
 ---
 # Weekly stock review
 
-Orchestrates five stages. Stages 1-3 are deterministic code; stages 4-5 are agents. Full design: `stock-review/README.md`.
+Four layers: principles -> data -> processing -> result. Design: `stock-review/README.md`.
+The principles themselves are in `stock-review/principles/` and are changed only through the
+`compile-principles` skill, never during a review.
 
-## 1-3. Collect, score, decide (code)
+## 1. Quantitative pass (code)
+
 ```bash
 pip install -q -r stock-review/requirements.txt
+```
+```bash
 python stock-review/run_weekly.py
 ```
-Read `stock-review/reports/<today>/scorecard.json`. If a holding has `error`, report it as a data gap - do not guess its numbers.
+Read `stock-review/reports/<today>/scorecard.json`. Read `warnings` first: they say which inputs
+were missing for the whole run. A holding with `error` is a data gap - report it, never guess its numbers.
 
-## 4. Qualitative pass (agents, in parallel)
-For every holding where `decision.action_required` is true, launch **in one message**:
-- `fundamental-analyst` with the ticker, name, thesis and that holding's scorecard row
-- `technical-analyst` with the same row
+## 2. Triage
 
-Holdings with `action_required: false` skip this stage - that is the point of the triage. If more than
-~8 holdings are flagged, do the non-HOLD actions and risk overrides first and say which ones were deferred.
+Take forward:
+- every holding with `decision.action_required: true`;
+- every holding with `data.status: verify`, for a data check only (step 3);
+- nothing else. Skipping quiet holdings is the point of the triage.
 
-## 5. Challenge and decide
-Draft a final action per flagged holding by applying the analysts' adjustments to the scorecard action
-along this ladder (one notch per adjustment, max two notches total):
+If more than about eight are flagged, do risk overrides and non-HOLD actions first and say which were deferred.
+
+## 3. Judgement pass (agents, in parallel, one message)
+
+For each holding taken forward:
+- `fundamental-analyst` gets: ticker, name, kind, thesis, the holding's `fundamental` and `data`
+  blocks, and the `F-` entries of its `judgement_checklist`.
+- `technical-analyst` gets: the holding's `technical` block, the `market` entry for its benchmark,
+  and the `T-` entries of its `judgement_checklist`.
+
+A holding taken forward only for `data.status: verify` gets the `fundamental-analyst` alone, asked
+to settle the data question.
+
+## 4. Draft the final action
+
+Start from `decision.action`. For each judgement principle returned as **violated**, apply that
+principle's `if_violated` text. Move along this ladder, at most one notch per principle and two in total:
 
 `EXIT < TRIM < HOLD - WATCH < HOLD < HOLD / ADD ON DIPS`
 
-Risk overrides (`EXIT REVIEW`, `TRIM TO CAP`) are not adjustable by analysts - only the owner can waive them.
-A thesis marked **broken** caps the action at TRIM regardless of scores.
+Rules that do not bend:
+- Risk overrides (`EXIT REVIEW`, `TRIM TO CAP`) are not adjustable by analysts. Only the owner waives them.
+- A verdict of "not found" moves nothing.
+- An adjustment must name the principle id behind it. No id, no adjustment.
+- `MANUAL REVIEW` means the model has no view: start from HOLD, apply the verdicts, and mark the
+  holding **OWNER DECISION**.
 
-Send the draft, the scorecard and all analyst notes to `risk-reviewer`. Apply its verdicts; where it says
-"reverse", do not pick a side - present both cases and mark the holding **OWNER DECISION**.
+## 5. Challenge
 
-## Output
-Append a `## Final action sheet` section to `stock-review/reports/<today>/report.md`:
+Send the scorecard, every analyst note and the draft actions to `risk-reviewer`. Apply its verdicts.
+Where it says "reverse", do not pick a side: present both cases and mark the holding **OWNER DECISION**.
 
-| Ticker | Final action | Do what, at what level | Why (one line) | Changed from model? | Confidence |
+## 6. Result
 
-followed by: next week's event calendar, the risk reviewer's portfolio paragraph, and anything not
-verified. Then give the owner a summary that leads with the holdings that need action and says plainly
-when nothing does. Never place trades; this is decision support.
+Append to `stock-review/reports/<today>/report.md`:
+
+```
+## Final action sheet
+| Ticker | Final action | Do what, at what level | Principles that decided it | Changed from model? | Confidence |
+```
+then next week's event calendar, the risk reviewer's portfolio paragraph, and a list of anything
+that could not be verified.
+
+Tell the owner the result, leading with the holdings that need action and saying plainly when none
+do. If the same adjustment was made for the same reason on several holdings, say so and recommend
+running `compile-principles` - the model is missing something. Never place trades.

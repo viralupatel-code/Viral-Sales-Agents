@@ -1,0 +1,283 @@
+# Fundamental principles.
+#
+# Rulebook (schema, roles, admission tests): README.md in this folder.
+# After any edit run:  python stock-review/compile_principles.py
+#
+# `source` attributes the idea. The bad/good thresholds are this framework's calibration
+# unless the statement quotes the source's own number - tune them to your standards.
+domain: fundamental
+question: "Is this still a business worth owning, at this price?"
+
+principles:
+  # ------------------------------------------------------------------ quality
+  - id: F-QUA-1
+    name: Return on equity
+    role: score
+    category: quality
+    weight: 10
+    applies_to: [operating, lender]
+    statement: "A business worth holding earns a return on shareholders' capital comfortably above what that capital costs."
+    source: "Buffett, Berkshire Hathaway shareholder letter for 1977 (return on equity capital as the test of managerial economic performance); DuPont analysis."
+    rule: {type: linear, metric: roe, bad: 0.08, good: 0.20}
+    for_action: "Low or falling ROE removes the main reason to sit through a weak chart."
+
+  - id: F-QUA-2
+    name: Return on capital employed
+    role: score
+    category: quality
+    weight: 12
+    applies_to: operating
+    statement: "A good business earns high returns on all the capital it uses, however that capital is financed - so the return is not manufactured by debt."
+    source: "Greenblatt, The Little Book That Beats the Market (2005) - return on capital; measured here as the standard ROCE, EBIT over capital employed."
+    rule: {type: linear, metric: roce, bad: 0.08, good: 0.20}
+    for_action: "High ROE with low ROCE means leverage is doing the work; treat the quality score as overstated."
+
+  # ------------------------------------------------------------------- growth
+  - id: F-GRO-1
+    name: Revenue growth, last fiscal year
+    role: score
+    category: growth
+    weight: 7
+    applies_to: [operating, lender]
+    statement: "The business should still be selling more than it did a year ago; earnings cannot outgrow sales for long."
+    source: "Fisher, Common Stocks and Uncommon Profits (1958), point 1 - products with market potential for a sizable increase in sales for several years."
+    rule: {type: linear, metric: revenue_growth_fy, bad: -0.05, good: 0.15}
+    for_action: "A stalled top line turns a growth holding into a valuation bet."
+
+  - id: F-GRO-2
+    name: Earnings growth, last fiscal year
+    role: score
+    category: growth
+    weight: 7
+    applies_to: [operating, lender]
+    statement: "Profit should be growing; a holding whose earnings are shrinking needs a specific reason to be kept."
+    source: "Graham, The Intelligent Investor (4th rev. ed. 1973), ch. 14 - earnings growth as a selection criterion."
+    rule: {type: linear, metric: earnings_growth_fy, bad: -0.10, good: 0.20}
+    for_action: "Shrinking annual earnings with no stated recovery path is a reason to trim."
+
+  - id: F-GRO-3
+    name: Revenue growth, latest quarter
+    role: score
+    category: growth
+    weight: 4
+    applies_to: [operating, lender]
+    statement: "The most recent quarter should confirm the annual picture, because it is the newest evidence there is."
+    source: "O'Neil, How to Make Money in Stocks (1988) - the 'C' of CAN SLIM: current quarterly sales and earnings versus the same quarter a year earlier."
+    rule: {type: linear, metric: revenue_growth_q, bad: -0.05, good: 0.15}
+    for_action: "A quarter that contradicts the annual trend is the earliest numeric warning available."
+
+  - id: F-GRO-4
+    name: Earnings growth, latest quarter
+    role: score
+    category: growth
+    weight: 4
+    applies_to: [operating, lender]
+    statement: "Quarterly earnings should be clearly ahead of the same quarter last year."
+    source: "O'Neil, How to Make Money in Stocks (1988) - current quarterly earnings up at least 18-25% year on year."
+    rule: {type: linear, metric: earnings_growth_q, bad: -0.10, good: 0.25}
+    for_action: "One weak quarter is a question for the analyst; it is not on its own a reason to sell."
+
+  # ------------------------------------------------------- financial strength
+  - id: F-STR-1
+    name: Debt to equity
+    role: score
+    category: strength
+    weight: 8
+    applies_to: operating
+    statement: "A company should be financed mainly by its owners, so that a bad year is survivable."
+    source: "Graham, The Intelligent Investor (4th rev. ed. 1973), ch. 14 - 'a sufficiently strong financial condition'."
+    rule: {type: linear, metric: debt_to_equity, bad: 1.5, good: 0.3}
+    for_action: "High leverage turns an earnings dip into a balance-sheet problem; it argues for a smaller position."
+
+  - id: F-STR-2
+    name: Interest coverage
+    role: score
+    category: strength
+    weight: 8
+    applies_to: operating
+    statement: "Operating profit should cover the interest bill several times over."
+    source: "Graham & Dodd, Security Analysis (1934) - earnings coverage of fixed charges."
+    rule: {type: linear, metric: interest_coverage, bad: 1.5, good: 8.0}
+    for_action: "Thin coverage means lenders, not shareholders, decide what happens in a downturn."
+
+  - id: F-STR-G
+    name: Solvency gate
+    role: gate
+    applies_to: operating
+    statement: "A company that can barely pay its interest out of operating profit is not a strong business, whatever its growth or valuation."
+    source: "Graham & Dodd, Security Analysis (1934) - minimum earnings coverage as a condition of safety."
+    rule: {type: compare, left: interest_coverage, op: ">=", right: 1.5}
+    for_action: "Failing caps the fundamental bucket at weak, so the action can be no better than trim."
+
+  # --------------------------------------------------------- earnings quality
+  - id: F-EQ-1
+    name: Cash conversion
+    role: score
+    category: earnings_quality
+    weight: 8
+    applies_to: operating
+    statement: "Reported profit should arrive as cash. Earnings made of accruals are less likely to persist."
+    source: "Sloan (1996), 'Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?', The Accounting Review."
+    rule: {type: linear, metric: cash_conversion, bad: 0.5, good: 1.0}
+    for_action: "Profit that is not turning into cash is the classic early sign of trouble; ask the analyst why before adding."
+
+  - id: F-EQ-2
+    name: Piotroski F-score
+    role: score
+    category: earnings_quality
+    weight: 10
+    applies_to: operating
+    statement: "Across nine accounting tests of profitability, leverage, liquidity and efficiency, the business should be improving rather than deteriorating."
+    source: "Piotroski (2000), 'Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers', Journal of Accounting Research."
+    rule: {type: linear, metric: piotroski_ratio, bad: 0.33, good: 0.78}
+    for_action: "A low score says fundamentals are getting worse year on year - the direction matters more than the level for a holder."
+
+  # ---------------------------------------------------------------- valuation
+  - id: F-VAL-1
+    name: Price to earnings
+    role: score
+    category: valuation
+    weight: 8
+    applies_to: [operating, lender]
+    statement: "The price paid for a rupee of earnings should leave a margin of safety. Graham's own ceiling was 15 times."
+    source: "Graham, The Intelligent Investor (4th rev. ed. 1973), ch. 14 - moderate price/earnings ratio; Basu (1977), Journal of Finance."
+    rule: {type: linear, metric: pe_ttm, bad: 45, good: 15, nonpositive: worst}
+    for_action: "A very high multiple does not say sell, but it removes the cushion if growth disappoints - trim on technical weakness rather than wait."
+
+  - id: F-VAL-2
+    name: Price to earnings relative to growth (PEG)
+    role: score
+    category: valuation
+    weight: 6
+    applies_to: [operating, lender]
+    statement: "A fairly priced company has a P/E about equal to its earnings growth rate; half is very attractive, twice is very unattractive."
+    source: "Lynch, One Up on Wall Street (1989)."
+    rule: {type: linear, metric: peg, bad: 2.0, good: 0.5}
+    for_action: "Separates expensive-because-growing from simply expensive."
+
+  - id: F-VAL-3
+    name: Free cash flow yield
+    role: score
+    category: valuation
+    weight: 8
+    applies_to: operating
+    statement: "What an owner can actually take out each year, relative to the price, should compete with what the money could earn elsewhere."
+    source: "Buffett, Berkshire Hathaway shareholder letter for 1986 - 'owner earnings'."
+    rule: {type: linear, metric: fcf_yield, bad: 0.0, good: 0.05}
+    for_action: "A negative yield means the business consumes cash; the holding then depends on continued access to funding."
+
+  - id: F-VAL-4
+    name: Price to book
+    role: score
+    category: valuation
+    weight: 8
+    applies_to: lender
+    statement: "A lender is valued on its book of assets; the premium paid over book must be justified by the return earned on it."
+    source: "Graham, The Intelligent Investor (4th rev. ed. 1973), ch. 14 - price to assets; Damodaran, Investment Valuation - valuing financial service firms."
+    rule: {type: linear, metric: price_to_book, bad: 4.0, good: 1.0}
+    for_action: "A high multiple of book with ordinary ROE is the combination to trim."
+
+  # -------------------------------------------------------------------- flags
+  - id: F-FLG-1
+    name: Latest quarter earnings fell
+    role: flag
+    applies_to: [operating, lender]
+    rule: {type: compare, left: earnings_growth_q, op: "<", right: 0}
+    message: "earnings fell {earnings_growth_q:.0%} year on year in the latest quarter"
+    attention: false
+
+  - id: F-FLG-2
+    name: Annual revenue fell
+    role: flag
+    applies_to: [operating, lender]
+    rule: {type: compare, left: revenue_growth_fy, op: "<", right: 0}
+    message: "revenue fell {revenue_growth_fy:.0%} in the last fiscal year"
+    attention: false
+
+  - id: F-FLG-3
+    name: High leverage
+    role: flag
+    applies_to: operating
+    rule: {type: compare, left: debt_to_equity, op: ">", right: 1.5}
+    message: "high leverage (debt {debt_to_equity:.1f}x equity)"
+    attention: false
+
+  - id: F-FLG-4
+    name: Profit not converting to cash
+    role: flag
+    applies_to: operating
+    rule: {type: compare, left: cash_conversion, op: "<", right: 0.5}
+    message: "only {cash_conversion:.0%} of profit arrived as operating cash over three years"
+    attention: false
+
+  - id: F-FLG-5
+    name: Loss-making
+    role: flag
+    applies_to: [operating, lender]
+    rule: {type: compare, left: pe_ttm, op: "<=", right: 0}
+    message: "loss-making over the trailing twelve months"
+    attention: false
+
+  # ---------------------------------------------------------------- judgement
+  - id: F-JDG-1
+    name: Thesis integrity
+    role: judgement
+    applies_to: all
+    statement: "Hold a stock only while the reason you bought it is still true."
+    source: "Fisher, Common Stocks and Uncommon Profits (1958), 'When to Sell'; Lynch, One Up on Wall Street (1989)."
+    evidence: "The thesis line in holdings.csv, tested against the latest quarterly results and any material news since the last review."
+    if_violated: "Cap the final action at TRIM regardless of scores."
+
+  - id: F-JDG-2
+    name: Latest results and guidance
+    role: judgement
+    applies_to: [operating, lender, insurer]
+    statement: "Prices keep drifting in the direction of an earnings surprise for weeks; a clear miss or a guidance cut is a reason to act early."
+    source: "Ball & Brown (1968), Journal of Accounting Research; Bernard & Thomas (1989), 'Post-Earnings-Announcement Drift', Journal of Accounting Research."
+    evidence: "Most recent quarterly result against consensus and prior guidance; management commentary; estimate changes since the result."
+    if_violated: "Downgrade the action one notch."
+
+  - id: F-JDG-3
+    name: Competitive position
+    role: judgement
+    applies_to: [operating, lender, insurer]
+    statement: "High returns last only while something stops competitors from taking them."
+    source: "Buffett, Berkshire Hathaway shareholder letter for 2007 (enduring moat); Porter, Competitive Strategy (1980)."
+    evidence: "News from the last quarter on new entrants, price cuts, lost customers or contracts, regulation and technology shifts; market-share data where published."
+    if_violated: "Downgrade the action one notch and mark the thesis for rewriting."
+
+  - id: F-JDG-4
+    name: Governance and capital allocation
+    role: judgement
+    applies_to: [operating, lender, insurer]
+    statement: "Management that misuses shareholders' money or trust makes every reported number less reliable."
+    source: "Fisher, Common Stocks and Uncommon Profits (1958), point 15 - management of unquestionable integrity."
+    evidence: "Promoter or insider selling and share pledging; auditor resignation or qualification; related-party transactions; equity raises; large unrelated acquisitions; regulatory orders. Exchange filings first, news second."
+    if_violated: "Cap the final action at TRIM and mark the holding OWNER DECISION."
+
+  - id: F-JDG-5
+    name: Normalised earnings
+    role: judgement
+    applies_to: [operating, lender, insurer]
+    statement: "Judge earning power on a normal year, not on a peak, a trough or a one-off."
+    source: "Graham & Dodd, Security Analysis (1934) - earning power and average earnings."
+    evidence: "One-off gains or losses in the last fiscal year; where the company sits in its commodity, credit or demand cycle; accounting quirks that distort a ratio (for example lease or metal-loan liabilities counted as debt)."
+    if_violated: "Name the quantitative principle that is misleading and in which direction, and move the fundamental view one notch accordingly."
+
+  - id: F-JDG-6
+    name: Lender health
+    role: judgement
+    applies_to: lender
+    statement: "For a lender, asset quality and capital matter more than any ratio computed from the income statement."
+    source: "CAMELS supervisory rating framework (capital adequacy, asset quality, management, earnings, liquidity, sensitivity) used by bank regulators."
+    evidence: "Gross and net NPA trend, credit cost, net interest margin, capital adequacy and deposit mix from the latest quarterly results."
+    if_violated: "Downgrade one notch; if two or more of these are deteriorating, cap the final action at TRIM."
+
+  - id: F-JDG-7
+    name: Insurer health
+    role: judgement
+    applies_to: insurer
+    statement: "An insurer is judged on the quality of its underwriting and the strength of its reserves, which reported earnings and book value do not show."
+    source: "IRDAI solvency-margin regulations and the standard insurance disclosures (embedded value, value of new business, combined ratio)."
+    evidence: "Life: embedded value growth, value-of-new-business margin, persistency. General: combined ratio and claims trend. Both: solvency ratio against the regulatory minimum. From the latest quarterly disclosures."
+    if_violated: "Downgrade one notch; a solvency ratio approaching the regulatory minimum caps the final action at TRIM."

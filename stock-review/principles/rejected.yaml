@@ -1,0 +1,132 @@
+# Candidates considered and not adopted.
+#
+# `failed` names the admission test from README.md. `revisit_when` says what would change
+# the verdict, so the compile-principles skill does not re-propose these without new information.
+rejected:
+  # -------------------------------------------------------------- fundamental
+  - name: Altman Z-score
+    domain: fundamental
+    failed: scoped
+    reason: "Built for listed manufacturers; needs different variants for services and emerging-market firms, so one formula across a mixed portfolio misclassifies. The solvency gate asks the same question with one robust input."
+    revisit_when: "Each holding carries an industry tag that selects the right variant."
+
+  - name: Beneish M-score
+    domain: fundamental
+    failed: data-backed
+    reason: "Needs eight ratios built from receivables, SG&A and depreciation lines that the statement source carries unevenly for Indian companies. Manipulation risk is routed to F-JDG-4 instead."
+    revisit_when: "A statement source with complete line items is added to the data catalogue."
+
+  - name: Analyst price-target upside
+    domain: fundamental
+    failed: testable
+    reason: "The input is an opinion, not a fact about the company, and coverage is thin for mid and small caps. Scoring it would mix other people's conclusions into the evidence."
+    revisit_when: "Not expected. Estimate changes after results are already examined under F-JDG-2."
+
+  - name: Forward price to earnings
+    domain: fundamental
+    failed: data-backed
+    reason: "Depends on consensus estimates from the intermittent snapshot source. Trailing P/E plus PEG cover the same question from reported numbers."
+    revisit_when: "A reliable estimates feed is available."
+
+  - name: EV/EBIT (earnings yield)
+    domain: fundamental
+    failed: non-redundant
+    reason: "Says what P/E says once leverage is scored separately, which F-STR-1 and F-STR-2 already do."
+    revisit_when: "The leverage principles are removed or the portfolio becomes dominated by highly geared companies."
+
+  - name: Operating margin level
+    domain: fundamental
+    failed: scoped
+    reason: "A normal margin differs several-fold between retail and software, so one threshold misjudges both. ROCE captures the economic outcome; margin direction is one of the Piotroski tests."
+    revisit_when: "Sector-relative thresholds are available."
+
+  - name: Current ratio level
+    domain: fundamental
+    failed: scoped
+    reason: "Penalises businesses that run on negative working capital, which is a strength in consumer franchises. Its year-on-year change is one of the Piotroski tests."
+    revisit_when: "Not expected."
+
+  - name: Dividend yield and payout ratio
+    domain: fundamental
+    failed: relevant
+    reason: "An income-investing criterion. It decides a hold or sell only when income is the stated thesis, and that case is tested under F-JDG-1."
+    revisit_when: "The portfolio is run for income."
+
+  - name: Valuation relative to sector peers
+    domain: fundamental
+    failed: data-backed
+    reason: "Needs a maintained peer set and peer multiples for every holding; no source in the catalogue provides them."
+    revisit_when: "A peer dataset is added."
+
+  - name: Promoter holding and pledging as a scored metric
+    domain: fundamental
+    failed: data-backed
+    reason: "Material in India, but there is no dependable programmatic source. Kept as required evidence under F-JDG-4."
+    revisit_when: "Exchange shareholding-pattern filings can be fetched by code."
+
+  - name: Scored principles for insurers (price to embedded value, new-business margin, combined ratio)
+    domain: fundamental
+    failed: data-backed
+    reason: "These are how insurers are actually judged, but none can be computed from the statement source; P/E, P/B and revenue growth are misleading for them, so no scored fundamental principle applies to insurers at all. They are judged under F-JDG-7."
+    revisit_when: "Embedded-value and underwriting disclosures can be fetched by code."
+
+  - name: Macro views (rates, currency, crude)
+    domain: fundamental
+    failed: relevant
+    reason: "Not specific to a holding. Shared exposures across holdings are examined by the risk reviewer at portfolio level."
+    revisit_when: "Not expected."
+
+  # ---------------------------------------------------------------- technical
+  - name: Twelve-month momentum (12-1)
+    domain: technical
+    failed: non-redundant
+    reason: "A second horizon of the same effect as T-MOM-1; including both counts momentum twice."
+    revisit_when: "T-MOM-1 is replaced rather than supplemented."
+
+  - name: Stochastic oscillator
+    domain: technical
+    failed: non-redundant
+    reason: "Moves with RSI; adds no independent information."
+    revisit_when: "Not expected."
+
+  - name: Bollinger Bands
+    domain: technical
+    failed: non-redundant
+    reason: "Extremes are already flagged by RSI, and volatility already sets the ATR stop."
+    revisit_when: "Not expected."
+
+  - name: ADX trend strength
+    domain: technical
+    failed: non-redundant
+    reason: "The four moving-average principles already grade trend from none to fully aligned."
+    revisit_when: "Not expected."
+
+  - name: On-balance volume as a separate score
+    domain: technical
+    failed: non-redundant
+    reason: "T-VOL-1 measures the same idea over a bounded 20-day window."
+    revisit_when: "Not expected."
+
+  - name: Ichimoku cloud
+    domain: technical
+    failed: non-redundant
+    reason: "A different drawing of trend and support that the moving-average and level metrics already cover."
+    revisit_when: "Not expected."
+
+  - name: Fibonacci retracements and Elliott wave counts
+    domain: technical
+    failed: testable
+    reason: "Levels and counts depend on which swing points the analyst picks, so two runs can disagree on the same chart."
+    revisit_when: "Not expected."
+
+  - name: Candlestick patterns
+    domain: technical
+    failed: relevant
+    reason: "One-to-three-day signals; too short for a weekly decision on a position meant to be held."
+    revisit_when: "The review moves to a daily cadence."
+
+  - name: Classical chart patterns as scored rules
+    domain: technical
+    failed: testable
+    reason: "Head-and-shoulders, flags and the like cannot be detected reliably by a simple rule. The technical analyst reads structure as part of the execution plan."
+    revisit_when: "Not expected."

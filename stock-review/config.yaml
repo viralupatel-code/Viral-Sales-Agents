@@ -1,4 +1,9 @@
-# All thresholds live here so the rules can be tuned without touching code.
+# Decision policy - what to DO with the evidence.
+#
+# What counts as evidence (the principles, their thresholds and weights) lives in
+# principles/*.yaml. This file only says how scores become actions, and where your
+# risk limits are. Everything here is a default, not your risk tolerance: set it.
+
 base_currency: INR            # portfolio weights are computed in this currency
 
 benchmarks:                   # matched on ticker suffix; used for relative strength
@@ -6,34 +11,36 @@ benchmarks:                   # matched on ticker suffix; used for relative stre
   .BO: "^BSESN"
   default: "^GSPC"
 
-buckets:                      # score (0-100) -> bucket
-  fundamental: {strong: 65, weak: 40}
-  technical:   {bullish: 60, bearish: 40}
+policy:
+  buckets:                    # domain score (0-100) -> bucket
+    fundamental: {strong: 65, weak: 40}
+    technical:   {bullish: 60, bearish: 40}
+  verdicts: {pass: 67, fail: 33}   # per-principle score -> pass / mixed / fail
+  min_coverage: 0.5           # below this share of principle weight with data, the bucket is `unknown`
 
-risk:
-  max_position_weight: 0.15   # trim anything above this share of the portfolio
-  hard_stop_pct: -0.25        # loss vs avg cost that forces an exit review
-  atr_stop_multiple: 2.0      # trailing stop = close - N x ATR(14)
-  event_window_days: 10       # flag earnings / ex-dividend inside this window
-  score_shift_alert: 10       # flag week-over-week score moves at least this big
+  # fundamental bucket -> technical bucket -> [proposed action, rationale]
+  # Fundamentals decide WHETHER to own it; technicals decide WHEN to act.
+  matrix:
+    strong:
+      bullish: ["HOLD / ADD ON DIPS", "good business in an uptrend - let it run, add only near support"]
+      neutral: ["HOLD", "good business, no trend edge - nothing to do"]
+      bearish: ["HOLD - WATCH", "good business in a downtrend - re-test the thesis, do not add until the trend turns"]
+    neutral:
+      bullish: ["HOLD - TRAIL STOP", "average business riding momentum - protect gains with the ATR stop"]
+      neutral: ["HOLD", "nothing compelling either way"]
+      bearish: ["TRIM", "average business losing its trend - reduce and tighten the stop"]
+    weak:
+      bullish: ["SELL INTO STRENGTH", "weak business with price support - use the rally to exit in tranches"]
+      neutral: ["TRIM", "weak business with no trend support - reduce"]
+      bearish: ["EXIT", "weak business in a downtrend - nothing is holding this up"]
 
-# Each metric is scored 0-100 by linear interpolation between `bad` and `good`
-# (put the larger number in `bad` for lower-is-better metrics). Missing metrics are
-# dropped and the remaining weights re-normalised. `skip_financials` drops metrics
-# that are meaningless for banks / insurers / NBFCs.
-fundamental_metrics:
-  # quality
-  return_on_equity:  {field: returnOnEquity,   bad: 0.05, good: 0.20, weight: 15}
-  operating_margin:  {field: operatingMargins, bad: 0.05, good: 0.25, weight: 10, skip_financials: true}
-  # growth
-  revenue_growth:    {field: revenueGrowth,    bad: -0.05, good: 0.15, weight: 12}
-  earnings_growth:   {field: earningsGrowth,   bad: -0.10, good: 0.20, weight: 13}
-  # balance sheet
-  debt_to_equity:    {field: debtToEquity,     bad: 150, good: 30, weight: 12, skip_financials: true}
-  current_ratio:     {field: currentRatio,     bad: 0.8, good: 1.8, weight: 5, skip_financials: true}
-  # valuation
-  trailing_pe:       {field: trailingPE,       bad: 45, good: 15, weight: 10}
-  forward_pe:        {field: forwardPE,        bad: 35, good: 12, weight: 8}
-  price_to_book:     {field: priceToBook,      bad: 8, good: 1.5, weight: 5}
-  # street view
-  analyst_upside:    {field: _analystUpside,   bad: -0.10, good: 0.20, weight: 10}
+  # Actions that call for no decision next week. A holding with one of these is listed only
+  # if something else fires: a risk limit, a gate, a nearby event, a trend-change flag, a score shift.
+  quiet_actions: ["HOLD", "HOLD / ADD ON DIPS", "HOLD - TRAIL STOP"]
+
+risk:                         # these override the matrix
+  max_position_weight: 0.15   # above this share of the portfolio -> TRIM TO CAP
+  hard_stop_pct: -0.25        # loss versus average cost that forces EXIT REVIEW
+  atr_stop_multiple: 2.0      # trailing stop = close - N x ATR(14)  (Wilder 1978; LeBeau's chandelier exit)
+  event_window_days: 10       # flag earnings / ex-dividend dates inside this window
+  score_shift_alert: 10       # flag week-over-week score moves at least this large
