@@ -127,20 +127,71 @@ rejected:
   - name: Macro views (rates, currency, crude)
     domain: fundamental
     failed: relevant
-    reason: "Not specific to a holding. Shared exposures across holdings are examined by the risk reviewer at portfolio level."
+    reason: "Not specific to a holding, and not something a rule over prices or statements can test. Shared exposures are examined by the risk reviewer at portfolio level. The one market-level reading kept is the benchmark's own trend (T-FLG-9), which is a fact about prices."
     revisit_when: "Not expected."
 
   # ---------------------------------------------------------------- technical
+  # The technical score was rebuilt after an audit found its eleven principles were mostly five readings of
+  # the long trend and three of last month's move. Correlations and rates below are from five years of weekly
+  # readings of 147 stocks.
+  - name: Six-month price momentum as a score (was T-MOM-1)
+    domain: technical
+    failed: non-redundant
+    reason: "Correlated 0.90 with distance from the 200-day average (T-TRD-1), and it moves as fast as price does, so it did not steady the score as T-TRD-2 does: with it in T-TRD-2's place the score changed bucket in 20% of weeks, against 17%. Momentum against the market is still scored, as T-RS-1."
+    revisit_when: "T-TRD-1 is dropped."
+
   - name: Twelve-month momentum (12-1)
     domain: technical
     failed: non-redundant
-    reason: "A second horizon of the same effect as T-MOM-1; including both counts momentum twice."
-    revisit_when: "T-MOM-1 is replaced rather than supplemented."
+    reason: "A longer horizon of the effect T-TRD-1 and T-RS-1 already read."
+    revisit_when: "Not expected."
+
+  - name: 50-day average above the 200-day as a score (was T-TRD-3)
+    domain: technical
+    failed: non-redundant
+    reason: "Reads the direction of the long trend, which T-TRD-2 already does (r 0.84 between them, and the score behaves the same with either); scoring both would count it twice. T-TRD-2 was kept because its source gives the measurement, where the paper cited for this one tests no 50/200 rule. The crossing itself is still flagged (T-FLG-3, T-FLG-4)."
+    revisit_when: "Not expected."
+
+  - name: Distance from the 52-week high (was T-STR-1)
+    domain: technical
+    failed: non-redundant
+    reason: "By its own source (George & Hwang 2004) nearness to the high is what explains momentum. It correlated 0.82 with T-TRD-1 and, moving as fast as price, did not steady the score as T-TRD-2 does: in T-TRD-2's place the score changed bucket in 20% of weeks, against 17%."
+    revisit_when: "T-TRD-1 is dropped."
+
+  - name: RSI as a score (was T-MOM-2)
+    domain: technical
+    failed: non-redundant
+    reason: "Wilder's 70 and 30 are warning levels, yet the rule paid most at 70 and nothing at 30 - against the registry's own overbought and oversold flags - and it correlated 0.90 with distance from the 50-day average (T-TRD-4). RSI is kept for the two flags and as evidence for T-JDG-1."
+    revisit_when: "Not expected."
 
   - name: Stochastic oscillator
     domain: technical
     failed: non-redundant
-    reason: "Moves with RSI; adds no independent information."
+    reason: "Moves with RSI, which is itself kept only for flags."
+    revisit_when: "Not expected."
+
+  - name: MACD above its signal line (was T-MOM-3)
+    domain: technical
+    failed: relevant
+    reason: "Reversed in three weeks out of ten: too fast for a decision on a position meant to be held for months. The histogram remains evidence for T-JDG-1."
+    revisit_when: "The review moves to a shorter horizon."
+
+  - name: MACD histogram rising (was T-MOM-4)
+    domain: technical
+    failed: relevant
+    reason: "True half the time and reversing in 48% of weeks: with 5% of the weight it supplied 14% of the score's week-to-week movement. Its own guidance said never to act on it."
+    revisit_when: "Not expected."
+
+  - name: Candlestick patterns
+    domain: technical
+    failed: relevant
+    reason: "One-to-three-day signals; too short for a weekly decision on a position meant to be held."
+    revisit_when: "The review moves to a daily cadence."
+
+  - name: Market regime as a judgement (was T-JDG-2)
+    domain: technical
+    failed: testable
+    reason: "Its evidence was two numbers the engine already computes, so it was never a judgement; as one, it was read only for holdings sent to an analyst. It is now a flag raised on every holding (T-FLG-9)."
     revisit_when: "Not expected."
 
   - name: Bollinger Bands
@@ -152,13 +203,13 @@ rejected:
   - name: ADX trend strength
     domain: technical
     failed: non-redundant
-    reason: "The four moving-average principles already grade trend from none to fully aligned."
+    reason: "T-TRD-1 already grades the trend by distance from the long-term average, and T-TRD-2 by its direction."
     revisit_when: "Not expected."
 
   - name: On-balance volume as a separate score
     domain: technical
     failed: non-redundant
-    reason: "T-VOL-1 measures the same idea over a bounded 20-day window."
+    reason: "A running total of volume on up days less down days mostly counts the up days, which is the price's information again. T-VOL-1 compares volume per day instead."
     revisit_when: "Not expected."
 
   - name: Ichimoku cloud
@@ -172,12 +223,6 @@ rejected:
     failed: testable
     reason: "Levels and counts depend on which swing points the analyst picks, so two runs can disagree on the same chart."
     revisit_when: "Not expected."
-
-  - name: Candlestick patterns
-    domain: technical
-    failed: relevant
-    reason: "One-to-three-day signals; too short for a weekly decision on a position meant to be held."
-    revisit_when: "The review moves to a daily cadence."
 
   - name: Classical chart patterns as scored rules
     domain: technical

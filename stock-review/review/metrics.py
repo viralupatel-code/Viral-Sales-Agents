@@ -9,17 +9,16 @@ scores zero rather than dropping out and leaving only the favourable ones.
 import pandas as pd
 
 TECHNICAL = (
-    "close", "sma50", "sma200", "sma200_prev", "rsi14", "macd_hist", "macd_hist_prev",
-    "return_1w", "return_3m", "return_6m", "rel_strength_3m", "up_down_volume_ratio",
-    "high_52w", "low_52w", "pct_from_52w_high", "atr14", "support_20d", "resistance_20d",
-    "atr_stop", "crossed_200dma", "ma_cross",
+    "close", "sma50", "sma150_change_1m", "sma200", "pct_from_sma50", "pct_from_sma200", "rsi14",
+    "return_1w", "return_3m", "rel_strength_3m", "up_down_volume_ratio", "high_52w", "low_52w",
+    "atr14", "support_20d", "resistance_20d", "atr_stop", "crossed_200dma", "ma_cross", "benchmark_trend",
 )
 FUNDAMENTAL = (
     "roe", "roce", "roa", "revenue_growth_fy", "earnings_growth_fy", "revenue_growth_recent", "earnings_growth_recent",
     "net_debt_to_ebitda", "interest_coverage", "equity_to_assets", "cash_conversion", "piotroski_ratio", "piotroski_tests",
     "share_count_growth_fy", "earnings_cagr_3y", "pe_ttm", "peg", "fcf_yield",
 )
-MIN_BARS = 210  # the 200-day average and its 20-session slope need this much history
+MIN_BARS = 210  # the 200-day average, and the look-back for a cross of it, need this much history
 OFF_SCALE = 99.0   # a multiple beyond any threshold: interest cover with net cash, debt against no earnings, PEG with no growth
 TOTAL_LOSS = -1.0  # a rate worse than any threshold: the return on equity that losses have wiped out, growth of a continuing loss
 
@@ -72,34 +71,31 @@ def technical(px: pd.DataFrame, bench: pd.DataFrame | None, atr_stop_multiple: f
         return m
     c, v = px["Close"], px["Volume"]
     last = float(c.iloc[-1])
-    m.update(close=last, return_1w=_ret(c, 5), return_3m=_ret(c, 63), return_6m=_ret(c, 126))
+    m.update(close=last, return_1w=_ret(c, 5), return_3m=_ret(c, 63))
     if len(px) < MIN_BARS:
         return _rounded(m)
 
-    sma50, sma200 = c.rolling(50).mean(), c.rolling(200).mean()
-    rsi = _rsi(c)
-    macd = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()
-    hist = macd - macd.ewm(span=9, adjust=False).mean()
+    sma50, sma150, sma200 = c.rolling(50).mean(), c.rolling(150).mean(), c.rolling(200).mean()
     atr = float(_atr(px).iloc[-1])
-    hi52 = float(c.tail(252).max())
-
     b3m = _ret(bench["Close"], 63) if bench is not None else None
-    chg = c.diff().tail(20)
-    up_vol, down_vol = float(v.tail(20)[chg > 0].sum()), float(v.tail(20)[chg < 0].sum())
+    regime = market_regime(bench)
+    # Volume on an average up day against an average down day. Total up-day over total down-day volume
+    # would mostly count the up days, which is the price's information over again.
+    chg, vol = c.diff().tail(50), v.tail(50)
+    up_days, down_days = vol[chg > 0], vol[chg < 0]
+    confirmed = len(up_days) and len(down_days) and down_days.sum() > 0  # no volume (some indices) is "no data"
 
     m.update(
         sma50=float(sma50.iloc[-1]),
+        sma150_change_1m=float(sma150.iloc[-1] / sma150.iloc[-21] - 1),
         sma200=float(sma200.iloc[-1]),
-        sma200_prev=float(sma200.iloc[-21]),
-        rsi14=_num(rsi.iloc[-1]),
-        macd_hist=float(hist.iloc[-1]),
-        macd_hist_prev=float(hist.iloc[-6]),
+        pct_from_sma50=last / float(sma50.iloc[-1]) - 1,
+        pct_from_sma200=last / float(sma200.iloc[-1]) - 1,
+        rsi14=_num(_rsi(c).iloc[-1]),
         rel_strength_3m=m["return_3m"] - b3m if b3m is not None and m["return_3m"] is not None else None,
-        # no volume at all (some indices, suspended stocks) is "no data", not a neutral reading
-        up_down_volume_ratio=None if up_vol + down_vol == 0 else min(up_vol / down_vol, 5.0) if down_vol else 5.0,
-        high_52w=hi52,
+        up_down_volume_ratio=float(up_days.mean() / down_days.mean()) if confirmed else None,
+        high_52w=float(c.tail(252).max()),
         low_52w=float(c.tail(252).min()),
-        pct_from_52w_high=last / hi52 - 1,
         atr14=atr,
         # the latest bar is excluded so that a break of the level is visible
         support_20d=float(px["Low"].iloc[-21:-1].min()),
@@ -107,12 +103,13 @@ def technical(px: pd.DataFrame, bench: pd.DataFrame | None, atr_stop_multiple: f
         atr_stop=last - atr_stop_multiple * atr,
         crossed_200dma=_crossed(c > sma200),
         ma_cross=_crossed(sma50 > sma200),
+        benchmark_trend=None if regime is None else 1 if regime["above_200dma"] else -1,
     )
     return _rounded(m)
 
 
 def market_regime(bench: pd.DataFrame | None) -> dict | None:
-    """Primary trend of a benchmark - the evidence for judgement principle T-JDG-2."""
+    """Primary trend of a benchmark: the report's market backdrop, and the reading behind the flag T-FLG-9."""
     if bench is None or len(bench) < MIN_BARS:
         return None
     c = bench["Close"]

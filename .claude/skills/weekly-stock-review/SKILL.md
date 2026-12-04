@@ -52,6 +52,8 @@ principle's `if_violated` text. Move along this ladder, at most one notch per pr
 Rules that do not bend:
 - Risk overrides (`EXIT REVIEW`, `TRIM TO CAP`) are not adjustable by analysts. Only the owner waives them.
 - A verdict of "not found" moves nothing.
+- A holding flagged "its benchmark is below its own 200-day average" (T-FLG-9) is not upgraded on
+  technical grounds that week.
 - An adjustment must name the principle id behind it. No id, no adjustment.
 - `MANUAL REVIEW` means the model has no view: start from HOLD, apply the verdicts, and mark the
   holding **OWNER DECISION**.

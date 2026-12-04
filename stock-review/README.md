@@ -70,7 +70,7 @@ catalogue does not define, or if the catalogue and the code disagree.
 | Dataset | Used for | Reliability |
 |---|---|---|
 | Daily prices, 2 years | All technical principles; price levels; valuation | High |
-| Benchmark prices | Relative strength; market backdrop | High |
+| Benchmark prices | Relative strength; the benchmark-trend flag; market backdrop | High |
 | Annual statements, trailing income, share count | All fundamental principles | High availability; accuracy varies |
 | Snapshot (the source's own ratios and industry label) | Cross-checking only - no principle depends on it | Intermittent |
 | Event calendar | Earnings / ex-dividend inside the window | Intermittent; dates are estimates |
@@ -177,6 +177,10 @@ In Claude Code, `/weekly-stock-review` runs the whole review including the analy
   absolute: a utility and a software company face the same P/E, leverage and ROCE bars, and most
   Indian large caps score poorly on the P/E scale. The normalised-earnings judgement exists to
   catch where that misleads; the thresholds are yours to move.
+- **The technical score describes; it does not forecast.** On five years of weekly data for 147
+  stocks it did not rank the next quarter's return against the benchmark. It says whether the
+  market currently agrees with the holding, which is what the timing of an action needs, and it
+  still changes bucket in about one week in six.
 - **Insurers and funds** get a technical view and analyst judgement only.
 - **Kind detection** is a heuristic and is wrong for some state-owned financiers and financial
   conglomerates. Setting `kind` in `holdings.csv` is the dependable fix.

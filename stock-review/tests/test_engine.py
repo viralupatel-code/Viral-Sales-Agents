@@ -295,18 +295,45 @@ def test_kind_is_read_from_how_the_company_reports():
 
 
 def test_technical_metrics_follow_the_trend():
-    assert UP["close"] > UP["sma50"] > UP["sma200"] > UP["sma200_prev"]
-    assert DOWN["close"] < DOWN["sma50"] < DOWN["sma200"] < DOWN["sma200_prev"]
+    assert UP["close"] > UP["sma50"] > UP["sma200"] and UP["sma150_change_1m"] > 0.01
+    assert DOWN["close"] < DOWN["sma50"] < DOWN["sma200"] and DOWN["sma150_change_1m"] < -0.01
+    assert UP["pct_from_sma200"] > UP["pct_from_sma50"] > 0 > DOWN["pct_from_sma50"] > DOWN["pct_from_sma200"]
+    assert UP["pct_from_sma50"] == pytest.approx(UP["close"] / UP["sma50"] - 1, abs=1e-3)
     assert UP["rsi14"] > 50 > DOWN["rsi14"]
     assert UP["rel_strength_3m"] > 0 > DOWN["rel_strength_3m"]
-    assert UP["up_down_volume_ratio"] > 1 > DOWN["up_down_volume_ratio"]
     assert UP["crossed_200dma"] == 0 and UP["ma_cross"] == 0
     assert UP["atr_stop"] == pytest.approx(UP["close"] - 2 * UP["atr14"], abs=1e-3)
 
 
+def test_volume_is_compared_per_day_not_in_total():
+    # the fixture trades 1.5m shares on days that move with the trend and 1m on the others
+    assert UP["up_down_volume_ratio"] == pytest.approx(1.5) and DOWN["up_down_volume_ratio"] == pytest.approx(1 / 1.5, abs=1e-4)
+    silent = price_frame(0.002).assign(Volume=0.0)                    # an index that reports no volume
+    assert metrics.technical(silent, None, 2.0)["up_down_volume_ratio"] is None
+
+
+def test_a_reading_either_side_of_its_line_does_not_swing_the_score():
+    def score(**reading):
+        return evaluated("technical", dict(UP, **reading))["score"]
+    # graded: a point or two of the principle's twenty, not all twenty
+    assert 0 < score(pct_from_sma200=0.005) - score(pct_from_sma200=-0.005) < 2
+    assert 0 < score(sma150_change_1m=0.001) - score(sma150_change_1m=-0.001) < 3
+    flat = evaluated("technical", dict(UP, sma150_change_1m=0.0))     # a flat average is neither rising nor falling
+    assert next(r for r in flat["principles"] if r["id"] == "T-TRD-2")["verdict"] == "mixed"
+
+
+def test_a_falling_benchmark_is_flagged_on_every_holding():
+    assert UP["benchmark_trend"] == 1 and not any("benchmark" in f for f in evaluated("technical", UP)["flags"])
+    m = metrics.technical(price_frame(0.002), price_frame(-0.001), 2.0)
+    ev = evaluated("technical", m)
+    assert m["benchmark_trend"] == -1 and any("do not upgrade on technical grounds" in f for f in ev["flags"])
+    assert ev["attention"] == []                                      # it informs the decision; it does not list the holding
+    assert metrics.technical(price_frame(0.002), None, 2.0)["benchmark_trend"] is None
+
+
 def test_short_history_gives_no_technical_score_rather_than_a_guess():
     m = metrics.technical(price_frame(0.002, n=120), None, 2.0)
-    assert m["close"] is not None and m["sma200"] is None and m["return_6m"] is None
+    assert m["close"] is not None and m["sma200"] is None and m["pct_from_sma200"] is None
     assert evaluated("technical", m)["score"] is None
 
 
@@ -372,8 +399,8 @@ def test_insurers_and_thin_data_go_to_manual_review():
 
 def test_events_inside_the_window_put_a_quiet_holding_on_the_list():
     # a pullback inside an uptrend that has not broken support: neutral technicals, no attention flag
-    neutral_tech = dict(UP, close=UP["sma50"] * 0.99, support_20d=UP["sma50"] * 0.9, macd_hist=-1.0, rsi14=45,
-                        rel_strength_3m=-0.05, return_6m=0.0, up_down_volume_ratio=0.9, pct_from_52w_high=-0.2)
+    neutral_tech = dict(UP, close=UP["sma50"] * 0.99, pct_from_sma50=-0.01, pct_from_sma200=0.02,
+                        support_20d=UP["sma50"] * 0.9, rsi14=45, rel_strength_3m=-0.05, up_down_volume_ratio=0.9)
     row = holding(evaluated("technical", neutral_tech), evaluated("fundamental", GOOD))
     quiet = decide.decide(row, {"earnings": date(2027, 1, 20)}, None, CFG, TODAY, "v1")
     assert quiet["action"] == "HOLD" and not quiet["action_required"]

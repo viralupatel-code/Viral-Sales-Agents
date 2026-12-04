@@ -44,4 +44,7 @@ risk:                         # these override the matrix
   hard_stop_pct: -0.25        # loss versus average cost that forces EXIT REVIEW
   atr_stop_multiple: 2.0      # trailing stop = close - N x ATR(14)  (Wilder 1978; LeBeau's chandelier exit)
   event_window_days: 10       # flag earnings / ex-dividend dates inside this window
-  score_shift_alert: {fundamental: 10, technical: 10}   # flag week-over-week score moves at least this large
+  # Flag week-over-week score moves at least this large. A fundamental score moves only when results or the
+  # price change. The technical score moved 10 points or more in 22% of holding-weeks on five years of data,
+  # and 20 or more in under 5% - so 20 is what marks an unusual week.
+  score_shift_alert: {fundamental: 10, technical: 20}

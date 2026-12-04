@@ -20,7 +20,7 @@ datasets:
     source: "Yahoo Finance chart data"
     reliability: high
     refreshed: every run
-    if_missing: "Relative strength is 'no data'; technical coverage falls and the market backdrop line is omitted."
+    if_missing: "Relative strength is 'no data', so a quarter of the technical weight is dropped and the holding is marked 'verify'; the benchmark-trend flag and the market backdrop line are omitted."
 
   statements:
     what: "Annual income statement, balance sheet and cash flow for the last four fiscal years, the trailing-twelve-month income statement, the currency they are reported in, and the current share count."
@@ -87,26 +87,25 @@ quality:
 metrics:
   # ---- from prices
   close:                {dataset: prices, unit: price, definition: "Last daily close."}
-  sma50:                {dataset: prices, unit: price, definition: "Average of the last 50 closes."}
-  sma200:               {dataset: prices, unit: price, definition: "Average of the last 200 closes."}
-  sma200_prev:          {dataset: prices, unit: price, definition: "The 200-day average as it stood 20 sessions ago."}
+  sma50:                {dataset: prices, unit: price, definition: "Average of the last 50 closes.", used_by: report}
+  sma150_change_1m:     {dataset: prices, unit: pct, definition: "Change in the 150-day average (Weinstein's 30-week average) over the last 20 sessions: above zero it is rising, below zero falling."}
+  sma200:               {dataset: prices, unit: price, definition: "Average of the last 200 closes.", used_by: report}
+  pct_from_sma50:       {dataset: prices, unit: pct, definition: "Close relative to the 50-day average (0 on the average, negative below it)."}
+  pct_from_sma200:      {dataset: prices, unit: pct, definition: "Close relative to the 200-day average (0 on the average, negative below it)."}
   rsi14:                {dataset: prices, unit: index, definition: "Wilder's 14-day relative strength index."}
-  macd_hist:            {dataset: prices, unit: number, definition: "MACD (12, 26) minus its 9-day signal line."}
-  macd_hist_prev:       {dataset: prices, unit: number, definition: "The MACD histogram 5 sessions ago."}
   return_1w:            {dataset: prices, unit: pct, definition: "Price change over 5 sessions.", used_by: report}
   return_3m:            {dataset: prices, unit: pct, definition: "Price change over 63 sessions.", used_by: report}
-  return_6m:            {dataset: prices, unit: pct, definition: "Price change over 126 sessions."}
   rel_strength_3m:      {dataset: [prices, benchmark_prices], unit: pct, definition: "Three-month price change minus the benchmark's."}
-  up_down_volume_ratio: {dataset: prices, unit: x, definition: "Volume traded on up days divided by volume on down days, last 20 sessions."}
+  up_down_volume_ratio: {dataset: prices, unit: x, definition: "Average volume on the days the close rose divided by average volume on the days it fell, last 50 sessions. Not computed when no volume is reported."}
   high_52w:             {dataset: prices, unit: price, definition: "Highest close of the last 252 sessions.", used_by: report}
   low_52w:              {dataset: prices, unit: price, definition: "Lowest close of the last 252 sessions.", used_by: report}
-  pct_from_52w_high:    {dataset: prices, unit: pct, definition: "Close relative to the 52-week high (0 at the high, negative below it)."}
   atr14:                {dataset: prices, unit: price, definition: "Wilder's 14-day average true range.", used_by: decision}
   support_20d:          {dataset: prices, unit: price, definition: "Lowest low of the 20 sessions before the latest one."}
   resistance_20d:       {dataset: prices, unit: price, definition: "Highest high of the 20 sessions before the latest one."}
   atr_stop:             {dataset: prices, unit: price, definition: "Close minus risk.atr_stop_multiple times ATR.", used_by: decision}
   crossed_200dma:       {dataset: prices, unit: signal, definition: "+1 if price moved above the 200-day average within the last 5 sessions, -1 if below, else 0."}
   ma_cross:             {dataset: prices, unit: signal, definition: "+1 if the 50-day average moved above the 200-day within the last 5 sessions, -1 if below, else 0."}
+  benchmark_trend:      {dataset: benchmark_prices, unit: signal, definition: "+1 if the holding's benchmark closed above its own 200-day average, -1 if below."}
 
   # ---- from statements (latest fiscal year = FY0, the one before = FY1)
   # "Operating profit" below is the middle of three readings of FY0 - the source's 'Operating Income', its EBIT, and
