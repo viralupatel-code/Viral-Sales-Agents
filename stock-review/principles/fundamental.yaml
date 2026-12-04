@@ -115,7 +115,7 @@ principles:
     name: Solvency gate
     role: gate
     applies_to: operating
-    statement: "A company that can barely pay its interest out of operating profit is not a strong business, whatever its growth or valuation."
+    statement: "A company that can barely pay its interest out of operating profit, and does not hold the cash to repay the debt, is not a strong business, whatever its growth or valuation."
     source: "Graham & Dodd, Security Analysis (1934) - minimum earnings coverage as a condition of safety."
     rule: {type: compare, left: interest_coverage, op: ">=", right: 1.5}
     for_action: "Failing caps the fundamental bucket at weak, so the action can be no better than trim."

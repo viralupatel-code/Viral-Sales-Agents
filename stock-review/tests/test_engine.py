@@ -199,6 +199,20 @@ def test_negative_equity_gives_no_return_on_equity_but_still_shows_as_thin_capit
     assert m["roe"] is None and m["price_to_book"] is None and m["equity_to_assets"] == pytest.approx(-0.05)
 
 
+def test_a_company_with_more_cash_than_debt_is_not_failed_on_interest_cover():
+    st = healthy_statements()
+    st["income"].loc["EBIT"] = [-30, 190, 160, 140]                       # a loss-making year
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["interest_coverage"] == pytest.approx(-1.5)
+    assert any("F-STR-G" in g for g in evaluated("fundamental", m)["gates_failed"])
+    st["balance"].loc["Cash And Cash Equivalents"] = [400, 300, 250, 200]  # against total debt of 150
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["interest_coverage"] == metrics.NO_CONSTRAINT and evaluated("fundamental", m)["gates_failed"] == []
+    st["balance"].loc["Cash And Cash Equivalents"] = [100, 300, 250, 200]  # less cash than debt: the test applies again
+    m, _ = metrics.fundamental(bundle(st), close=30.0)
+    assert m["interest_coverage"] == pytest.approx(-1.5)
+
+
 def test_kind_is_read_from_how_the_company_reports():
     st = healthy_statements()
     assert metrics.kind_of(st, "EQUITY") == "operating"

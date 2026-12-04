@@ -17,6 +17,7 @@ FUNDAMENTAL = (
     "earnings_cagr_3y", "pe_ttm", "peg", "fcf_yield", "price_to_book",
 )
 MIN_BARS = 210  # the 200-day average and its 20-session slope need this much history
+NO_CONSTRAINT = 99.0  # stands for "better than any threshold": interest cover with net cash, PEG with no growth to pay for
 
 
 def _num(x):
@@ -247,6 +248,12 @@ def fundamental(bundle: dict, close: float | None) -> tuple[dict, dict]:
         m["earnings_growth_fy"] = ni0 / ni1 - 1
     if interest0 is not None and interest0 > 0:
         m["interest_coverage"] = _div(ebit0, interest0)
+    # a company holding more cash than debt could repay it outright: interest cannot be what sinks it
+    cash0 = g("balance", "Cash Cash Equivalents And Short Term Investments")
+    cash0 = g("balance", "Cash And Cash Equivalents") if cash0 is None else cash0
+    debt0 = g("balance", "Total Debt")
+    if cash0 is not None and debt0 is not None and cash0 >= debt0:
+        m["interest_coverage"] = NO_CONSTRAINT
 
     # three-year sums smooth working-capital swings that make any single year misleading
     ni3, cfo3 = s.series("income", "Net Income", 3), s.series("cashflow", "Operating Cash Flow", 3)
@@ -278,7 +285,7 @@ def fundamental(bundle: dict, close: float | None) -> tuple[dict, dict]:
         m["pe_ttm"] = _div(mcap, ni_ttm if ni_ttm is not None else ni0)
         if m["pe_ttm"] is not None and m["pe_ttm"] > 0 and m["earnings_cagr_3y"] is not None:
             growth_pct = m["earnings_cagr_3y"] * 100
-            m["peg"] = min(m["pe_ttm"] / growth_pct, 99.0) if growth_pct > 0 else 99.0
+            m["peg"] = min(m["pe_ttm"] / growth_pct, NO_CONSTRAINT) if growth_pct > 0 else NO_CONSTRAINT
         fcf = [x for x in s.series("cashflow", "Free Cash Flow", 3) if x is not None]
         if fcf:
             m["fcf_yield"] = sum(fcf) / len(fcf) / mcap
