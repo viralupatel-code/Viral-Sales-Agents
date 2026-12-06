@@ -102,6 +102,9 @@ Report in chat, short:
 ## Step 5: apply, then learn
 
 1. After approval: `trash_thread` for Delete, remove the `INBOX` label for Archive. Leave the rest alone. Report anything that failed.
+   - Send at most 3 Gmail calls in parallel. A refusal inside a large parallel batch cancels the rest of the batch and can restart the session.
+   - The Gmail connector refuses threads it flags "sensitive or suspicious" (in practice, most mail from automated senders: newsletters, vendor marketing, ticketing and CRM notifications) and also hides them from search. Don't retry a refused thread. Apply what you can, then give the user one Gmail search per bucket (`in:inbox after:<date> from:(domain1 OR domain2 ...)`) so they can select the leftovers and delete or archive them in one click. Say that the search may also catch older mail of the same kind.
+   - Classify automated senders up front as "user clears by search" so the user knows before approving which items you can't apply.
 2. Update the memory:
    - every bucket the user changed becomes a new or corrected rule, worded as "what to do, how to recognise it, evidence (date and the user's decision)";
    - a new sender the user confirmed becomes a sender or domain rule;
