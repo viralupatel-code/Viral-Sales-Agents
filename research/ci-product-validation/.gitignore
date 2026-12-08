@@ -1,0 +1,5 @@
+# These files use internal CRM, call and Slack data. This repository is public,
+# so they are kept out of git and shared privately instead.
+REPORT.md
+redteam.md
+workstreams/07-internal-evidence.md

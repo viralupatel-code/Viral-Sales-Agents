@@ -285,7 +285,7 @@ if (!redteam) log('Red team returned nothing; the memo will say the claims were 
 const VERDICT_SCHEMA = {
   type: 'object',
   properties: {
-    file: { type: 'string' },
+    memo_markdown: { type: 'string', description: 'the complete memo as markdown; the caller saves it to OUT/REPORT.md' },
     verdict: { type: 'string', enum: ['build', 'build-narrow-wedge', 'do-not-build', 'not-enough-evidence'] },
     confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
     one_line: { type: 'string' },
@@ -304,7 +304,7 @@ const VERDICT_SCHEMA = {
       },
     },
   },
-  required: ['file', 'verdict', 'confidence', 'one_line', 'recommended_wedge', 'first_segment', 'top_reasons', 'biggest_risks', 'kill_criteria', 'next_steps', 'scorecard'],
+  required: ['memo_markdown', 'verdict', 'confidence', 'one_line', 'recommended_wedge', 'first_segment', 'top_reasons', 'biggest_risks', 'kill_criteria', 'next_steps', 'scorecard'],
 }
 
 phase('Synthesis')
@@ -341,7 +341,7 @@ const verdict = await agent([
   '- State what would have to be true for the recommendation to hold, the kill criteria, and the cheapest experiments in the next 30 days that would confirm or kill it (who to call, what to offer, what result counts).',
   '',
   '## Output',
-  'Write the memo to ' + OUT + '/REPORT.md. Structure:',
+  'Do not write any file: the harness refuses report writes from this step. Put the complete memo, as markdown, in the memo_markdown field; the caller saves it to ' + OUT + '/REPORT.md. Structure:',
   '1. Verdict (one paragraph, then a three-row table: verdict, confidence, first segment and wedge)',
   '2. What was tested, including the line that the product hypothesis was assumed, not supplied by the sponsor',
   '3. Scorecard table',
@@ -357,11 +357,13 @@ const verdict = await agent([
   '13. Evidence quality and gaps',
   '14. Sources (numbered, URL and date)',
   'Style: plain direct sentences, tables where the content is tabular, every number with its basis (third-party, vendor-claimed, estimate, internal). Mark assumptions [ASSUMED]. Refer to accounts from the internal workstream by segment and size band, never by name. Aim for 1,800-2,800 words excluding the source list.',
-  'Then return the structured summary; it must match the memo.',
+  'Return the structured summary with the memo in memo_markdown; the other fields must match the memo.',
 ].join('\n'), { label: 'decision-memo', phase: 'Synthesis', schema: VERDICT_SCHEMA })
 
+// The caller (main session) writes verdict.memo_markdown to OUT + '/REPORT.md'.
 return {
   outDir: OUT,
+  reportPath: OUT + '/REPORT.md',
   failed,
   workstreams: research.map(r => ({ key: r.key, title: r.title, file: r.file, headline: r.headline, findings: r.findings.length, gaps: r.gaps })),
   redteam: redteam ? {
