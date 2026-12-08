@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Playbook worked example 1: seed-stage agent startup, Playwright role posted 10 days ago",
+    "source": "research/web-automation-buyers/signal-playbook.md section 3",
+    "input": {"company": "Example agent startup (fictional)", "signals": [{"id": "F7"}, {"id": "F2"}, {"id": "F3"}, {"id": "F5"}, {"id": "H1", "age_days": 10}]},
+    "expect": {"score": 65.7, "tier": "Hot", "decision": "outreach"}
+  },
+  {
+    "name": "Playbook worked example 2: Series B vertical-AI company, new CTO 30 days ago",
+    "source": "research/web-automation-buyers/signal-playbook.md section 3",
+    "input": {"company": "Example vertical-AI company (fictional)", "signals": [{"id": "F1"}, {"id": "F4"}, {"id": "L2", "age_days": 30}]},
+    "expect": {"score": 39.5, "tier": "Watch", "decision": "no outreach"}
+  },
+  {
+    "name": "Playbook worked example 3: on Browserbase and the vendor posted a security notice, Fit 30",
+    "source": "research/web-automation-buyers/signal-playbook.md section 3",
+    "input": {"company": "Example Browserbase customer (fictional)", "signals": [{"id": "F1"}, {"id": "F4"}, {"id": "T3", "age_days": 0}, {"id": "M1", "age_days": 0}]},
+    "expect": {"score": 90.0, "tier": "Hot", "decision": "outreach"}
+  },
+  {
+    "name": "Open deal in HubSpot blocks outreach whatever the score",
+    "source": "signal-playbook.md section 3, Suppress: N2 blocks outright",
+    "input": {"company": "Example open deal (fictional)", "signals": [{"id": "F7"}, {"id": "F2"}, {"id": "F3"}, {"id": "F5"}, {"id": "H1", "age_days": 10}, {"id": "N2"}]},
+    "expect": {"tier": "Hot", "decision": "blocked: N2"}
+  },
+  {
+    "name": "No core-workload gate means the company is out",
+    "source": "signal-playbook.md section 3: a company with no core-workload gate is out",
+    "input": {"company": "Example no-gate company (fictional)", "signals": [{"id": "F2"}, {"id": "F3"}, {"id": "F4"}, {"id": "H1", "age_days": 1}]},
+    "expect": {"tier": "Ignore", "decision": "out: no core-workload gate (F1, F6, F7, F8, F9 or F11)"}
+  },
+  {
+    "name": "Large in-house scraping team halves the score",
+    "source": "signal-playbook.md section 3, Suppress: N4 cuts the score by half",
+    "input": {"company": "Example in-house team (fictional)", "signals": [{"id": "F7"}, {"id": "F2"}, {"id": "F3"}, {"id": "F5"}, {"id": "H1", "age_days": 10}, {"id": "N4", "age_days": 20}]},
+    "expect": {"score": 32.9, "tier": "Watch", "decision": "no outreach"}
+  },
+  {
+    "name": "High score from Strong signals in one category does not pass the stacking rule",
+    "source": "signal-playbook.md section 3, stacking rule",
+    "input": {"company": "Example single-category stack (fictional)", "signals": [{"id": "F7"}, {"id": "F2"}, {"id": "F3"}, {"id": "F5"}, {"id": "H3", "age_days": 0}, {"id": "H4", "age_days": 0}, {"id": "H5", "age_days": 0}]},
+    "expect": {"score": 76.0, "tier": "Hot", "decision": "hold: stacking rule not met (needs a Trigger in the last 30 days or three Strong signals from two categories)"}
+  }
+]

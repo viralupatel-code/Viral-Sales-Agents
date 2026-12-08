@@ -1,0 +1,52 @@
+Company,Segment,Vendor(s) used,Industry,Use case / what they do with it,Evidence,Source URL,Website,Notes
+Convergence,1 - Browser infra user,Browserbase,Consumer web agents,"Consumer web agent, scaled to 200K users",Case study,https://www.browserbase.com/blog/case-study-convergence,,Acquired by Salesforce; buying decision now sits with Salesforce
+Clay,1 - Browser infra user,Browserbase,GTM data / enrichment,"Logo on homepage, fintech and GTM pages",Logo,https://www.browserbase.com,clay.com,
+ClickUp,1 - Browser infra user,Browserbase,Productivity SaaS,Logo on homepage,Logo,https://www.browserbase.com,clickup.com,
+Replit,1 - Browser infra user,Browserbase,Developer tools,Logo on homepage and AI page,Logo,https://www.browserbase.com,replit.com,
+Higgsfield,1 - Browser infra user,Browser Use,AI video,Logo on homepage,Logo,https://browser-use.com,,
+Cal.com,1 - Browser infra user,Browser Use,Scheduling SaaS,Logo on homepage,Logo,https://browser-use.com,cal.com,
+Wabi,1 - Browser infra user,Browser Use,,Logo on homepage,Logo,https://browser-use.com,,
+Cash App,1 - Browser infra user,Kernel,Fintech,Logo on homepage,Logo,https://www.kernel.sh,cash.app,
+Framer,1 - Browser infra user,Kernel,Website builder,Logo on homepage,Logo,https://www.kernel.sh,framer.com,
+Emergent,1 - Browser infra user,Kernel,AI app builder,Logo on homepage,Logo,https://www.kernel.sh,,
+ClaimHealth,1 - Browser infra user,Kernel,Healthcare,Logo on customers page,Logo,https://www.kernel.sh/customers,,
+Y Combinator,1 - Browser infra user,Kernel,Venture / accelerator,Logo on homepage,Logo,https://www.kernel.sh,ycombinator.com,
+Intrinsic Labs,1 - Browser infra user,Anchor Browser,,Built and demoed a workflow on Anchor for a major customer,Testimonial,https://anchorbrowser.io,,
+CarEdge,1 - Browser infra user,Skyvern,Automotive,Logo on homepage,Logo,https://www.skyvern.com,,
+Pilot,1 - Browser infra user,Skyvern,,Logo on homepage,Logo,https://www.skyvern.com,,Name is ambiguous; confirm which Pilot
+Valence Intelligence,1 - Browser infra user,Skyvern,,Logo on homepage,Logo,https://www.skyvern.com,,
+rapidAND,1 - Browser infra user,Skyvern,,Logo on homepage,Logo,https://www.skyvern.com,,
+Legion Health,1 - Browser infra user,Skyvern,Healthcare,Logo on homepage,Logo,https://www.skyvern.com,,
+ONLAYER,1 - Browser infra user,Skyvern,,Logo on homepage,Logo,https://www.skyvern.com,,
+Pathmonk,1 - Browser infra user,Skyvern,Marketing / CRO,Logo on homepage,Logo,https://www.skyvern.com,,
+Huel,1 - Browser infra user,Airtop,Consumer goods / DTC,Logo under 'Top companies using Airtop',Logo,https://www.airtop.ai,huel.com,CPG brand; fits Anakin's retail focus
+FINN,1 - Browser infra user,Airtop,Car subscription,Logo under 'Top companies using Airtop',Logo,https://www.airtop.ai,finn.com,
+Signalist,1 - Browser infra user,Airtop,,Logo under 'Top companies using Airtop',Logo,https://www.airtop.ai,,
+CTD,1 - Browser infra user,Airtop,,Logo under 'Top companies using Airtop',Logo,https://www.airtop.ai,,Name is ambiguous
+Salespeak,1 - Browser infra user,Airtop,Sales AI,Logo under 'Top companies using Airtop',Logo,https://www.airtop.ai,,
+Brex,2 - Website-as-API user,Deck,Fintech,Logo on Deck customers page,Logo,https://www.deck.co/customers,brex.com,
+BILT,2 - Website-as-API user,Deck,Fintech / rent rewards,Logo on Deck customers page,Logo,https://www.deck.co/customers,biltrewards.com,
+Capgemini,2 - Website-as-API user,Deck,IT services,Logo on Deck customers page,Logo,https://www.deck.co/customers,capgemini.com,Large SI; possible channel partner
+Upgrade,2 - Website-as-API user,Deck,Fintech,Logo on Deck homepage,Logo,https://www.deck.co/customers,upgrade.com,
+MoneyLion,2 - Website-as-API user,Deck,Fintech,Logo on Deck homepage,Logo,https://www.deck.co,moneylion.com,
+Menards,2 - Website-as-API user,Deck,Home-improvement retail,Logo on Deck homepage,Logo,https://www.deck.co,menards.com,Large US retailer; fits Anakin's retail focus
+Greenly,2 - Website-as-API user,Deck,Carbon accounting,Logo on Deck homepage,Logo,https://www.deck.co,greenly.earth,
+Billee,2 - Website-as-API user,Deck,,Logo on Deck homepage,Logo,https://www.deck.co,,
+UpperBee,2 - Website-as-API user,Deck,,Logo on Deck homepage,Logo,https://www.deck.co,,
+GetGo,2 - Website-as-API user,TinyFish,Car sharing,Logo + customer page,Case study,https://www.tinyfish.ai/customers/getgo,,
+Perspectives Health,2 - Website-as-API user,Integuru,Healthcare,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,perspectiveshealth.ai,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Halo Health,2 - Website-as-API user,Integuru,Healthcare,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,halohealth.app,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Charta Health,2 - Website-as-API user,Integuru,Healthcare,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,chartahealth.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Truss,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,gettruss.io,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Cartage,2 - Website-as-API user,Integuru,Logistics,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,cartage.ai,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+RoverPass,2 - Website-as-API user,Integuru,Campground booking software,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,roverpass.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Knowtex,2 - Website-as-API user,Integuru,Healthcare AI,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,knowtex.ai,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Wybit,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,wybit.ai,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Brickwise,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,brickwiseai.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Penciled,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,penciled.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Andy AI,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,with-andy.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Paraspot,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,paraspot.ai,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Opacity,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,opacity.network,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Tivara,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,tivara.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Multiplier,2 - Website-as-API user,Integuru,,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,multiplierhq.com,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"
+Wedge Health,2 - Website-as-API user,Integuru,Healthcare,Logo under 'Trusted by leading companies',Logo,https://www.integuru.ai,wedge.health,"Integuru builds browserless APIs on top of sites (EHRs, ERPs, portals)"

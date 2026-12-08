@@ -1,0 +1,11 @@
+ID,Signal,What it tells us,Segment,Strength,Half-life (days),Where to detect,How to run it,Outreach hook,Target persona,Plays
+N1,Already a paying Anakin customer,"Route to CX or expansion, not new-logo outbound.",Both,Suppress,n/a,HubSpot,Customer lifecycle stage / company property,n/a,n/a,
+N2,Open deal in HubSpot (any active stage),Owner already working it; alert the AE instead.,Both,Suppress,n/a,HubSpot,Deal association check,n/a,n/a,
+N3,Cold/Lost in the last 90 days with no new Trigger,Avoid re-hitting; wait for a Trigger.,Both,Suppress,90,HubSpot,Deal stage closedlost + date,n/a,n/a,
+N4,Large in-house team (10+ engineers) on scraping or browser infra,"Build-over-buy mindset; downgrade, change the angle to run-cost.",Both,Suppress,180,"LinkedIn, JD, engineering blog",Count job titles; read engineering blog,n/a,n/a,
+N5,Signed or announced a deal with a competitor in the last 6 months,Not buying again until the renewal window (month 9-11).,Both,Suppress,180,"Press, case studies",Case-study date + 9 months = target date,n/a,n/a,
+N6,"Target sites or data are legally sensitive for Anakin (restricted credentials, restricted jurisdictions)",Needs legal review before any outreach.,Both,Suppress,n/a,Company site,Compliance checklist,n/a,n/a,
+N7,Pure-API business whose workflows use only documented APIs,No need for the product.,Both,Suppress,n/a,Docs,Scrape docs,n/a,n/a,
+N8,Hobby or pre-funding solo project (2 people or fewer) without PLG qualification,"Self-serve only, not sales time.",Both,Suppress,n/a,Apollo,"organization_num_employees_ranges 1,10 + no funding",n/a,n/a,
+N9,Channel conflict with a strategic customer or partner,Protect existing relationships.,Both,Suppress,n/a,HubSpot,Account notes,n/a,n/a,
+N10,"Unsubscribed, do-not-contact or restricted by privacy law for the contact's region",Compliance.,Both,Suppress,n/a,HubSpot,Subscription status,n/a,n/a,

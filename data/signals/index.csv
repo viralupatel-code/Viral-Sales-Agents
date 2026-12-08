@@ -1,0 +1,140 @@
+ID,Strength,Half-life (days),Segment,Plays,Signal
+F1,Gate,n/a,Both,,"Core workflow depends on logging into third-party sites that have no public API (payer, carrier, tax, utility, supplier portals)"
+F2,Gate,n/a,Both,,"AI-native company, founded 2022 or later, 5-200 staff"
+F3,Gate,n/a,Both,,"Engineering-led team (3+ engineers, product shipped by engineers)"
+F4,Gate,n/a,Both,,"Sells into a portal-heavy vertical: healthcare, insurance, logistics, fintech/tax/payroll, legal, real estate/utilities, government, travel"
+F5,Gate,n/a,Both,,"Lookalike of a named customer in the 192 (same vertical and same workload, e.g. price scraping like Takeoff Copenhagen)"
+F6,Gate,n/a,Both,,"Data-product company whose revenue depends on fresh web data (pricing, listings, reviews, filings, AI-search visibility)"
+F7,Gate,n/a,1,D,"Agent or workflow platform that needs a 'browser tool' or 'web actions' capability (agent builders, assistants, vibe-coding, automation SaaS)"
+F8,Gate,n/a,2,,"Marketplace or aggregator that normalises supply from many supplier sites (travel inventory, insurance quotes, menus, rates)"
+F9,Gate,n/a,1,,"Enterprise back office running RPA or BPO on web portals (shared services, claims, AP, onboarding)"
+F10,Gate,n/a,1,,"QA, testing or monitoring company running browser fleets for customers"
+F11,Gate,n/a,Both,,"Retail, CPG, e-commerce, food-delivery or mobility company that tracks competitor price, availability or fees"
+F12,Gate,n/a,Both,,"US, UK or EU headquartered [ASSUMED priority order]"
+H1,Trigger,45,1,B,"Job post for browser automation, Playwright, Puppeteer or Selenium in a non-QA role"
+H2,Trigger,45,Both,B,"Job post for web scraping, crawler or data-acquisition engineer"
+H3,Strong,45,2,C,Job post for integrations engineer or integration platform engineer at a portal-heavy product
+H4,Strong,45,1,D,"Founding or early engineer role at an AI-agent startup that mentions computer use, browser or web agents"
+H5,Strong,45,1,D,"Roles titled AI agent engineer, agent infrastructure or computer-use"
+H6,Strong,60,1,,"RPA developer, UiPath, Automation Anywhere or Blue Prism roles"
+H7,Strong,60,Both,,"Roles for prior authorization, eligibility verification or claims-status automation"
+H8,Trigger,45,2,B,"JD mentions reverse engineering, network traffic, HAR files or undocumented APIs"
+H9,Trigger,45,1,B,"JD mentions proxies, CAPTCHA, anti-bot, Cloudflare, fingerprinting or residential IPs"
+H10,Strong,30,Both,,Three or more open data-engineering or web-data roles in the last 30 days
+H11,Strong,60,Both,,"Hiring a Head of Data, VP Data or data-acquisition lead"
+H12,Support,60,2,C,Roles for solutions or implementation engineers focused on connecting customer systems
+H13,Strong,30,Both,,"Freelance or contract postings for scrapers or portal automation (Upwork, Freelancer)"
+H14,Strong,60,1,,"Bulk hiring for manual portal work: data entry, claims processing, benefits verification, portal specialists"
+H15,Trigger,60,Both,A,"JD names a competing tool: Browserbase, Browserless, Browser Use, Stagehand, Skyvern, Steel, Kernel, Airtop, Hyperbrowser, Bright Data, Apify"
+H16,Support,45,1,,"JD mentions MCP, tool use or function calling combined with web actions"
+H17,Support,90,Both,,Engineering headcount up 25%+ in 6 months
+T1,Strong,180,1,,"Uses Playwright, Puppeteer or Selenium in production code"
+T2,Strong,180,Both,,"Uses a scraping or proxy provider: Bright Data, Oxylabs, Apify, ScraperAPI, Zyte, ScrapingBee, Decodo"
+T3,Trigger,90,1,A,"Uses a cloud-browser vendor (Browserbase, Browserless, Kernel, Steel, Anchor, Hyperbrowser, Notte, Skyvern, Airtop)"
+T4,Trigger,90,2,A,"Uses a website-to-API vendor (Parse.bot, Integuru, Deck, Rindler, TinyFish, Anon, Vectorly, Pomerado)"
+T5,Support,180,1,,"Heavy RPA or iPaaS use (UiPath, Power Automate, Zapier, Make, n8n, Workato)"
+T6,Strong,180,2,C,"Uses bank aggregators (Plaid, MX, Finicity, Yodlee, Akoya)"
+T7,Strong,180,2,C,"Uses unified-API or integration platforms (Merge, Nango, Paragon, Apideck, Finch, Pinwheel, Argyle)"
+T8,Support,180,Both,,"Uses healthcare connectivity (Availity, Waystar, Redox, Particle) and still has portal workflows"
+T9,Support,180,1,D,"Uses agent frameworks (LangChain, CrewAI, Mastra, AI SDK, LlamaIndex, OpenAI Agents SDK)"
+T10,Strong,180,1,B,"Runs self-hosted headless Chrome (Dockerfiles, Selenium Grid, Kubernetes browser pods)"
+T11,Support,120,1,,Builds on Anthropic or OpenAI computer-use APIs
+G1,Strong,120,1,,"Org repos depend on playwright, puppeteer, selenium, browser-use, stagehand or skyvern in non-test code"
+G2,Strong,60,Both,,"Org members starred or forked browser-use, stagehand, skyvern, steel-browser, notte or Integuru"
+G3,Trigger,45,1,B,"Org engineers open issues or PRs in those repos about stealth, concurrency, auth or breakage"
+G4,Strong,120,2,,"Org publishes scrapers, connectors or portal clients (names like -scraper, -connector, -portal)"
+G5,Support,90,1,D,Org publishes an MCP server wrapping web or portal tasks
+G6,Strong,45,Both,,Show HN or Launch HN for an agent or portal-automation product
+G7,Support,180,1,,"Datasets or models trained on scraped web data (Hugging Face, Kaggle)"
+G8,Strong,90,2,,Contributions to reverse-engineering or HAR-to-API open-source projects
+P1,Strong,90,2,C,"Integrations page lists many long-tail portals, payers, carriers or utilities"
+P2,Trigger,90,2,C,Product asks end users to connect an account or enter portal credentials
+P3,Strong,60,2,C,Integrations marked 'coming soon' or customers voting for new portals on a roadmap
+P4,Strong,180,Both,,"Docs mention browser automation, RPA, screen scraping or 'we log in on your behalf'"
+P5,Support,60,2,,Changelog or blog announces N new integrations or connectors per month
+P6,Support,180,2,,Pricing charges per connection or per integration
+P7,Support,180,2,,Data-heavy product with no public API ('request API access' form)
+P8,Trigger,45,1,D,"Launched an agent, copilot or assistant feature in the last 90 days that acts on third-party sites"
+P9,Strong,180,2,,"Site discusses MFA, 2FA or a credential vault in the context of connecting customer accounts"
+P10,Support,60,Both,,Homepage repositioned toward 'agentic' or 'AI-native'
+P11,Strong,60,2,C,Customer-facing 'reconnect your account' prompts or help articles
+X1,Trigger,21,1,B,"Employee posts about scrapers breaking, bot blocks or CAPTCHAs (Reddit r/webscraping, HN, X, Stack Overflow, Discords)"
+X2,Trigger,45,1,B,"GitHub issues in their own repos about selector changes, 403s, Cloudflare or CAPTCHA"
+X3,Trigger,60,Both,A,"Negative review of their current vendor (G2, Capterra, Reddit) from the target company"
+X4,Strong,45,1,,"Complaints about proxy cost, rate limits, concurrency caps or session timeouts"
+X5,Strong,60,2,C,"Customer reviews of the target say integrations are flaky or connections drop (App Store, Trustpilot, G2)"
+X6,Trigger,90,Both,B,Engineering blog or postmortem about scraper or automation maintenance burden
+X7,Strong,30,2,,Status-page incidents tied to upstream site changes
+X8,Trigger,14,Both,,Public request for recommendations: 'what do you use for browser automation or scraping at scale?'
+X9,Strong,90,2,,Roadmap items blocked by 'no API from <platform>'
+X10,Trigger,30,Both,A,"Vendor logo disappears from their site, or they publish a migration post"
+M1,Trigger,60,1,A,Competitor outage or security incident (e.g. Kernel posted a public security-incident notice on 4 Nov 2026; contents not read)
+M2,Strong,60,1,A,Competitor pricing or plan change (e.g. Steel's June 2026 pricing update)
+M3,Trigger,90,Both,A,"Competitor acquired, pivoted or shut down (e.g. Convergence moved to Salesforce)"
+M4,Strong,90,2,,"Platform API deprecation or price hike (social, marketplaces, listings, maps)"
+M5,Support,30,1,,"Target site redesign or new anti-bot rollout (Cloudflare, Akamai, DataDome, PerimeterX) in a sector"
+M6,Support,180,Both,E,"Regulatory or mandate change that creates or removes data access (e.g. prior-auth, open-banking, e-invoicing; verify current dates)"
+M7,Support,120,1,,"Agent-access standards shift (Web Bot Auth, MCP, agent payments)"
+M8,Support,90,Both,,"Scraping lawsuit, ruling or ToS crackdown"
+M9,Support,30,1,,New computer-use model release from a major lab
+M10,Strong,45,Both,E,"Seasonal peaks: tax season, open enrolment, Black Friday and holiday price wars, quarter-end close, summer travel"
+C1,Trigger,90,Both,D,"Raised seed, Series A or B in the last 6 months in agents or vertical AI"
+C2,Strong,180,Both,,"YC company, batch W25 or later, in agents, vertical AI, fintech or health"
+C3,Strong,30,Both,,Product Hunt or Launch HN launch of an agent or integration product
+C4,Support,60,2,,Announced partnership that requires connecting to the partner's systems
+C5,Strong,90,Both,,Closed an acquisition and must integrate the acquired company's portals and systems
+C6,Strong,90,Both,,Expanded to a new country or market
+C7,Support,90,2,,Sales or CS headcount up sharply
+C8,Strong,60,2,,Announced enterprise customer wins that run on legacy systems
+C9,Support,90,Both,,Moving up-market and starting SOC 2 or HIPAA work
+C10,Support,60,Both,,Layoffs or an engineering hiring freeze
+C11,Strong,120,1,,"10-K, earnings call or investor letter mentions manual processes, legacy portals, automation or agentic AI (public companies)"
+L1,Trigger,90,Both,G,A person who used a vendor from the 192 joins a new company in an engineering or leadership role
+L2,Strong,90,Both,,"New CTO, VP Engineering, Head of AI, Head of Data or Head of Platform in the last 90 days at a Fit company"
+L3,Strong,90,1,,"New VP Ops, Head of Revenue Cycle or Head of Automation at an enterprise"
+L4,Strong,120,Both,,Engineers who speak or write about browser agents or scraping at scale
+L5,Support,45,Both,,"Employees follow or engage with Browserbase, Browser Use, Stagehand or Skyvern pages"
+L6,Strong,60,Both,,Executives post that agents need web access or that APIs do not exist for key systems
+L7,Support,60,Both,,Speakers and sponsors at agent-infrastructure events
+L8,Strong,120,Both,G,Alumni of the 192 founding new startups
+L9,Trigger,60,Both,G,A contact already in HubSpot (289K+) changes job into a Fit company
+E1,Trigger,14,Both,F,"Visit to Anakin pricing, docs, Wire or MCP pages by a Fit company"
+E2,Trigger,14,Both,A F,"Visit to comparison pages (Anakin vs Browserbase, Browserless, Parse.bot, Firecrawl, Apify)"
+E3,Trigger,7,Both,F,"Free-tier signup, API key created or first scrape, Wire or browser_task run"
+E4,Trigger,7,Both,F,"Usage thresholds: rate-limit hits, credits near exhausted, repeated failures on one site, 3+ Wires built, concurrency ceiling"
+E5,Strong,21,Both,F,"MCP install, docs search for a specific site, or GitHub star on Anakin repos"
+E6,Strong,30,Both,,"Three or more opens plus a click on outbound, or a reply of 'not now' with a timeline"
+E7,Strong,30,Both,,Webinar attendance or content download (e.g. a Websites-as-APIs guide)
+E8,Strong,30,Both,,"Third-party intent topics: web scraping, browser automation, RPA, data extraction (G2, Bombora, HubSpot intent)"
+E9,Trigger,21,Both,A,"Searches for 'alternatives' to Browserbase, Parse.bot or Firecrawl"
+E10,Trigger,14,Both,F,Technical evaluation: asked for a sandbox or a Wire build for a named site
+E11,Trigger,30,Both,H,Existing customer team asks for new sites or a different team at the same customer shows interest
+E12,Strong,60,Both,,"Partner or SI referral (e.g. Capgemini, Infosys, PwC)"
+V1,Strong,60,Both,E,"Healthcare: new payer or state coverage added, prior-auth volume growth, RCM engineering hiring"
+V2,Strong,60,Both,E,"Insurance: new carrier appointments, embedded-insurance launch, quote-flow hiring"
+V3,Strong,60,Both,E,"Logistics and freight: new carrier lanes, shipper portal onboarding, tracking-feature launch"
+V4,Strong,60,Both,E,"Fintech, tax and payroll: new state filings, new payroll or bank connectors, compliance product launch"
+V5,Strong,60,Both,E,"Legal: new court or e-filing integration, case-management launch"
+V6,Strong,60,2,E,"Real estate, proptech and utilities: new property-manager integrations, utility-bill features"
+V7,Trigger,45,Both,E,"Retail, CPG and e-commerce: marketplace expansion, Q4 price-war prep, MAP issues, hiring pricing or e-commerce analysts"
+V8,Trigger,45,Both,E,"Food delivery, quick commerce and mobility: new city or country launch, competitor promo wars"
+V9,Strong,60,Both,E,"Travel and hospitality: new supplier or OTA integrations, rate-parity hiring"
+V10,Strong,60,2,E,"HR, benefits and payroll: new carrier integrations, employment-verification launch"
+V11,Support,90,1,E,"Procurement and manufacturing: supplier-portal rollout, RFQ automation hiring"
+V12,Strong,90,Both,E,"Government and civic: new jurisdictions, permit or meeting data products"
+V13,Strong,45,1,E,"AI-search visibility (GEO): new tracking of ChatGPT, Gemini, Perplexity or AI Overviews"
+V14,Strong,45,Both,E,Sales and GTM tooling: new enrichment sources or logged-in data features
+V15,Strong,45,1,E,Agentic commerce and shopping agents: checkout or booking features
+V16,Support,60,1,E,Creator and influencer platforms: new platform data features
+V17,Support,90,2,E,Education technology: new LMS or college-portal integrations
+V18,Strong,60,Both,E,"Alt-data and investment research: new web-data sources, alt-data hiring"
+N1,Suppress,n/a,Both,,Already a paying Anakin customer
+N2,Suppress,n/a,Both,,Open deal in HubSpot (any active stage)
+N3,Suppress,90,Both,,Cold/Lost in the last 90 days with no new Trigger
+N4,Suppress,180,Both,,Large in-house team (10+ engineers) on scraping or browser infra
+N5,Suppress,180,Both,,Signed or announced a deal with a competitor in the last 6 months
+N6,Suppress,n/a,Both,,"Target sites or data are legally sensitive for Anakin (restricted credentials, restricted jurisdictions)"
+N7,Suppress,n/a,Both,,Pure-API business whose workflows use only documented APIs
+N8,Suppress,n/a,Both,,Hobby or pre-funding solo project (2 people or fewer) without PLG qualification
+N9,Suppress,n/a,Both,,Channel conflict with a strategic customer or partner
+N10,Suppress,n/a,Both,,"Unsubscribed, do-not-contact or restricted by privacy law for the contact's region"

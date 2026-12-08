@@ -1,0 +1,37 @@
+{
+  "_about": "Machine-readable copy of the scoring, routing and play rules in research/web-automation-buyers/signal-playbook.md (sections 3 and 5). scripts/score.py reads this file; scripts/build_context.py checks the plays against the playbook. Weights are marked [ASSUMED] in the playbook: calibrate after about 50 outcomes per signal.",
+  "fit": {
+    "core_workload": {"any_of": ["F1", "F6", "F7", "F8", "F9", "F11"], "points": 20, "required": true},
+    "engineering_led_young": {"all_of": ["F2", "F3"], "points": 10},
+    "vertical_or_lookalike": {"any_of": ["F4", "F5"], "points": 10},
+    "max": 40
+  },
+  "signal_points": {"Trigger": 30, "Strong": 12, "Support": 5},
+  "signals_cap": 60,
+  "suppress": {
+    "block": ["N1", "N2", "N3", "N6", "N10"],
+    "halve": ["N4", "N5", "N8"],
+    "unspecified": ["N7", "N9"]
+  },
+  "tiers": [
+    {"tier": "Hot", "min_score": 65, "action": "AE plus solutions consultant, personal message, offer to build one Wire on their named site", "first_touch_business_days": 1},
+    {"tier": "Warm", "min_score": 45, "action": "SDR sequence led by the signal", "first_touch_business_days": 3},
+    {"tier": "Watch", "min_score": 30, "action": "No outreach; re-score weekly", "first_touch_business_days": null},
+    {"tier": "Ignore", "min_score": 0, "action": "Leave out", "first_touch_business_days": null}
+  ],
+  "stacking": {
+    "trigger_within_days": 30,
+    "or_strong_count": 3,
+    "strong_min_categories": 2
+  },
+  "plays": {
+    "A": {"name": "Displacement", "signals": ["T3", "T4", "H15", "X3", "X10", "M1", "M2", "M3", "E2", "E9"]},
+    "B": {"name": "Build pain", "signals": ["H1", "H2", "H8", "H9", "X1", "X2", "X6", "T10", "G3"]},
+    "C": {"name": "Integration gap", "signals": ["P1", "P2", "P3", "P11", "T6", "T7", "H3", "H12", "X5"]},
+    "D": {"name": "Agent launch", "signals": ["C1", "P8", "H4", "H5", "F7", "G5", "T9"]},
+    "E": {"name": "Vertical event", "signals": ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18", "M6", "M10"]},
+    "F": {"name": "Product-qualified", "signals": ["E1", "E2", "E3", "E4", "E5", "E10"]},
+    "G": {"name": "Champion move", "signals": ["L1", "L8", "L9"]},
+    "H": {"name": "Expansion", "signals": ["E11"]}
+  }
+}
