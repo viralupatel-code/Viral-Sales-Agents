@@ -14,7 +14,7 @@ estimates (characters / 4), not measured with the tokenizer.
 | `context/detection-sources.md` | Which source and tool detects which signals, and the weekly refresh order. | Planning research on an account or a detection run. | 580 |
 | `context/message-rules.md` | The rules every first-touch message must follow. | Drafting or reviewing any outreach message. | 330 |
 | `context/offer.md` | What Anakin is selling in this motion and which claims are safe to make. | Drafting any message, or describing the product to a prospect. | 290 |
-| `context/open-questions.md` | What is still assumed or undecided, and where the playbook's rules have gaps. | A task depends on an [ASSUMED] item, or the scoring tool prints a warning. | 650 |
+| `context/open-questions.md` | What is still assumed or undecided, and where the playbook's rules have gaps. | A task depends on an [ASSUMED] item, or the scoring tool prints a warning. | 700 |
 | `context/plays.md` | Which outbound play a signal starts, the opening angle, the buyer and the proof to bring. | An account has passed scoring and you are choosing how to open. | 550 |
 | `context/rollout.md` | The rollout plan, what to measure per signal, and when to retire a signal. | Planning which signals to automate next, or reporting on how the motion is doing. | 340 |
 | `context/scoring.md` | How an account's score, tier and action are worked out, including suppression and the stacking rule. | Explaining or checking a score. To compute one, call scripts/score.py instead of reading this. | 680 |

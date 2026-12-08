@@ -13,10 +13,15 @@ This file is the only thing loaded up front. Everything else is loaded when need
 | `data/` | Small views of the signal catalogue and seed list | Generated |
 | `rules/playbook-rules.json` | Scoring weights, tiers, suppression, plays. Read by the scoring tool. | Yes |
 | `scripts/score.py`, `scripts/lookup.py` | The agent's two custom tools | Yes |
+| `scripts/catalog_folder.py` | Indexes a folder of working files by topic (paths and dates only). Used to build the private overlay. | Yes |
 | `agent/` | System prompt v0, tool set, canonical examples, sub-agent brief, long-run guide | Yes |
 | `memory/NOTES.md` | The agent's notes across runs | Appended by the agent |
 | `evals/scoring-cases.json` | Test cases for the scoring tool | Yes |
 | `research/web-automation-buyers/` | The original research: playbook, `signals.csv`, `companies.csv`. Source of truth. | Yes, then rebuild |
+
+## Private overlay
+
+This repository is **public**. Internal sales material (product positioning, qualification rules, team lanes, an index of Viral's working files) lives outside it, on Viral's Mac at `~/Claude/anakin-sales-context/`. When that folder is reachable, load its `INDEX.md` after `context/INDEX.md`; where the two disagree, the overlay is newer. Never copy overlay content into this repository.
 
 ## Rules
 

@@ -40,7 +40,7 @@ python3 scripts/build_context.py --check && python3 scripts/run_evals.py
 
 ## What is not done
 
-- **Only the four research files in this repository were arranged.** Nothing from Viral's Mac, HubSpot, Granola or email is in here.
+- **Material from Viral's Mac is deliberately not in here**, because this repository is public. It is in a private overlay on the Mac (`~/Claude/anakin-sales-context/`), built with `scripts/catalog_folder.py`: an index of about 2,700 working files by topic, plus short context files on the offer, qualification, team lanes and voice. HubSpot, Granola and email were not used.
 - **The system prompt and examples have not been run against a model.** The article's method is to test a minimal prompt and add to it from observed failures; that loop has not started.
 - **Tools 5-9 in `agent/tools.md` are specified, not wired.** Their parameters were not read or tested.
 - **The draft message in example 1 is placeholder wording.** Replace it with a real message that got a reply.

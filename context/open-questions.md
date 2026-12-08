@@ -7,6 +7,8 @@ source: research/web-automation-buyers/signal-playbook.md section 9, plus gaps f
 
 Treat every item here as unsettled. When work depends on one, say so in the output and do not pick an answer silently.
 
+Several of these are answered in the private overlay on Viral's Mac (`~/Claude/anakin-sales-context/context/settled-questions.md`). Check there first when it is reachable; this public file does not repeat the answers.
+
 ## Decisions the playbook asks Viral for
 
 1. **Offer.** Wire, browser tasks, scrape and MCP: confirm the exact product and the claims that can be made (112 catalogs, 746 live actions).
